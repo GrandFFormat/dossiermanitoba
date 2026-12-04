@@ -1,6 +1,6 @@
 -- DossierManitoba : les tables du site dans le projet Supabase partagé de DossierQuébec.
 -- À exécuter UNE FOIS : SQL Editor → coller → Run. Re-exécutable sans erreur.
--- Tables PRÉFIXÉES ab_ (même modèle que bc_, on_, sk_, nb_). Identifiants des projets de loi :
+-- Tables PRÉFIXÉES mb_ (même modèle que bc_, on_, sk_, nb_). Identifiants des projets de loi :
 -- législature × 100 000 + session × 1 000 + numéro (3102014 = n° 14, 2e session de la 31e).
 -- Aucune recopie : rien de du Manitoba n'a jamais été écrit ailleurs.
 

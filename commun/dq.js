@@ -247,7 +247,7 @@ const translations = {
     // Pendant la dissolution : même geste, promesse différente. Aucune Assemblée ne peut
     // recevoir une pétition avant la rentrée — on dit donc ce qui arrive vraiment aux demandes.
     'suggest.h':"Missing a word?",
-    'suggest.p':"If a term tripped you up while reading a bill or a vote, it tripped others too. Suggest it on the Facebook page — it will be added with a plain-language definition.",
+    'suggest.p':"If a term tripped you up while reading a bill, it tripped others too. Suggest it on the Facebook page — it will be added with a plain-language definition.",
     'suggest.cta':"✉ Suggest a term",
     'ch.more':"See more →",
     'lexcat.proc':"Process", 'lexcat.votes':"Votes", 'lexcat.pers':"People & roles", 'lexcat.outils':"Citizen tools",
@@ -297,7 +297,7 @@ const translations = {
     'apropos.sources.p':"<b style=\"color:var(--ink)\">Bills</b> — web2.gov.mb.ca, the bill index for each session of the legislature, read in both languages (index.php and index.fr.php): number, official French and English titles, category, sponsor, and the chapter number once a bill becomes law.<br><b style=\"color:var(--ink)\">Official text</b> — web2.gov.mb.ca, the bill's page in each language, and the PDF of the bill as introduced when the Assembly publishes it. Both titles are official: Manitoba legislates in French and English.<br><b style=\"color:var(--ink)\">Bill summaries</b> — the explanatory note written by the Assembly's drafters and published with the text of the bill itself, in French and English. It is not an AI summary: it is the Assembly's own text, and every summary says where it comes from.<br><b style=\"color:var(--ink)\">Assent date</b> — web2.gov.mb.ca, the statute's page in Manitoba's statutes.<br><b style=\"color:var(--ink)\">A bill's status</b> — DEDUCED, not read: a chapter number means assented; a session that ended without one means the bill did not pass; a bill from the current session is shown as under review. The dated stage (first reading, committee, third reading) is not shown, because we do not read it.<br><b style=\"color:var(--ink)\">What this site does not have</b> — recorded votes, MLAs, the Cabinet, motions and attendance rates. Manitoba publishes those only on www.gov.mb.ca, which disallows the whole site to us by name in its robots.txt: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others. So we do not read it, and the site does not claim to have them. For that data, go to the source: <a href=\"https://www.gov.mb.ca/legislature/\" target=\"_blank\" rel=\"noopener\">www.gov.mb.ca/legislature</a>.",
     // Overview page
     'apercu.composition.sub':"Seats by party",
-    'apercu.recent.sub':"Click a bill to see its stage, the votes and its plain-language summary.",
+    'apercu.recent.sub':"Click a bill to read its official title in both languages and the Assembly's explanatory note.",
     'maj.h':"Site updates",
     'sujet.apercu':"Manitoba's Legislative Assembly in plain language",
     'sujet.projets':"Manitoba bills",
@@ -317,7 +317,7 @@ const translations = {
     'promo.h':"Follow the bills that matter to you",
     'promo.p':"No password: a link arrives by email. Up to 3 bills followed in My file.",
     'apercu.voirtout':"See all →",'apercu.source':'Official source: <a href="https://www.gov.mb.ca/legislature/" target="_blank" rel="noopener">web2.gov.mb.ca</a>',
-    'commandite.villes':"Lethbridge, Red Deer, Medicine Hat… still without coverage",
+    'commandite.villes':"Winnipeg, Brandon, Steinbach… still without coverage",
     'commandite.sur':"Sponsorship",'commandite.h':"Sponsor your city",'commandite.p':"Open the follow-up of your city's council: agendas, votes and resolutions in plain language. A local sponsorship funds a city's coverage.",'commandite.cta':"Sponsor →",
     'promo.mesdossiers':"My file →",
     'footer.villes':"Cities:",
@@ -333,7 +333,7 @@ const translations = {
     'sujet.archives':"Legislative Assembly archives",   // N.-B.
     'archhero.l1':"The archives,",
     'archhero.l2':"legislature by legislature.",
-    'archhero.sub':"Bills and recorded votes of past legislatures, as they stood at the last sitting. <b>Nothing changes afterwards.</b>",
+    'archhero.sub':"Bills of past legislatures, as they stood at the last sitting. <b>Nothing changes afterwards.</b>",
     'sujet.regles':"DossierManitoba's sourcing rules",
     'regleshero.l1':"The rules,",
     'regleshero.l2':"in black and white.",
@@ -2848,7 +2848,7 @@ function renderAccountBox(){
         <input type="email" id="accountEmailInput" placeholder="${isEn ? 'Your email' : 'Votre courriel'}">
         <button class="account-btn" id="magicLinkBtn" onclick="handleMagicLinkClick()">${isEn ? 'Send magic link' : 'Envoyer un lien de connexion'}</button>
       </div>
-      <div class="account-note" id="accountStatusNote">${isEn ? 'Sign in to sync the ministers, MLAs, and bills you follow across devices.' : 'Connectez-vous pour synchroniser les ministres, député·e·s et projets de loi que vous suivez entre vos appareils.'}</div>
+      <div class="account-note" id="accountStatusNote">${isEn ? 'Sign in to sync the bills you follow across devices.' : 'Connectez-vous pour synchroniser entre vos appareils les projets de loi que vous suivez.'}</div>
     `;
     const champ = document.getElementById('accountEmailInput');
     if(champ && saisie) champ.value = saisie;
@@ -3836,8 +3836,8 @@ function renderMinistres(filter){
     combinedTitle.innerHTML = `<span>${isEn
       ? `All elected members — ${ministresSortMode === 'desc' ? 'most present at votes first' : 'least present at votes first'} (${combined.length} shown)`
       : `Tou·te·s les élu·e·s — ${ministresSortMode === 'desc' ? 'les plus présents aux votes d’abord' : 'les moins présents aux votes d’abord'} (${combined.length} affiché·e·s)`}</span><span class="tri-vote">${triVoteHtml()}</span><span class="tri-vote-avis">${isEn
-      ? '<b>A low rank does not always mean absent by choice.</b> A missed vote can be an official mission, an illness or a scheduling conflict: the Assembly’s register does not give the reason. Distance can also play a part: some ridings are very far from Edmonton. The Speaker and Deputy Speakers vote little or not at all, out of neutrality.'
-      : '<b>Un bas de classement ne veut pas toujours dire absent par choix.</b> Un vote manqué peut être une mission officielle, une maladie ou un conflit d’horaire : le registre de l’Assemblée n’en donne pas la raison. La distance peut entrer en compte aussi : certaines circonscriptions sont très loin d’Edmonton. La présidence et les vice-présidences votent peu ou pas du tout, par neutralité.'}</span>`;
+      ? '<b>A low rank does not always mean absent by choice.</b> A missed vote can be an official mission, an illness or a scheduling conflict: the Assembly’s register does not give the reason. Distance can also play a part: some ridings are very far from Winnipeg. The Speaker and Deputy Speakers vote little or not at all, out of neutrality.'
+      : '<b>Un bas de classement ne veut pas toujours dire absent par choix.</b> Un vote manqué peut être une mission officielle, une maladie ou un conflit d’horaire : le registre de l’Assemblée n’en donne pas la raison. La distance peut entrer en compte aussi : certaines circonscriptions sont très loin de Winnipeg. La présidence et les vice-présidences votent peu ou pas du tout, par neutralité.'}</span>`;
     grid.innerHTML = combined.length
       ? combined.map(personCard).join('')
       : `<div class="no-results">${isEn ? 'No results for this search.' : 'Aucun résultat pour cette recherche.'}</div>`;

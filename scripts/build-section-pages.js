@@ -390,11 +390,8 @@ function prerendus(valeurs, en = false) {
   return {
     apercuBills: bloc('apercuBills', en ? 'Recently active bills' : 'Projets de loi récemment actifs', bills.slice(0, 4).map((b) => projet(b, en)),
       `${source}${en ? ":" : " :"} ${ASSNAT}.`),
-    newsList: bloc('newsItems', en ? 'What’s new at the Legislative Assembly' : 'Quoi de neuf à l’Assemblée législative',
-      [...valeurs.newsItems].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 8)
-        .map((n) => `<span class="pr-meta">${ht((en ? n.labelEn : n.label) || d(n.date))} —</span> ${ht(en ? (n.textEn || n.text) : n.text)}`),
-      `${source}${en ? ":" : " :"} ${ASSNAT}.`),
-    // ministresGrid, deputesList et votesList sont retirées le 4 déc. 2026, avec leurs vues.
+    // ministresGrid, deputesList, votesList et newsList sont retirées le 4 déc. 2026 avec leurs vues :
+    // le Manitoba ne publie motions, votes et fiches de député·e·s que sur www.gov.mb.ca, fermé.
     billsList: bloc('bills', en ? 'Bills' : 'Projets de loi', bills.map((b) => projet(b, en)),
       en ? `The ${bills.length} bills, most recently active first. Full text of each: ${ASSNAT}.` : `Les ${bills.length} projets de loi, du plus récemment actif au plus ancien. Texte intégral de chacun : ${ASSNAT}.`, !en),
     // Les 20 plus récentes seulement, comme la page vivante : sans plafond, le journal ferait
