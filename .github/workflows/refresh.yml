@@ -1,0 +1,133 @@
+# Rafraîchissement automatique des données de DossierManitoba.
+#
+# Copié du robot de DossierAlberta (.github/workflows/refresh.yml) le 4 déc. 2026, puis adapté.
+# Une fois par jour au plus, en un seul lot : relance les scrapers et les builds (npm run refresh),
+# puis, s'il y a un changement, committe et pousse. Le push sur `main` déclenche le redéploiement
+# du site sur Vercel — donc un projet de loi déposé la veille se retrouve en ligne tout seul.
+#
+# CE QUE LE ROBOT LIT, ET CE QU'IL NE LIT PAS
+# Une seule source est lisible honnêtement au Manitoba : web2.gov.mb.ca, où l'Assemblée publie les
+# projets de loi, leur texte dans les deux langues et les lois sanctionnées. Les motions, le
+# Feuilleton, les procès-verbaux (donc les votes nominatifs), les fiches de député·e·s et le
+# Conseil des ministres ne sont publiés que sur www.gov.mb.ca, dont le robots.txt nous interdit
+# TOUT le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine
+# d'autres. Ce robot ne le touche JAMAIS. Le garde-fou est dans le code, pas seulement ici :
+# scrapers/mb-commun.js refuse tout hôte hors liste blanche et toute redirection (une page absente
+# de web2 répond 302 vers www.manitoba.ca/404.html, qui répond 200 avec l'accueil du Manitoba).
+#
+# web2.gov.mb.ca n'a pas de robots.txt et ne demande aucun délai ; on garde quand même 5 s entre
+# deux lectures (DELAI_MS dans scrapers/mb-commun.js).
+#
+# Aucune clé d'API : le site n'a aucun résumé d'IA. Ce qu'il affiche est la note explicative
+# officielle des légistes de l'Assemblée, publiée dans le texte même de chaque projet, et déjà
+# bilingue. Rien à traduire, rien à payer.
+#
+# Après une publication, IndexNow annonce à Bing (et aux autres moteurs du protocole) les pages
+# dont le <lastmod> est du jour (scripts/indexnow.js --du-jour ; clé publique dans
+# 11448c5b2337efd68faceaa16df25eaf.txt à la racine).
+
+name: Rafraîchissement des données (une fois par jour)
+
+on:
+  schedule:
+    # Le Manitoba est à UTC−6 l'hiver (UTC−5 l'été). 13:00 UTC = 7 h ou 8 h à Winnipeg.
+    # Une heure avant l'Alberta (14:00 UTC) : les deux ne poussent pas en même temps.
+    - cron: '0 13 * * *'
+  workflow_dispatch: {} # permet aussi de lancer à la main (bouton « Run workflow »)
+
+# Nécessaire pour que le job puisse committer et pousser les données mises à jour.
+# Rien d'autre : ce dépôt n'a ni secret, ni clé d'API, ni paquet à publier.
+permissions:
+  contents: write
+
+# Deux exécutions de CE workflow ne doivent pas se marcher dessus.
+concurrency:
+  group: refresh-assemblee
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    # Filet de sécurité : un job ne doit jamais s'emballer (par défaut GitHub le laisserait
+    # tourner jusqu'à 6 h). Un passage ordinaire lit 8 index (4 sessions × 2 langues) plus la
+    # page de loi de chaque projet nouvellement sanctionné, et les notes explicatives des
+    # nouveaux projets seulement (scrapers/notes.js est incrémental) : quelques minutes.
+    # Le jour d'une nouvelle session, où tout est neuf, 60 min laissent de la marge.
+    timeout-minutes: 60
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v5
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      # --omit=dev : les scrapers n'utilisent que cheerio. Playwright (devDependency) n'est pas
+      # nécessaire — aucun scraper n'a besoin de navigateur. Pas de pdftotext non plus : le
+      # Manitoba publie le texte de ses projets de loi en HTML, pas seulement en PDF.
+      - name: Installer les dépendances
+        run: npm ci --omit=dev
+
+      - name: Rafraîchir toutes les données
+        id: refresh
+        run: npm run refresh
+
+      # Rafraîchissement tolérant : `npm run refresh` sort 0 même si un scraper a échoué (il
+      # expose `builds_ok`/`failed` via $GITHUB_OUTPUT). On sort != 0 UNIQUEMENT si un build ou
+      # le garde-fou anti-corruption a cassé — auquel cas l'étape ci-dessus a déjà échoué et le
+      # commit est sauté. Sinon on committe les données fraîches des sources qui ont fonctionné.
+      #
+      # `git add -A` et pas `git add -u` : un projet de loi déposé la veille crée des fichiers
+      # NEUFS (projets-de-loi/N-43-4.html, en/projets-de-loi/N-43-4.html). Vercel ne construit
+      # rien pour ce dépôt : une page non commitée n'existe pas en ligne, et elle serait quand
+      # même annoncée dans sitemap.xml — donc un 404 offert à Google.
+      - name: Committer et pousser s'il y a des changements
+        id: publication
+        run: |
+          git config user.name "dossier-manitoba-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Aucun changement — rien à committer."
+          else
+            # Le sitemap est daté par scripts/build-section-pages.js : seules les pages dont le
+            # HTML a vraiment changé prennent la date du jour. Le dater ici avancerait TOUTES les
+            # dates chaque matin — et Google finit par ignorer un lastmod faux.
+            TODAY=$(date -u +%Y-%m-%d)
+            git commit -m "Rafraîchissement auto des données ($TODAY)"
+            # Quelqu'un a pu pousser pendant les scrapers : on se remet à jour avant de réessayer.
+            for essai in 1 2 3; do
+              git pull --rebase && git push && break
+              [ "$essai" = 3 ] && { echo "::error::Push refusé trois fois — rien n'est publié aujourd'hui."; exit 1; }
+              echo "Push refusé (essai $essai) — nouvel essai dans $((essai * 10)) s."
+              sleep $((essai * 10))
+            done
+            echo "publie=oui" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Seulement si quelque chose a été publié. Doux : une panne d'IndexNow ne rougit pas le run.
+      - name: Annoncer les pages changées (IndexNow)
+        if: ${{ steps.publication.outputs.publie == 'oui' }}
+        continue-on-error: true
+        run: |
+          sleep 120   # le temps que Vercel mette la nouvelle version en ligne
+          node scripts/indexnow.js --du-jour
+
+      # Après le commit : si un scraper a échoué, on marque quand même le run en échec pour être
+      # alerté qu'une source est tombée. Le !cancelled() fait que l'étape parle aussi quand le
+      # commit a été sauté ou la poussée refusée — dans ce cas, rien n'a été publié, et il ne
+      # faut pas écrire le contraire : on lit l'issue de l'étape de poussée.
+      - name: Alerter si des scrapers ont échoué
+        if: ${{ !cancelled() && steps.refresh.outputs.failed != '' }}
+        env:
+          FAILED: ${{ steps.refresh.outputs.failed }}
+          PUBLICATION: ${{ steps.publication.outcome }}
+        run: |
+          echo "::warning::Scrapers en échec (données de la veille conservées) : $FAILED"
+          if [ "$PUBLICATION" = "success" ]; then
+            echo "Le reste des données a été publié. Vérifier la ou les sources en panne."
+          else
+            echo "Rien n'a été publié ce matin : la poussée n'a pas abouti. Voir l'étape plus haut."
+          fi
+          exit 1

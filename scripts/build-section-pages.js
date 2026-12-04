@@ -198,14 +198,16 @@ function extraireDonnees() {
 const PAGES = [
   {
     fichier: 'index.html', vue: 'apercu', onglet: 'apercu', url: '/',
-    donnees: ['newsItems', 'petitions', 'apercuBills', 'deputesRaw', 'stats'],
+    // newsItems, petitions et deputesRaw sont des fichiers vides (2 octets) depuis le 4 déc.
+    // 2026 : trois requêtes pour rien sur la page la plus visitée.
+    donnees: ['apercuBills', 'stats'],
     title: "L'Assemblée du Manitoba en clair — DossierManitoba",
     desc: "Les projets de loi de l’Assemblée du Manitoba en langage clair : titre officiel dans les deux langues, note explicative de ses légistes, lois sanctionnées.",
     frequence: 'daily', priorite: '1.0',
   },
   {
     fichier: 'projets-de-loi.html', vue: 'projets', onglet: 'projets', url: '/projets-de-loi',
-    donnees: ['bills', 'deputesRaw'],
+    donnees: ['bills'],
     title: 'Projets de loi du Manitoba — DossierManitoba',
     desc: "Les projets de loi de l’Assemblée du Manitoba, session par session : titre officiel en français et en anglais, lois sanctionnées, lien vers le texte officiel.",
     fil: 'Projets de loi', cle: 'fil.projets', frequence: 'daily', priorite: '0.9',
@@ -802,15 +804,14 @@ console.log(`✓ sitemap.xml : ${sitemap.n} adresses (${sitemap.n - sitemap.vill
 // scripts/build-en.js à la fin du build. Titre et description anglais ici ; les listes écrites dans
 // le HTML, dans leur version anglaise (preEn).
 const EN = {
-  "/": ["Manitoba’s Legislative Assembly in plain language — DossierManitoba", "Follow Manitoba’s Legislative Assembly in plain language: bills and their stages, how each MLA voted on recorded divisions, and the Cabinet."],
-  "/ministres": ["Manitoba’s Cabinet and MLAs — DossierManitoba", "Who sits on Manitoba’s Cabinet: each minister and their portfolios, then the 87 MLAs of the Legislative Assembly, party by party."],
-  "/projets-de-loi": ["Manitoba bills — DossierManitoba", "Bills before Manitoba’s Legislative Assembly, with their actual stage, the date of each reading and a link to the official text on web2.gov.mb.ca."],
-  "/votes": ["Recorded divisions in Manitoba — DossierManitoba", "Recorded divisions of Manitoba’s Legislative Assembly, read from its Votes and Proceedings: who voted for or against, MLA by MLA, without interpretation."],
+  // Les pages /ministres et /votes sont retirées le 4 déc. 2026 : elles n'ont plus d'entrée ici.
+  "/": ["Manitoba’s Legislative Assembly in plain language — DossierManitoba", "Manitoba’s bills in plain language: the official title in both languages, the explanatory note by the Assembly’s own drafters, and the laws given assent."],
+  "/projets-de-loi": ["Manitoba bills — DossierManitoba", "Bills before Manitoba’s Legislative Assembly, session by session: the official title in English and French, the laws given assent, and a link to the official text."],
   "/represente-ta-ville": ["Represent your city — DossierManitoba", "Put your city council’s decisions in plain language on DossierManitoba: how it works, what it costs, and the price for every Manitoba city."],
-  "/archives": ["Legislative Assembly archives — DossierManitoba", "Past legislatures of Manitoba’s Legislative Assembly: their bills and recorded divisions, as they stood at the last sitting."],
-  "/lexique": ["Legislative Assembly glossary — DossierManitoba", "First reading, royal assent, recorded division: the vocabulary of Manitoba’s Legislative Assembly explained simply, with sources."],
-  "/benevoles": ["Volunteers: bill summaries — DossierManitoba", "Help replace AI summaries of Manitoba bills with summaries written and reviewed by people, on r/DossierCanada."],
-  "/regles": ["DossierManitoba’s sourcing rules — DossierManitoba", "DossierManitoba’s nine sourcing rules: never invented data, primary sources only, no media, word-for-word quotes, no verdict."],
+  "/archives": ["Legislative Assembly archives — DossierManitoba", "Past legislatures of Manitoba’s Legislative Assembly: their bills as they stood at the end of the last session."],
+  "/lexique": ["Legislative Assembly glossary — DossierManitoba", "First reading, royal assent, bill of form: the vocabulary of Manitoba’s Legislative Assembly explained simply, with sources."],
+  "/benevoles": ["Volunteers: bill summaries — DossierManitoba", "Help pair the official explanatory note of Manitoba’s bills with summaries written and reviewed by people, on r/DossierCanada."],
+  "/regles": ["DossierManitoba’s sourcing rules — DossierManitoba", "DossierManitoba’s rules on its sources: never invented data, primary sources only, no media, word-for-word quotes, no verdict."],
   "/sources": ["Site updates — DossierManitoba", "What changes on DossierManitoba, an independent citizen site that makes Manitoba’s Legislative Assembly readable, and who is behind it."],
 };
 const JEU_DE = { apercuBills: "apercuBills", newsList: "newsItems", ministresGrid: "ministers", deputesList: "deputesRaw", billsList: "bills", votesList: "votes", journal: "journal" };
