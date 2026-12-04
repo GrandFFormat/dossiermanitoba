@@ -1,19 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
 <!-- Consentement (Loi 25) : par défaut, Google Analytics n'a PAS le droit de déposer de témoins.
      La bannière (commun/consentement.js) passe analytics_storage à « granted » après « Accepter ». -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: (function(){ try { return localStorage.getItem('dq:temoins') === 'oui' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-</script>
-<!-- Google Analytics : propriété DossierAlberta (3 déc. 2026). -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-77C75PCNQ0"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-77C75PCNQ0', { content_group: 'Assemblée' });
-</script>
+<!-- Google Analytics : propriété du Manitoba à créer par Martin, puis remettre le bloc gtag ici. -->
 <script src="/commun/consentement.js" defer=""></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -42,12 +30,12 @@
   }catch(e){}
 })();
 </script>
-<title>Alberta bills — DossierAlberta</title>
-<meta name="description" content="Bills before Alberta’s Legislative Assembly, with their actual stage, the date of each reading and a link to the official text on assembly.ab.ca.">
-<link rel="canonical" href="https://dossieralberta.ca/en/projets-de-loi">
-<link rel="alternate" hreflang="fr-CA" href="https://dossieralberta.ca/projets-de-loi">
-<link rel="alternate" hreflang="en-CA" href="https://dossieralberta.ca/en/projets-de-loi">
-<link rel="alternate" hreflang="x-default" href="https://dossieralberta.ca/projets-de-loi">
+<title>Manitoba bills — DossierManitoba</title>
+<meta name="description" content="Bills before Manitoba’s Legislative Assembly, with their actual stage, the date of each reading and a link to the official text on web2.gov.mb.ca.">
+<link rel="canonical" href="https://dossiermanitoba.ca/en/projets-de-loi">
+<link rel="alternate" hreflang="fr-CA" href="https://dossiermanitoba.ca/projets-de-loi">
+<link rel="alternate" hreflang="en-CA" href="https://dossiermanitoba.ca/en/projets-de-loi">
+<link rel="alternate" hreflang="x-default" href="https://dossiermanitoba.ca/projets-de-loi">
 
 
 
@@ -58,22 +46,22 @@
 
 <!-- Open Graph (aperçu au partage : Facebook, LinkedIn, iMessage…) -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="DossierAlberta">
+<meta property="og:site_name" content="DossierManitoba">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
-<meta property="og:title" content="Alberta bills — DossierAlberta">
-<meta property="og:description" content="Bills before Alberta’s Legislative Assembly, with their actual stage, the date of each reading and a link to the official text on assembly.ab.ca.">
-<meta property="og:url" content="https://dossieralberta.ca/en/projets-de-loi">
-<meta property="og:image" content="https://dossieralberta.ca/dossieralberta-partage.png">
+<meta property="og:title" content="Manitoba bills — DossierManitoba">
+<meta property="og:description" content="Bills before Manitoba’s Legislative Assembly, with their actual stage, the date of each reading and a link to the official text on web2.gov.mb.ca.">
+<meta property="og:url" content="https://dossiermanitoba.ca/en/projets-de-loi">
+<meta property="og:image" content="https://dossiermanitoba.ca/dossiermanitoba-partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DossierAlberta — veille citoyenne de l'Assemblée législative de l’Alberta">
+<meta property="og:image:alt" content="DossierManitoba — veille citoyenne de l’Assemblée législative du Manitoba">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Alberta bills — DossierAlberta">
-<meta name="twitter:description" content="Bills before Alberta’s Legislative Assembly, with their actual stage, the date of each reading and a link to the official text on assembly.ab.ca.">
-<meta name="twitter:image" content="https://dossieralberta.ca/dossieralberta-partage.png">
+<meta name="twitter:title" content="Manitoba bills — DossierManitoba">
+<meta name="twitter:description" content="Bills before Manitoba’s Legislative Assembly, with their actual stage, the date of each reading and a link to the official text on web2.gov.mb.ca.">
+<meta name="twitter:image" content="https://dossiermanitoba.ca/dossiermanitoba-partage.png">
 
 <link rel="icon" type="image/svg+xml" href="/commun/nb.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -91,19 +79,19 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://dossieralberta.ca/en/"
+      "item": "https://dossiermanitoba.ca/en/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Bills",
-      "item": "https://dossieralberta.ca/en/projets-de-loi"
+      "item": "https://dossiermanitoba.ca/en/projets-de-loi"
     }
   ]
 }
 </script>
 <link rel="stylesheet" href="/commun/dq.css">
-<!-- Le design de l’Alberta, posé par-dessus dq.css. Il apporte ses polices (Barlow,
+<!-- Le design du Manitoba, posé par-dessus dq.css. Il apporte ses polices (Barlow,
      servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
 <link rel="stylesheet" href="/commun/nb.css">
 </head>
@@ -113,8 +101,8 @@
      données par renderTicker() (appelé une fois les datasets chargés). -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span class="ticker-text" id="tickerA">● DossierAlberta — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
-    <span class="ticker-text" id="tickerB">● DossierAlberta — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerA">● DossierManitoba — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierManitoba — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
   </div>
 </div>
 
@@ -129,7 +117,7 @@
            (Pas de balise écrite en toutes lettres dans ce commentaire : elle
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
-      <div class="brand-title">Dossier<span class="brand-blue">Alberta</span></div>
+      <div class="brand-title">Dossier<span class="brand-blue">Manitoba</span></div>
       <p>Qui siège, qui légifère, qui vote quoi</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
@@ -149,7 +137,7 @@
         <span data-i18n="nav.villes">Cities</span>
       </summary>
       <ul>
-        <!-- Alberta : aucun volet de ville pour l'instant. -->
+        <!-- Manitoba : aucun volet de ville pour l'instant. -->
         <li class="villes-rtv"><a id="lienRtv" href="/en/represente-ta-ville">+ <span data-i18n="nav.rtv">Represent your city</span></a></li>
       </ul>
     </details>
@@ -169,14 +157,16 @@
     <!-- De vrais liens, pas des <button> : un moteur de recherche ne suit pas un bouton, et
          /ministres, /projets-de-loi, /votes et /lexique n'avaient aucun lien qu'il puisse suivre. -->
     <a href="/en/" data-view="apercu"><span class="n">01</span><span data-i18n="nav.apercu">Overview</span></a>
-    <a href="/en/ministres" data-view="ministres"><span class="n">02</span><span data-i18n="nav.ministres">Ministers</span></a>
-    <a class="active" aria-current="page" href="/en/projets-de-loi" data-view="projets"><span class="n">03</span><span data-i18n="nav.projets">Bills</span></a>
+    <!-- Ministres a quitté la barre le 4 déc. 2026 : au Manitoba, le Conseil des ministres
+         n'est publié que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres. Le site ne
+         montre pas une page vide ; la page Sources dit ce qui manque et pourquoi. -->
+    <a class="active" aria-current="page" href="/en/projets-de-loi" data-view="projets"><span class="n">02</span><span data-i18n="nav.projets">Bills</span></a>
     <!-- Votes a quitté la barre le 30 oct. 2026 : les votes vivent dans les cartes des projets de
          loi, et /votes reste lié du pied de page et de la page des projets. -->
     <!-- N.-B. : l'onglet Archives, comme chez DQ (Martin, 9 nov. 2026), même avant la première
          législature terminée. Toujours pas de page Promesses : aucune promesse du N.-B. -->
-    <a href="/en/archives" data-view="archives"><span class="n">04</span><span data-i18n="nav.archives">Archives</span></a>
-    <a href="/en/lexique" data-view="lexique"><span class="n">05</span><span data-i18n="nav.lexique">Glossary</span></a>
+    <a href="/en/archives" data-view="archives"><span class="n">03</span><span data-i18n="nav.archives">Archives</span></a>
+    <a href="/en/lexique" data-view="lexique"><span class="n">04</span><span data-i18n="nav.lexique">Glossary</span></a>
     <a href="/mon-dossier?lang=en" data-view="mondossier" class="nav-mondossier"><span class="n">★</span><span data-i18n="nav.mondossier">My file</span></a>
     <!-- Le menu des villes a quitté la barre d'onglets le 9 novembre 2026 : il est redevenu la
          pastille à côté du nom du site, comme chez DossierQuébec. Voir .brand plus haut. -->
@@ -251,11 +241,13 @@ function goToFederal(evt){
     <!-- Hero de vue (refonte brutaliste) -->
     <div class="view-hero">
       <h1 class="hero-h1 hero-h1-md">
-        <span class="hero-sujet" data-i18n="sujet.projets">Alberta bills</span>
+        <span class="hero-sujet" data-i18n="sujet.projets">Manitoba bills</span>
         <span data-i18n="projhero.l1">Bills,</span>
         <span class="hero-outline" data-i18n="projhero.l2">translated plainly.</span>
       </h1>
-      <p class="view-hero-sub" data-i18n="projhero.sub">Every bill with its real stage and the date of each reading. The full text is always one click away on assembly.ab.ca.</p>
+      <!-- Ne plus promettre « son étape réelle et la date de chaque lecture » (4 déc. 2026) :
+           l'Assemblée ne publie le relevé daté des étapes que sur www.gov.mb.ca, qu'on ne lit pas. -->
+      <p class="view-hero-sub" data-i18n="projhero.sub">Every bill with its official title in both languages and the Assembly's explanatory note. The full text is always one click away on web2.gov.mb.ca.</p>
 
       <!-- Recherche façon maquette + 4 filtres rapides (actif = noir/jaune) -->
       <div class="projets-controls">
@@ -282,9 +274,8 @@ function goToFederal(evt){
       <!-- #etapes : les étapes du Lexique, plutôt que le haut de la page (lobbyistes d'abord). -->
       <a class="legend-link" href="/en/lexique#etapes" data-i18n="legend.link">What are these stages? → Glossary</a>
     </div>
-    <!-- Les votes nominaux sont dans chaque carte (« Qui a voté… ») ; la liste complète, motions
-         comprises, reste sur /votes (30 oct. 2026). -->
-    <p class="archives-note" id="lienTousVotes"><a href="/en/votes" data-i18n="projets.tousvotes">All recorded votes, motions included →</a></p>
+    <!-- La note « Tous les votes nominaux » est retirée le 4 déc. 2026 avec la page /votes :
+         le Manitoba ne publie ses procès-verbaux que sur www.gov.mb.ca, qu'on ne lit pas. -->
 
     <!-- Titre de résultats (change avec le filtre actif) -->
     <div class="section-head min-group-head" id="billsResultHead">
@@ -295,149 +286,280 @@ function goToFederal(evt){
     <div id="billsList"></div>
     <div class="prerendu" data-prerendu="bills">
       <ul aria-label="Bills">
-        <li><b><a href="/en/projets-de-loi/44-31-2">Bill 44</a></b> — Justice, Public Safety and Information Statutes Amendment Act, 2026 <span class="pr-meta">· Passed third reading on 2026-12-02, awaiting Royal Assent</span></li>
-        <li><b><a href="/en/projets-de-loi/39-31-2">Bill 39</a></b> — Health Statutes Amendment Act, 2026 (No. 2) <span class="pr-meta">· Passed third reading on 2026-12-02, awaiting Royal Assent</span></li>
-        <li><b><a href="/en/projets-de-loi/219-31-2">Bill 219</a></b> — Labour Relations (Common Employer) Amendment Act, 2026 <span class="pr-meta">· Introduced on 2026-12-01</span></li>
-        <li><b><a href="/en/projets-de-loi/217-31-2">Bill 217</a></b> — Prohibiting Ownership of Agricultural Lands (Pension Plans and Trust Corporations) Act <span class="pr-meta">· Introduced on 2026-12-01</span></li>
-        <li><b><a href="/en/projets-de-loi/45-31-2">Bill 45</a></b> — Natural Gas Infrastructure Act <span class="pr-meta">· Passed third reading on 2026-12-01, awaiting Royal Assent</span></li>
-        <li><b><a href="/en/projets-de-loi/43-31-2">Bill 43</a></b> — Transportation (Safe and Sensible Roads) Statutes Amendment Act, 2026 <span class="pr-meta">· Passed third reading on 2026-12-01, awaiting Royal Assent</span></li>
-        <li><b><a href="/en/projets-de-loi/42-31-2">Bill 42</a></b> — Energy, Environment and Utilities Statutes Amendment Act, 2026 <span class="pr-meta">· Passed third reading on 2026-12-01, awaiting Royal Assent</span></li>
-        <li><b><a href="/en/projets-de-loi/218-31-2">Bill 218</a></b> — Student Financial Assistance (Interest-Free Loans) Amendment Act, 2026 <span class="pr-meta">· Introduced on 2026-11-30</span></li>
-        <li><b><a href="/en/projets-de-loi/213-31-2">Bill 213</a></b> — Alberta Personal Income Tax (Emergency Services Volunteer Tax Credits) Amendment Act, 2026 <span class="pr-meta">· Passed third reading on 2026-11-30, awaiting Royal Assent</span></li>
-        <li><b><a href="/en/projets-de-loi/41-31-2">Bill 41</a></b> — Financial Statutes Amendment Act, 2026 (No. 2) ($) <span class="pr-meta">· Passed third reading on 2026-11-25, awaiting Royal Assent</span></li>
-        <li><b><a href="/en/projets-de-loi/40-31-2">Bill 40</a></b> — Electoral Divisions Act <span class="pr-meta">· Passed third reading on 2026-11-25, awaiting Royal Assent</span></li>
-        <li><b><a href="/en/projets-de-loi/35-31-2">Bill 35</a></b> — Education and Childcare (Securing Parental Involvement) Statutes Amendment Act, 2026 <span class="pr-meta">· Passed third reading on 2026-11-24, awaiting Royal Assent</span></li>
-        <li><b><a href="/en/projets-de-loi/216-31-2">Bill 216</a></b> — Property Statutes (Grocery Store Property Controls) Amendment Act, 2026 <span class="pr-meta">· Introduced on 2026-11-23</span></li>
-        <li><b><a href="/en/projets-de-loi/37-31-2">Bill 37</a></b> — Miscellaneous Statutes Amendment Act, 2026 <span class="pr-meta">· Passed third reading on 2026-11-23, awaiting Royal Assent</span></li>
-        <li><b><a href="/en/projets-de-loi/38-31-2">Bill 38</a></b> — Advanced Education Statutes Amendment Act, 2026 <span class="pr-meta">· Passed third reading on 2026-11-19, awaiting Royal Assent</span></li>
-        <li><b><a href="/en/projets-de-loi/36-31-2">Bill 36</a></b> — Children and Family Services (Supporting Alberta Families) Statutes Amendment Act, 2026 <span class="pr-meta">· Passed third reading on 2026-11-19, awaiting Royal Assent</span></li>
-        <li><b><a href="/en/projets-de-loi/215-31-2">Bill 215</a></b> — Municipal Government (Reserve Land Use) Amendment Act, 2026 <span class="pr-meta">· Introduced on 2026-11-18</span></li>
-        <li><b><a href="/en/projets-de-loi/34-31-2">Bill 34</a></b> — Service Alberta and Red Tape Reduction Statutes Amendment Act, 2026 <span class="pr-meta">· Passed third reading on 2026-11-18, awaiting Royal Assent</span></li>
-        <li><b><a href="/en/projets-de-loi/214-31-2">Bill 214</a></b> — Alberta Health Care Insurance (Protecting Public Health Care) Amendment Act, 2026 <span class="pr-meta">· Defeated on 2026-11-30</span></li>
-        <li><b><a href="/en/projets-de-loi/33-31-2">Bill 33</a></b> — Justice Statutes Amendment Act, 2026 (No. 2) <span class="pr-meta">· Passed third reading on 2026-11-05, awaiting Royal Assent</span></li>
-        <li><b><a href="/en/projets-de-loi/211-31-2">Bill 211</a></b> — Patient Outcomes Reporting Act <span class="pr-meta">· Defeated on 2026-11-02</span></li>
-        <li><b><a href="/en/projets-de-loi/Pr2-31-2">Bill Pr2</a></b> — Prairie Bible Institute Amendment Act, 2026 <span class="pr-meta">· Received Royal Assent on 2026-05-14</span></li>
-        <li><b><a href="/en/projets-de-loi/Pr1-31-2">Bill Pr1</a></b> — The Ranchmen’s Club Ordinance Amendment Act, 2026 <span class="pr-meta">· Received Royal Assent on 2026-05-14</span></li>
-        <li><b><a href="/en/projets-de-loi/207-31-2">Bill 207</a></b> — Primary Provincial Industries Recognition Statutes Amendment Act, 2026 <span class="pr-meta">· Received Royal Assent on 2026-05-14 (SA 2026 c11)</span></li>
-        <li><b><a href="/en/projets-de-loi/32-31-2">Bill 32</a></b> — Electoral Boundaries Commission Amendment Act, 2026 <span class="pr-meta">· Received Royal Assent on 2026-05-14 (SA 2026 c7)</span></li>
-        <li><b><a href="/en/projets-de-loi/31-31-2">Bill 31</a></b> — Red Tape Reduction Statutes Amendment Act, 2026 <span class="pr-meta">· Received Royal Assent on 2026-05-14 (SA 2026 c12)</span></li>
-        <li><b><a href="/en/projets-de-loi/30-31-2">Bill 30</a></b> — Expedited 120-Day Approvals Act <span class="pr-meta">· Received Royal Assent on 2026-05-14 (SA 2026 cE-12.8)</span></li>
-        <li><b><a href="/en/projets-de-loi/29-31-2">Bill 29</a></b> — Health Statutes Amendment Act, 2026 <span class="pr-meta">· Received Royal Assent on 2026-05-14 (SA 2026 c9)</span></li>
-        <li><b><a href="/en/projets-de-loi/28-31-2">Bill 28</a></b> — Municipal Affairs and Housing Statutes Amendment Act, 2026 <span class="pr-meta">· Received Royal Assent on 2026-05-14 (SA 2026 c10)</span></li>
-        <li><b><a href="/en/projets-de-loi/27-31-2">Bill 27</a></b> — Financial Statutes Amendment Act, 2026 <span class="pr-meta">· Received Royal Assent on 2026-05-14 (SA 2026 c8)</span></li>
-        <li><b><a href="/en/projets-de-loi/26-31-2">Bill 26</a></b> — Immigration Oversight Act <span class="pr-meta">· Received Royal Assent on 2026-05-14 (SA 2026 cI-0.3)</span></li>
-        <li><b><a href="/en/projets-de-loi/25-31-2">Bill 25</a></b> — An Act to Remove Politics and Ideology from Classrooms and Amend the Education Act, 2026 <span class="pr-meta">· Received Royal Assent on 2026-05-14 (SA 2026 c13)</span></li>
-        <li><b><a href="/en/projets-de-loi/24-31-2">Bill 24</a></b> — Alberta Whisky Act <span class="pr-meta">· Received Royal Assent on 2026-05-14 (SA 2026 cA-37.7)</span></li>
-        <li><b><a href="/en/projets-de-loi/22-31-2">Bill 22</a></b> — Animal Protection Amendment Act, 2026 <span class="pr-meta">· Received Royal Assent on 2026-05-14 (SA 2026 c6)</span></li>
-        <li><b><a href="/en/projets-de-loi/18-31-2">Bill 18</a></b> — Safeguards for Last Resort Termination of Life Act <span class="pr-meta">· Received Royal Assent on 2026-05-14 (SA 2026 cS-0.3)</span></li>
-        <li><b><a href="/en/projets-de-loi/212-31-2">Bill 212</a></b> — Pharmacy Statutes (Rewards Points) Amendment Act, 2026 <span class="pr-meta">· Withdrawn on 2026-11-16</span></li>
-        <li><b><a href="/en/projets-de-loi/210-31-2">Bill 210</a></b> — Consumer Protection (Fraud Prevention Measures) Amendment Act, 2026 <span class="pr-meta">· Defeated on 2026-05-11</span></li>
-        <li><b><a href="/en/projets-de-loi/209-31-2">Bill 209</a></b> — Consumer Protection (Affordability Measures) Amendment Act, 2026 <span class="pr-meta">· Defeated on 2026-05-11</span></li>
-        <li><b><a href="/en/projets-de-loi/208-31-2">Bill 208</a></b> — Tobacco, Smoking and Vaping Reduction Amendment Act, 2026 <span class="pr-meta">· Referred on 2026-04-20 to the Standing Committee on Alberta's Economic Future</span></li>
-        <li><b><a href="/en/projets-de-loi/23-31-2">Bill 23</a></b> — Justice Statutes Amendment Act, 2026 <span class="pr-meta">· Received Royal Assent on 2026-04-16 (SA 2026, c4)</span></li>
-        <li><b><a href="/en/projets-de-loi/21-31-2">Bill 21</a></b> — Interprovincial Trade Mutual Recognition Act <span class="pr-meta">· Received Royal Assent on 2026-04-16 (SA 2026, cI-9.5)</span></li>
-        <li><b><a href="/en/projets-de-loi/15-31-2">Bill 15</a></b> — Public Safety and Emergency Services Statutes Amendment Act, 2026 <span class="pr-meta">· Received Royal Assent on 2026-04-16 (SA 2026, c5)</span></li>
-        <li><b><a href="/en/projets-de-loi/20-31-2">Bill 20</a></b> — Appropriation (Supplementary Supply) Act, 2026 ($) <span class="pr-meta">· Received Royal Assent on 2026-03-26 (SA 2026, c2)</span></li>
-        <li><b><a href="/en/projets-de-loi/19-31-2">Bill 19</a></b> — Appropriation Act, 2026 ($) <span class="pr-meta">· Received Royal Assent on 2026-03-26 (SA 2026, c1)</span></li>
-        <li><b><a href="/en/projets-de-loi/17-31-2">Bill 17</a></b> — Fiscal Measures Statutes Amendment Act, 2026 <span class="pr-meta">· Received Royal Assent on 2026-03-26 (SA 2026 c3)</span></li>
-        <li><b><a href="/en/projets-de-loi/16-31-2">Bill 16</a></b> — Traveller Protection and Destination Development Act <span class="pr-meta">· Received Royal Assent on 2026-03-26 (SA 2026, cT-6.7)</span></li>
-        <li><b><a href="/en/projets-de-loi/205-31-2">Bill 205</a></b> — Non-Disclosure Agreements Act <span class="pr-meta">· Referred on 2026-03-23 to the Standing Committee on Families and Communities</span></li>
-        <li><b><a href="/en/projets-de-loi/206-31-2">Bill 206</a></b> — Accessible Alberta Act <span class="pr-meta">· Defeated on 2026-03-23</span></li>
-        <li><b><a href="/en/projets-de-loi/14-31-2">Bill 14</a></b> — Justice Statutes Amendment Act, 2025 <span class="pr-meta">· Received Royal Assent on 2025-12-11 (SA 2025 c22)</span></li>
-        <li><b><a href="/en/projets-de-loi/13-31-2">Bill 13</a></b> — Regulated Professions Neutrality Act <span class="pr-meta">· Received Royal Assent on 2025-12-11 (SA 2025 cR-13.3)</span></li>
-        <li><b><a href="/en/projets-de-loi/12-31-2">Bill 12</a></b> — Financial Statutes Amendment Act, 2025 (No. 2) ($) <span class="pr-meta">· Received Royal Assent on 2025-12-11 (SA 2025 c20)</span></li>
-        <li><b><a href="/en/projets-de-loi/11-31-2">Bill 11</a></b> — Health Statutes Amendment Act, 2025 (No. 2) <span class="pr-meta">· Received Royal Assent on 2025-12-11 (SA 2025 c21)</span></li>
-        <li><b><a href="/en/projets-de-loi/10-31-2">Bill 10</a></b> — Red Tape Reduction Statutes Amendment Act, 2025 (No. 2) <span class="pr-meta">· Received Royal Assent on 2025-12-11 (SA 2025 c25)</span></li>
-        <li><b><a href="/en/projets-de-loi/9-31-2">Bill 9</a></b> — Protecting Alberta’s Children Statutes Amendment Act, 2025 <span class="pr-meta">· Received Royal Assent on 2025-12-11 (SA 2025 c24)</span></li>
-        <li><b><a href="/en/projets-de-loi/8-31-2">Bill 8</a></b> — Utilities Statutes Amendment Act, 2025 <span class="pr-meta">· Received Royal Assent on 2025-12-11 (SA 2025 c26)</span></li>
-        <li><b><a href="/en/projets-de-loi/7-31-2">Bill 7</a></b> — Water Amendment Act, 2025 <span class="pr-meta">· Received Royal Assent on 2025-12-11 (SA 2025 c27)</span></li>
-        <li><b><a href="/en/projets-de-loi/6-31-2">Bill 6</a></b> — Education (Prioritizing Literacy and Numeracy) Amendment Act, 2025 (No. 2) <span class="pr-meta">· Received Royal Assent on 2025-12-11 (SA 2025 c19)</span></li>
-        <li><b><a href="/en/projets-de-loi/5-31-2">Bill 5</a></b> — Miscellaneous Statutes Amendment Act, 2025 <span class="pr-meta">· Received Royal Assent on 2025-12-11 (SA 2025 c23)</span></li>
-        <li><b><a href="/en/projets-de-loi/204-31-2">Bill 204</a></b> — Public Interest Disclosure (Publicly Funded Health Entity Whistleblower Protection) Act <span class="pr-meta">· Defeated on 2026-03-09</span></li>
-        <li><b><a href="/en/projets-de-loi/4-31-2">Bill 4</a></b> — Public Safety and Emergency Services Statutes Amendment Act, 2025 (No. 2) <span class="pr-meta">· Received Royal Assent on 2025-11-26 (SA 2025 c18)</span></li>
-        <li><b><a href="/en/projets-de-loi/3-31-2">Bill 3</a></b> — Private Vocational Training Amendment Act, 2025 <span class="pr-meta">· Received Royal Assent on 2025-11-26 (SA 2025 c17)</span></li>
-        <li><b><a href="/en/projets-de-loi/1-31-2">Bill 1</a></b> — International Agreements Act <span class="pr-meta">· Received Royal Assent on 2025-11-26 (SA 2025, cI-3.8)</span></li>
-        <li><b><a href="/en/projets-de-loi/203-31-2">Bill 203</a></b> — Energy Storage Planning for Investment Act <span class="pr-meta">· Defeated on 2025-12-01</span></li>
-        <li><b><a href="/en/projets-de-loi/202-31-2">Bill 202</a></b> — Conflicts of Interest (Ethical Governance) Amendment Act, 2025 <span class="pr-meta">· Defeated on 2025-11-24</span></li>
-        <li><b><a href="/en/projets-de-loi/201-31-2">Bill 201</a></b> — Employment Standards (Protecting Workers’ Pay) Amendment Act, 2025 <span class="pr-meta">· Defeated on 2025-11-17</span></li>
-        <li><b><a href="/en/projets-de-loi/2-31-2">Bill 2</a></b> — Back to School Act <span class="pr-meta">· Received Royal Assent on 2025-10-28 (SA 2025 cB-0.5)</span></li>
-        <li><b><a href="/en/projets-de-loi/Pr6-31-1">Bill Pr6</a></b> — Burman University Amendment Act, 2025 <span class="pr-meta">· Received Royal Assent on 2025-05-15 (SA 2025 c28)</span></li>
-        <li><b><a href="/en/projets-de-loi/Pr5-31-1">Bill Pr5</a></b> — Community Foundation of Lethbridge and Southwestern Alberta Act <span class="pr-meta">· Received Royal Assent on 2025-05-15 (SA 2025 c29)</span></li>
-        <li><b><a href="/en/projets-de-loi/55-31-1">Bill 55</a></b> — Health Statutes Amendment Act, 2025 <span class="pr-meta">· Received Royal Assent on 2025-05-15 (SA 2025 c10)</span></li>
-        <li><b><a href="/en/projets-de-loi/54-31-1">Bill 54</a></b> — Election Statutes Amendment Act, 2025 <span class="pr-meta">· Received Royal Assent on 2025-05-15 (SA 2025 c7)</span></li>
-        <li><b><a href="/en/projets-de-loi/53-31-1">Bill 53</a></b> — Compassionate Intervention Act <span class="pr-meta">· Received Royal Assent on 2025-05-15 (SA 2025 cC-21.5)</span></li>
-        <li><b><a href="/en/projets-de-loi/52-31-1">Bill 52</a></b> — Energy and Utilities Statutes Amendment Act, 2025 <span class="pr-meta">· Received Royal Assent on 2025-05-15 (SA 2025 c8)</span></li>
-        <li><b><a href="/en/projets-de-loi/51-31-1">Bill 51</a></b> — Education Amendment Act, 2025 <span class="pr-meta">· Received Royal Assent on 2025-05-15 (SA 2025 c6)</span></li>
-        <li><b><a href="/en/projets-de-loi/50-31-1">Bill 50</a></b> — Municipal Affairs Statutes Amendment Act, 2025 <span class="pr-meta">· Received Royal Assent on 2025-05-15 (SA 2025 c13)</span></li>
-        <li><b><a href="/en/projets-de-loi/49-31-1">Bill 49</a></b> — Public Safety and Emergency Services Statutes Amendment Act, 2025 <span class="pr-meta">· Received Royal Assent on 2025-05-15 (SA 2025 c14)</span></li>
-        <li><b><a href="/en/projets-de-loi/48-31-1">Bill 48</a></b> — iGaming Alberta Act <span class="pr-meta">· Received Royal Assent on 2025-05-15 (SA 2025 cI-0.2)</span></li>
-        <li><b><a href="/en/projets-de-loi/47-31-1">Bill 47</a></b> — Automobile Insurance Act <span class="pr-meta">· Received Royal Assent on 2025-05-15 (SA 2025 cA-47)</span></li>
-        <li><b><a href="/en/projets-de-loi/46-31-1">Bill 46</a></b> — Information and Privacy Statutes Amendment Act, 2025 <span class="pr-meta">· Received Royal Assent on 2025-05-15 (SA 2025 c11)</span></li>
-        <li><b><a href="/en/projets-de-loi/45-31-1">Bill 45</a></b> — Critical Infrastructure Defence Amendment Act, 2025 <span class="pr-meta">· Received Royal Assent on 2025-05-15 (SA 2025 c5)</span></li>
-        <li><b><a href="/en/projets-de-loi/44-31-1">Bill 44</a></b> — Agricultural Operation Practices Amendment Act, 2025 <span class="pr-meta">· Received Royal Assent on 2025-05-15 (SA 2025 c4)</span></li>
-        <li><b><a href="/en/projets-de-loi/41-31-1">Bill 41</a></b> — Wildlife Amendment Act, 2025 <span class="pr-meta">· Received Royal Assent on 2025-05-15 (SA 2025 c16)</span></li>
-        <li><b><a href="/en/projets-de-loi/40-31-1">Bill 40</a></b> — Professional Governance Act <span class="pr-meta">· Received Royal Assent on 2025-05-15 (SA 2025 cP-25.5)</span></li>
-        <li><b><a href="/en/projets-de-loi/39-31-1">Bill 39</a></b> — Financial Statutes Amendment Act, 2025 ($) <span class="pr-meta">· Received Royal Assent on 2025-05-15 (SA 2025 c9)</span></li>
-        <li><b><a href="/en/projets-de-loi/38-31-1">Bill 38</a></b> — Red Tape Reduction Statutes Amendment Act, 2025 <span class="pr-meta">· Received Royal Assent on 2025-05-15 (SA 2025 c15)</span></li>
-        <li><b><a href="/en/projets-de-loi/37-31-1">Bill 37</a></b> — Mental Health Services Protection Amendment Act, 2025 <span class="pr-meta">· Received Royal Assent on 2025-05-15 (SA 2025 c12)</span></li>
-        <li><b><a href="/en/projets-de-loi/206-31-1">Bill 206</a></b> — Child and Youth Advocate (Parent and Guardian Liaison) Amendment Act, 2024 <span class="pr-meta">· Received Royal Assent on 2025-03-27 (SA 2025 c3)</span></li>
-        <li><b><a href="/en/projets-de-loi/43-31-1">Bill 43</a></b> — Appropriation (Supplementary Supply) Act, 2025 ($) <span class="pr-meta">· Received Royal Assent on 2025-03-27 (SA 2025 c2)</span></li>
-        <li><b><a href="/en/projets-de-loi/42-31-1">Bill 42</a></b> — Appropriation Act, 2025 ($) <span class="pr-meta">· Received Royal Assent on 2025-03-27 (SA 2025 c1)</span></li>
-        <li><b><a href="/en/projets-de-loi/36-31-1">Bill 36</a></b> — Miscellaneous Statutes Amendment Act, 2024 <span class="pr-meta">· Received Royal Assent on 2024-12-05 (SA 2024 c19)</span></li>
-        <li><b><a href="/en/projets-de-loi/35-31-1">Bill 35</a></b> — All-season Resorts Act <span class="pr-meta">· Received Royal Assent on 2024-12-05 (SA 2024 cA-38.5)</span></li>
-        <li><b><a href="/en/projets-de-loi/34-31-1">Bill 34</a></b> — Access to Information Act <span class="pr-meta">· Received Royal Assent on 2024-12-05 (SA 2024 cA-1.4)</span></li>
-        <li><b><a href="/en/projets-de-loi/33-31-1">Bill 33</a></b> — Protection of Privacy Act <span class="pr-meta">· Received Royal Assent on 2024-12-05 (SA 2024 cP-28.5)</span></li>
-        <li><b><a href="/en/projets-de-loi/32-31-1">Bill 32</a></b> — Financial Statutes Amendment Act, 2024 (No. 2) ($) <span class="pr-meta">· Received Royal Assent on 2024-12-05 (SA 2024 c15)</span></li>
-        <li><b><a href="/en/projets-de-loi/31-31-1">Bill 31</a></b> — Justice Statutes Amendment Act, 2024 <span class="pr-meta">· Received Royal Assent on 2024-12-05</span></li>
-        <li><b><a href="/en/projets-de-loi/30-31-1">Bill 30</a></b> — Service Alberta Statutes Amendment Act, 2024 <span class="pr-meta">· Received Royal Assent on 2024-12-05 (SA 2024 c20)</span></li>
-        <li><b><a href="/en/projets-de-loi/29-31-1">Bill 29</a></b> — Fairness and Safety in Sport Act <span class="pr-meta">· Received Royal Assent on 2024-12-05 (SA 2024 cF-2.5)</span></li>
-        <li><b><a href="/en/projets-de-loi/28-31-1">Bill 28</a></b> — Meat Inspection Amendment Act, 2024 <span class="pr-meta">· Received Royal Assent on 2024-12-05 (SA 2024 c18)</span></li>
-        <li><b><a href="/en/projets-de-loi/27-31-1">Bill 27</a></b> — Education Amendment Act, 2024 <span class="pr-meta">· Received Royal Assent on 2024-12-05 (SA 2024 c14)</span></li>
-        <li><b><a href="/en/projets-de-loi/26-31-1">Bill 26</a></b> — Health Statutes Amendment Act, 2024 (No. 2) <span class="pr-meta">· Received Royal Assent on 2024-12-05 (SA 2024 c16)</span></li>
-        <li><b><a href="/en/projets-de-loi/25-31-1">Bill 25</a></b> — Early Learning and Child Care Amendment Act, 2024 <span class="pr-meta">· Received Royal Assent on 2024-12-05 (SA 2024 c13)</span></li>
-        <li><b><a href="/en/projets-de-loi/24-31-1">Bill 24</a></b> — Alberta Bill of Rights Amendment Act, 2024 <span class="pr-meta">· Received Royal Assent on 2024-12-05 (SA 2024 c12)</span></li>
-        <li><b><a href="/en/projets-de-loi/210-31-1">Bill 210</a></b> — Employment Standards (Protecting Workers’ Tips) Amendment Act, 2024 <span class="pr-meta">· Defeated on 2025-04-28</span></li>
-        <li><b><a href="/en/projets-de-loi/213-31-1">Bill 213</a></b> — Cancer Care Delivery Standards Act <span class="pr-meta">· Died on the Order Paper at the end of session 1, last activity on 2024-12-03</span></li>
-        <li><b><a href="/en/projets-de-loi/215-31-1">Bill 215</a></b> — Prohibiting Ownership of Agricultural Lands (Pension Plans and Trust Corporations) Act <span class="pr-meta">· Died on the Order Paper at the end of session 1, last activity on 2024-11-28</span></li>
-        <li><b><a href="/en/projets-de-loi/209-31-1">Bill 209</a></b> — Reconciliation Implementation Act <span class="pr-meta">· Defeated on 2025-04-14</span></li>
-        <li><b><a href="/en/projets-de-loi/Pr4-31-1">Bill Pr4</a></b> — Rosebud School of the Arts Amendment Act, 2024 <span class="pr-meta">· Received Royal Assent on 2024-05-30 (SA 2024 c23)</span></li>
-        <li><b><a href="/en/projets-de-loi/Pr3-31-1">Bill Pr3</a></b> — Providence Renewal Centre Amendment Act, 2024 <span class="pr-meta">· Received Royal Assent on 2024-05-30 (SA 2024 c22)</span></li>
-        <li><b><a href="/en/projets-de-loi/Pr2-31-1">Bill Pr2</a></b> — Community Foundation of Medicine Hat and Southeastern Alberta Amendment Act, 2024 <span class="pr-meta">· Received Royal Assent on 2024-05-30 (SA 2024 c21)</span></li>
-        <li><b><a href="/en/projets-de-loi/22-31-1">Bill 22</a></b> — Health Statutes Amendment Act, 2024 <span class="pr-meta">· Received Royal Assent on 2024-05-30 (SA 2024 c10)</span></li>
-        <li><b><a href="/en/projets-de-loi/21-31-1">Bill 21</a></b> — Emergency Statutes Amendment Act, 2024 <span class="pr-meta">· Received Royal Assent on 2024-05-30 (SA 2024 c9)</span></li>
-        <li><b><a href="/en/projets-de-loi/20-31-1">Bill 20</a></b> — Municipal Affairs Statutes Amendment Act, 2024 <span class="pr-meta">· Received Royal Assent on 2024-05-30 (SA 2024 c11)</span></li>
-        <li><b><a href="/en/projets-de-loi/18-31-1">Bill 18</a></b> — Provincial Priorities Act <span class="pr-meta">· Received Royal Assent on 2024-05-30 (SA 2024 cP-35.5)</span></li>
-        <li><b><a href="/en/projets-de-loi/214-31-1">Bill 214</a></b> — Eastern Slopes Protection Act <span class="pr-meta">· Died on the Order Paper at the end of session 1, last activity on 2024-05-29</span></li>
-        <li><b><a href="/en/projets-de-loi/212-31-1">Bill 212</a></b> — Organ and Tissue Donor Information Agreement Act <span class="pr-meta">· Defeated on 2025-05-12</span></li>
-        <li><b><a href="/en/projets-de-loi/211-31-1">Bill 211</a></b> — Arts and Creative Economy Advisory Council Act <span class="pr-meta">· Defeated on 2025-05-05</span></li>
-        <li><b><a href="/en/projets-de-loi/204-31-1">Bill 204</a></b> — Municipal Government (National Urban Parks) Amendment Act, 2023 <span class="pr-meta">· Received Royal Assent on 2024-05-16 (SA 2024 c5)</span></li>
-        <li><b><a href="/en/projets-de-loi/19-31-1">Bill 19</a></b> — Utilities Affordability Statutes Amendment Act, 2024 <span class="pr-meta">· Received Royal Assent on 2024-05-16 (SA 2024 c8)</span></li>
-        <li><b><a href="/en/projets-de-loi/17-31-1">Bill 17</a></b> — Canadian Centre of Recovery Excellence Act <span class="pr-meta">· Received Royal Assent on 2024-05-16 (SA 2024 cC-1.5)</span></li>
-        <li><b><a href="/en/projets-de-loi/16-31-1">Bill 16</a></b> — Red Tape Reduction Statutes Amendment Act, 2024 <span class="pr-meta">· Received Royal Assent on 2024-05-16 (SA 2024 c7)</span></li>
-        <li><b><a href="/en/projets-de-loi/13-31-1">Bill 13</a></b> — Real Property Governance Act <span class="pr-meta">· Received Royal Assent on 2024-05-16 (SA 2024 cR-5.3)</span></li>
-        <li><b><a href="/en/projets-de-loi/12-31-1">Bill 12</a></b> — Consumer Protection (Life Leases) Amendment Act, 2024 <span class="pr-meta">· Received Royal Assent on 2024-05-16 (SA 2024 c3)</span></li>
-        <li><b><a href="/en/projets-de-loi/11-31-1">Bill 11</a></b> — Public Safety Statutes Amendment Act, 2024 <span class="pr-meta">· Received Royal Assent on 2024-05-16 (SA 2024 c6)</span></li>
-        <li><b><a href="/en/projets-de-loi/10-31-1">Bill 10</a></b> — Financial Statutes Amendment Act, 2024 ($) <span class="pr-meta">· Received Royal Assent on 2024-05-16 (SA 2024 c4)</span></li>
-        <li><b><a href="/en/projets-de-loi/207-31-1">Bill 207</a></b> — Skilled Trades and Apprenticeship Education (Valuing Skilled Workers) Amendment Act, 2024 <span class="pr-meta">· Defeated on 2024-05-13</span></li>
-        <li><b><a href="/en/projets-de-loi/208-31-1">Bill 208</a></b> — Psycho-Educational Assessment Access Act <span class="pr-meta">· Defeated on 2025-04-07</span></li>
-        <li><b><a href="/en/projets-de-loi/205-31-1">Bill 205</a></b> — Housing Statutes (Housing Security) Amendment Act, 2023 <span class="pr-meta">· Defeated on 2024-04-22</span></li>
-        <li><b><a href="/en/projets-de-loi/203-31-1">Bill 203</a></b> — Foreign Credential Advisory Committee Act <span class="pr-meta">· Received Royal Assent on 2024-03-28 (SA 2024 cF-16.5)</span></li>
-        <li><b><a href="/en/projets-de-loi/15-31-1">Bill 15</a></b> — Appropriation (Supplementary Supply) Act, 2024 ($) <span class="pr-meta">· Received Royal Assent on 2024-03-28 (SA 2024 c2)</span></li>
-        <li><b><a href="/en/projets-de-loi/14-31-1">Bill 14</a></b> — Appropriation Act, 2024 ($) <span class="pr-meta">· Received Royal Assent on 2024-03-28 (SA 2024 c1)</span></li>
-        <li><b><a href="/en/projets-de-loi/Pr1-31-1">Bill Pr1</a></b> — St. Joseph’s College Amendment Act, 2023 <span class="pr-meta">· Received Royal Assent on 2023-12-07 (SA 2023 c14)</span></li>
-        <li><b><a href="/en/projets-de-loi/9-31-1">Bill 9</a></b> — Miscellaneous Statutes Amendment Act, 2023 <span class="pr-meta">· Received Royal Assent on 2023-12-07 (SA 2023 c9)</span></li>
-        <li><b><a href="/en/projets-de-loi/8-31-1">Bill 8</a></b> — Justice Statutes Amendment Act, 2023 <span class="pr-meta">· Received Royal Assent on 2023-12-07 (SA 2023 c8)</span></li>
-        <li><b><a href="/en/projets-de-loi/7-31-1">Bill 7</a></b> — Engineering and Geoscience Professions Amendment Act, 2023 <span class="pr-meta">· Received Royal Assent on 2023-12-07 (SA 2023 c7)</span></li>
-        <li><b><a href="/en/projets-de-loi/6-31-1">Bill 6</a></b> — Public Health Amendment Act, 2023 <span class="pr-meta">· Received Royal Assent on 2023-12-07 (SA 2023 c11)</span></li>
-        <li><b><a href="/en/projets-de-loi/5-31-1">Bill 5</a></b> — Public Sector Employers Amendment Act, 2023 <span class="pr-meta">· Received Royal Assent on 2023-12-07 (SA 2023 c12)</span></li>
-        <li><b><a href="/en/projets-de-loi/4-31-1">Bill 4</a></b> — Tax Statutes Amendment Act, 2023 ($) <span class="pr-meta">· Received Royal Assent on 2023-12-07 (SA 2023 c13)</span></li>
-        <li><b><a href="/en/projets-de-loi/3-31-1">Bill 3</a></b> — Opioid Damages and Health Care Costs Recovery Amendment Act, 2023 <span class="pr-meta">· Received Royal Assent on 2023-12-07 (SA 2023 c10)</span></li>
-        <li><b><a href="/en/projets-de-loi/2-31-1">Bill 2</a></b> — Alberta Pension Protection Act <span class="pr-meta">· Received Royal Assent on 2023-12-07 (SA 2023 cA-29.5)</span></li>
-        <li><b><a href="/en/projets-de-loi/1-31-1">Bill 1</a></b> — Alberta Taxpayer Protection Amendment Act, 2023 <span class="pr-meta">· Received Royal Assent on 2023-12-07 (SA 2023 c6)</span></li>
-        <li><b><a href="/en/projets-de-loi/202-31-1">Bill 202</a></b> — Education (Class Size and Composition) Amendment Act, 2023 <span class="pr-meta">· Defeated on 2023-11-27</span></li>
-        <li><b><a href="/en/projets-de-loi/201-31-1">Bill 201</a></b> — Alberta Health Care Insurance (Access Fees) Amendment Act, 2023 <span class="pr-meta">· Died on the Order Paper at the end of session 1, last activity on 2023-11-20</span></li>
+        <li><b><a href="/en/projets-de-loi/232-43-3">Bill 232</a></b> — The Autism Strategy Act <span class="pr-meta">· Became law on October 29, 2026 (SM 2026, c. 57). Amendments were adopted before final passage.</span></li>
+        <li><b><a href="/en/projets-de-loi/231-43-3">Bill 231</a></b> — The Indigenous Heritage Month Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Became law on October 29, 2026 (SM 2026, c. 56).</span></li>
+        <li><b><a href="/en/projets-de-loi/60-43-3">Bill 60</a></b> — The Appropriation Act, 2026 (Main and Supplementary) <span class="pr-meta">· Became law on October 29, 2026 (SM 2026, c. 48).</span></li>
+        <li><b><a href="/en/projets-de-loi/58-43-3">Bill 58</a></b> — The Limitations Amendment Act (Intimate Partner Violence) <span class="pr-meta">· Became law on October 29, 2026 (SM 2026, c. 55).</span></li>
+        <li><b><a href="/en/projets-de-loi/56-43-3">Bill 56</a></b> — The Liquor, Gaming and Cannabis Control Amendment Act <span class="pr-meta">· Became law on October 29, 2026 (SM 2026, c. 54).</span></li>
+        <li><b><a href="/en/projets-de-loi/55-43-3">Bill 55</a></b> — The Budget Implementation and Tax Statutes Amendment Act, 2026 (2) <span class="pr-meta">· Became law on October 29, 2026 (SM 2026, c. 53).</span></li>
+        <li><b><a href="/en/projets-de-loi/54-43-3">Bill 54</a></b> — The Smoking and Vapour Products Control Amendment Act <span class="pr-meta">· Became law on October 29, 2026 (SM 2026, c. 52).</span></li>
+        <li><b><a href="/en/projets-de-loi/47-43-3">Bill 47</a></b> — The Apprenticeship and Certification Amendment Act <span class="pr-meta">· Became law on October 29, 2026 (SM 2026, c. 51).</span></li>
+        <li><b><a href="/en/projets-de-loi/21-43-3">Bill 21</a></b> — The Drinking Water Safety Amendment Act <span class="pr-meta">· Became law on October 29, 2026 (SM 2026, c. 50).</span></li>
+        <li><b><a href="/en/projets-de-loi/13-43-3">Bill 13</a></b> — The Residential Tenancies Amendment Act <span class="pr-meta">· Became law on October 29, 2026 (SM 2026, c. 49). Amendments were adopted before final passage.</span></li>
+        <li><b><a href="/en/projets-de-loi/301-43-3">Bill 301</a></b> — The Westminster United Church Foundation Incorporation Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 47).</span></li>
+        <li><b><a href="/en/projets-de-loi/300-43-3">Bill 300</a></b> — The Winnipeg Foundation Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 46). Amendments were adopted before final passage.</span></li>
+        <li><b><a href="/en/projets-de-loi/234-43-3">Bill 234</a></b> — The Registered Landscape Architects Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 45).</span></li>
+        <li><b><a href="/en/projets-de-loi/53-43-3">Bill 53</a></b> — The Budget Implementation and Tax Statutes Amendment Act, 2026 <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 44).</span></li>
+        <li><b><a href="/en/projets-de-loi/51-43-3">Bill 51</a></b> — The Public Sector Artificial Intelligence and Cybersecurity Governance Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 43).</span></li>
+        <li><b><a href="/en/projets-de-loi/50-43-3">Bill 50</a></b> — The Pharmaceutical Amendment, Regulated Health Professions Amendment and Public Health Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 42).</span></li>
+        <li><b><a href="/en/projets-de-loi/49-43-3">Bill 49</a></b> — The Business Practices Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 41).</span></li>
+        <li><b><a href="/en/projets-de-loi/48-43-3">Bill 48</a></b> — The Real Property Amendment and Planning Amendment Act (Land Conveyed for Public Purposes) <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 40).</span></li>
+        <li><b><a href="/en/projets-de-loi/46-43-3">Bill 46</a></b> — The Securities Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 39).</span></li>
+        <li><b><a href="/en/projets-de-loi/45-43-3">Bill 45</a></b> — The Yellowquill University College Act and Amendments to The Advanced Education Administration Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 38). Amendments were adopted before final passage.</span></li>
+        <li><b><a href="/en/projets-de-loi/44-43-3">Bill 44</a></b> — The Minor Amendments and Corrections Act, 2026 <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 37).</span></li>
+        <li><b><a href="/en/projets-de-loi/43-43-3">Bill 43</a></b> — The Highway Traffic Amendment and Drivers and Vehicles Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 36).</span></li>
+        <li><b><a href="/en/projets-de-loi/42-43-3">Bill 42</a></b> — The Motor Vehicle Statutes Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 35).</span></li>
+        <li><b><a href="/en/projets-de-loi/41-43-3">Bill 41</a></b> — The Promoting Inclusion in Amateur Sport Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 34).</span></li>
+        <li><b><a href="/en/projets-de-loi/40-43-3">Bill 40</a></b> — The Elections Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 33).</span></li>
+        <li><b><a href="/en/projets-de-loi/39-43-3">Bill 39</a></b> — The Manitoba Hydro Amendment and Tax Administration and Miscellaneous Taxes Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 32).</span></li>
+        <li><b><a href="/en/projets-de-loi/38-43-3">Bill 38</a></b> — The Public Schools Amendment and Manitoba School Boards Association Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 31). Amendments were adopted before final passage.</span></li>
+        <li><b><a href="/en/projets-de-loi/37-43-3">Bill 37</a></b> — The Environmental Statutes Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 30).</span></li>
+        <li><b><a href="/en/projets-de-loi/36-43-3">Bill 36</a></b> — The Child and Family Services Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 29).</span></li>
+        <li><b><a href="/en/projets-de-loi/35-43-3">Bill 35</a></b> — The Adult Learning Centres Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 28).</span></li>
+        <li><b><a href="/en/projets-de-loi/34-43-3">Bill 34</a></b> — The Interprovincial Subpoena Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 27).</span></li>
+        <li><b><a href="/en/projets-de-loi/33-43-3">Bill 33</a></b> — The Planning Amendment and City of Winnipeg Charter Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 26).</span></li>
+        <li><b><a href="/en/projets-de-loi/32-43-3">Bill 32</a></b> — The Improving Access to Breast Cancer Screening Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 25).</span></li>
+        <li><b><a href="/en/projets-de-loi/31-43-3">Bill 31</a></b> — The Highway Traffic Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 24).</span></li>
+        <li><b><a href="/en/projets-de-loi/30-43-3">Bill 30</a></b> — The Intimate Partner Violence Death Review Committee Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 23).</span></li>
+        <li><b><a href="/en/projets-de-loi/29-43-3">Bill 29</a></b> — The University of Winnipeg Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 22).</span></li>
+        <li><b><a href="/en/projets-de-loi/28-43-3">Bill 28</a></b> — The Health System Governance and Accountability Amendment Act (Nurse-to-Patient Ratios) <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 21).</span></li>
+        <li><b><a href="/en/projets-de-loi/27-43-3">Bill 27</a></b> — The Declaration of Principles for Patient Health Care Act and Amendments to The Health System Governance and Accountability Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 20).</span></li>
+        <li><b><a href="/en/projets-de-loi/26-43-3">Bill 26</a></b> — The Health System Governance and Accountability Amendment Act (Eliminating Mandatory Overtime for Nurses) <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 19).</span></li>
+        <li><b><a href="/en/projets-de-loi/23-43-3">Bill 23</a></b> — The Advocate for Children and Youth Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 18).</span></li>
+        <li><b><a href="/en/projets-de-loi/20-43-3">Bill 20</a></b> — The Manitoba Hydro Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 17).</span></li>
+        <li><b><a href="/en/projets-de-loi/19-43-3">Bill 19</a></b> — The Animal Care Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 16).</span></li>
+        <li><b><a href="/en/projets-de-loi/18-43-3">Bill 18</a></b> — The Waste Reduction and Prevention Amendment Act (Strengthening Enforcement) <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 15).</span></li>
+        <li><b><a href="/en/projets-de-loi/17-43-3">Bill 17</a></b> — The Adult Abuse Registry Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 14).</span></li>
+        <li><b><a href="/en/projets-de-loi/16-43-3">Bill 16</a></b> — The Mental Health Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 13).</span></li>
+        <li><b><a href="/en/projets-de-loi/15-43-3">Bill 15</a></b> — The Consumer Protection Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 12).</span></li>
+        <li><b><a href="/en/projets-de-loi/14-43-3">Bill 14</a></b> — The Public Interest Disclosure (Whistleblower Protection) Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 11).</span></li>
+        <li><b><a href="/en/projets-de-loi/11-43-3">Bill 11</a></b> — The Employment Standards Code Amendment Act (Sick Notes for Employee Absences) <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 10). Amendments were adopted before final passage.</span></li>
+        <li><b><a href="/en/projets-de-loi/10-43-3">Bill 10</a></b> — The Employment Standards Code Amendment Act (Attachment Leave for Adoption and Surrogacy) <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 9).</span></li>
+        <li><b><a href="/en/projets-de-loi/9-43-3">Bill 9</a></b> — The Street Weapons Control Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 8).</span></li>
+        <li><b><a href="/en/projets-de-loi/8-43-3">Bill 8</a></b> — The Long-Bladed Weapon Control Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 7).</span></li>
+        <li><b><a href="/en/projets-de-loi/6-43-3">Bill 6</a></b> — The Sign Languages Recognition Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 6). Amendments were adopted before final passage.</span></li>
+        <li><b><a href="/en/projets-de-loi/5-43-3">Bill 5</a></b> — The Accessibility for Manitobans Amendment Act and The Commemoration of Days, Weeks and Months Amendment Act (Access Awareness Week) <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 5). Amendments were adopted before final passage.</span></li>
+        <li><b><a href="/en/projets-de-loi/4-43-3">Bill 4</a></b> — The Constitutional Questions Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 4).</span></li>
+        <li><b><a href="/en/projets-de-loi/3-43-3">Bill 3</a></b> — The Manitoba Public Insurance Corporation Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 3).</span></li>
+        <li><b><a href="/en/projets-de-loi/2-43-3">Bill 2</a></b> — The Non-Consensual Distribution of Intimate Images Amendment Act <span class="pr-meta">· Became law on June 1, 2026 (SM 2026, c. 2). Amendments were adopted before final passage.</span></li>
+        <li><b><a href="/en/projets-de-loi/52-43-3">Bill 52</a></b> — The Interim Appropriation Act, 2026 <span class="pr-meta">· Became law on March 25, 2026 (SM 2026, c. 1).</span></li>
+        <li><b><a href="/en/projets-de-loi/234-43-2">Bill 234</a></b> — The Pride Month Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Became law on November 6, 2025 (SM 2025, c. 54).</span></li>
+        <li><b><a href="/en/projets-de-loi/225-43-2">Bill 225</a></b> — The Public Schools Amendment Act (Universal Screening for Learning Disabilities) <span class="pr-meta">· Became law on November 6, 2025 (SM 2025, c. 53). Amendments were adopted before final passage.</span></li>
+        <li><b><a href="/en/projets-de-loi/210-43-2">Bill 210</a></b> — The Indigenous Veterans Day Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Became law on November 6, 2025 (SM 2025, c. 52).</span></li>
+        <li><b><a href="/en/projets-de-loi/208-43-2">Bill 208</a></b> — The Manitoba Small Business Month Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Became law on November 6, 2025 (SM 2025, c. 51).</span></li>
+        <li><b><a href="/en/projets-de-loi/52-43-2">Bill 52</a></b> — The Appropriation Act, 2025 <span class="pr-meta">· Became law on November 6, 2025 (SM 2025, c. 42).</span></li>
+        <li><b><a href="/en/projets-de-loi/51-43-2">Bill 51</a></b> — The Budget Implementation and Tax Statutes Amendment Act, 2025 (2) <span class="pr-meta">· Became law on November 6, 2025 (SM 2025, c. 50).</span></li>
+        <li><b><a href="/en/projets-de-loi/48-43-2">Bill 48</a></b> — The Protective Detention and Care of Intoxicated Persons Act <span class="pr-meta">· Became law on November 6, 2025 (SM 2025, c. 49).</span></li>
+        <li><b><a href="/en/projets-de-loi/46-43-2">Bill 46</a></b> — The Budget Implementation and Tax Statutes Amendment Act, 2025 <span class="pr-meta">· Became law on November 6, 2025 (SM 2025, c. 48).</span></li>
+        <li><b><a href="/en/projets-de-loi/40-43-2">Bill 40</a></b> — An Act respecting "O Canada" and Other Observances and Land and Treaty Acknowledgements in Schools (Education Administration Act and Public Schools Act Amended) <span class="pr-meta">· Became law on November 6, 2025 (SM 2025, c. 47). Amendments were adopted before final passage.</span></li>
+        <li><b><a href="/en/projets-de-loi/30-43-2">Bill 30</a></b> — The Election Financing Amendment and Elections Amendment Act <span class="pr-meta">· Became law on November 6, 2025 (SM 2025, c. 46).</span></li>
+        <li><b><a href="/en/projets-de-loi/23-43-2">Bill 23</a></b> — The Public Interest Expression Defence Act <span class="pr-meta">· Became law on November 6, 2025 (SM 2025, c. 45). Amendments were adopted before final passage.</span></li>
+        <li><b><a href="/en/projets-de-loi/12-43-2">Bill 12</a></b> — The Housing and Renewal Corporation Amendment Act <span class="pr-meta">· Became law on November 6, 2025 (SM 2025, c. 44).</span></li>
+        <li><b><a href="/en/projets-de-loi/8-43-2">Bill 8</a></b> — The Liquor, Gaming and Cannabis Control Amendment Act <span class="pr-meta">· Became law on November 6, 2025 (SM 2025, c. 43).</span></li>
+        <li><b><a href="/en/projets-de-loi/232-43-2">Bill 232</a></b> — The Victims of Impaired Drivers Commemoration Day Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 41).</span></li>
+        <li><b><a href="/en/projets-de-loi/47-43-2">Bill 47</a></b> — The Fair Trade in Canada (Internal Trade Mutual Recognition) Act and Amendments to The Commemoration of Days, Weeks and Months Act (Buy Manitoba, Buy Canadian Day) <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 40).</span></li>
+        <li><b><a href="/en/projets-de-loi/44-43-2">Bill 44</a></b> — The Matriarch Circle Act and Amendments to The Commemoration of Days, Weeks and Months Act (Ribbon Skirt Day) <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 39).</span></li>
+        <li><b><a href="/en/projets-de-loi/43-43-2">Bill 43</a></b> — The Human Rights Code Amendment Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 38).</span></li>
+        <li><b><a href="/en/projets-de-loi/42-43-2">Bill 42</a></b> — The Buy Canadian Act (Government Purchases Act Amended) <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 37).</span></li>
+        <li><b><a href="/en/projets-de-loi/41-43-2">Bill 41</a></b> — The Reporting of Supports for Child Survivors of Sexual Assault (Trained Health Professionals and Evidence Collection Kits) Amendment Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 36).</span></li>
+        <li><b><a href="/en/projets-de-loi/39-43-2">Bill 39</a></b> — The Public Schools Amendment Act (Campaign Financing for School Trustees) <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 35).</span></li>
+        <li><b><a href="/en/projets-de-loi/38-43-2">Bill 38</a></b> — The Highway Traffic Amendment Act (Traffic Safety Measures) <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 34).</span></li>
+        <li><b><a href="/en/projets-de-loi/37-43-2">Bill 37</a></b> — The Manitoba Financial Services Authority Act and Amendments to Various Other Acts <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 33).</span></li>
+        <li><b><a href="/en/projets-de-loi/36-43-2">Bill 36</a></b> — The Drivers and Vehicles Amendment and Highway Traffic Amendment Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 32).</span></li>
+        <li><b><a href="/en/projets-de-loi/35-43-2">Bill 35</a></b> — The Manitoba Public Insurance Corporation Amendment Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 31).</span></li>
+        <li><b><a href="/en/projets-de-loi/34-43-2">Bill 34</a></b> — The Highway Traffic Amendment Act (Motor Carrier Enforcement) <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 30).</span></li>
+        <li><b><a href="/en/projets-de-loi/33-43-2">Bill 33</a></b> — The Public Health Amendment Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 29).</span></li>
+        <li><b><a href="/en/projets-de-loi/32-43-2">Bill 32</a></b> — The Residential Tenancies Amendment Act (Measures to Address Unlawful Activities) <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 28).</span></li>
+        <li><b><a href="/en/projets-de-loi/31-43-2">Bill 31</a></b> — The Property Controls for Grocery Stores and Supermarkets Act (Various Acts Amended) <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 27).</span></li>
+        <li><b><a href="/en/projets-de-loi/29-43-2">Bill 29</a></b> — The Workplace Safety and Health Amendment Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 26).</span></li>
+        <li><b><a href="/en/projets-de-loi/28-43-2">Bill 28</a></b> — The Manitoba Hydro Amendment Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 25).</span></li>
+        <li><b><a href="/en/projets-de-loi/27-43-2">Bill 27</a></b> — The Income Tax Amendment Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 24).</span></li>
+        <li><b><a href="/en/projets-de-loi/26-43-2">Bill 26</a></b> — The Vital Statistics Amendment Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 23).</span></li>
+        <li><b><a href="/en/projets-de-loi/25-43-2">Bill 25</a></b> — The Public-Private Partnerships Transparency and Accountability Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 22). Amendments were adopted before final passage.</span></li>
+        <li><b><a href="/en/projets-de-loi/24-43-2">Bill 24</a></b> — The Workers Compensation Amendment Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 21). Amendments were adopted before final passage.</span></li>
+        <li><b><a href="/en/projets-de-loi/22-43-2">Bill 22</a></b> — The Environment Amendment and Waste Reduction and Prevention Amendment Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 20).</span></li>
+        <li><b><a href="/en/projets-de-loi/21-43-2">Bill 21</a></b> — The Protecting Youth in Sports Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 19).</span></li>
+        <li><b><a href="/en/projets-de-loi/20-43-2">Bill 20</a></b> — The Community Child Care Standards Amendment and Education Administration Amendment Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 18).</span></li>
+        <li><b><a href="/en/projets-de-loi/19-43-2">Bill 19</a></b> — The Public Schools Amendment Act (Safe Schools) <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 17).</span></li>
+        <li><b><a href="/en/projets-de-loi/18-43-2">Bill 18</a></b> — The Public Schools Amendment Act (Indigenous Languages of Instruction) <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 16).</span></li>
+        <li><b><a href="/en/projets-de-loi/17-43-2">Bill 17</a></b> — The Public Schools Amendment Act (Nutrition Equality for Lasting Learning Outcomes) <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 15).</span></li>
+        <li><b><a href="/en/projets-de-loi/16-43-2">Bill 16</a></b> — The Municipal Councils and School Boards Elections Amendment and Public Schools Amendment Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 14).</span></li>
+        <li><b><a href="/en/projets-de-loi/15-43-2">Bill 15</a></b> — The Real Estate Services Amendment Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 13).</span></li>
+        <li><b><a href="/en/projets-de-loi/14-43-2">Bill 14</a></b> — The Insurance Amendment Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 12).</span></li>
+        <li><b><a href="/en/projets-de-loi/13-43-2">Bill 13</a></b> — The Minor Amendments and Corrections Act, 2025 <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 11).</span></li>
+        <li><b><a href="/en/projets-de-loi/11-43-2">Bill 11</a></b> — The Oil and Gas Amendment Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 10). Amendments were adopted before final passage.</span></li>
+        <li><b><a href="/en/projets-de-loi/10-43-2">Bill 10</a></b> — The Residential Tenancies Amendment Act (2) <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 9).</span></li>
+        <li><b><a href="/en/projets-de-loi/9-43-2">Bill 9</a></b> — The Liquor, Gaming and Cannabis Control Amendment Act (2) <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 8).</span></li>
+        <li><b><a href="/en/projets-de-loi/7-43-2">Bill 7</a></b> — The Human Tissue Gift Amendment Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 7).</span></li>
+        <li><b><a href="/en/projets-de-loi/6-43-2">Bill 6</a></b> — The Public Schools Amendment Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 6).</span></li>
+        <li><b><a href="/en/projets-de-loi/5-43-2">Bill 5</a></b> — The Highway Traffic Amendment Act (Impaired Driving Measures) <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 5). Amendments were adopted before final passage.</span></li>
+        <li><b><a href="/en/projets-de-loi/4-43-2">Bill 4</a></b> — The Planning Amendment Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 4).</span></li>
+        <li><b><a href="/en/projets-de-loi/3-43-2">Bill 3</a></b> — The City of Winnipeg Charter Amendment and Planning Amendment Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 3).</span></li>
+        <li><b><a href="/en/projets-de-loi/2-43-2">Bill 2</a></b> — The Provincial Court Amendment Act <span class="pr-meta">· Became law on June 3, 2025 (SM 2025, c. 2).</span></li>
+        <li><b><a href="/en/projets-de-loi/45-43-2">Bill 45</a></b> — The Interim Appropriation Act, 2025 <span class="pr-meta">· Became law on March 25, 2025 (SM 2025, c. 1).</span></li>
+        <li><b><a href="/en/projets-de-loi/217-43-1">Bill 217</a></b> — The Men's Mental Health Awareness Week Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Became law on November 7, 2024 (SM 2024, c. 38).</span></li>
+        <li><b><a href="/en/projets-de-loi/43-43-1">Bill 43</a></b> — The Appropriation Act, 2024 <span class="pr-meta">· Became law on November 7, 2024 (SM 2024, c. 30).</span></li>
+        <li><b><a href="/en/projets-de-loi/39-43-1">Bill 39</a></b> — The Long-Bladed Weapon Control Act <span class="pr-meta">· Became law on November 7, 2024 (SM 2024, c. 37). Amendments were adopted before final passage.</span></li>
+        <li><b><a href="/en/projets-de-loi/38-43-1">Bill 38</a></b> — An Act Respecting Child and Family Services (Indigenous Jurisdiction and Other Amendments) <span class="pr-meta">· Became law on November 7, 2024 (SM 2024, c. 36).</span></li>
+        <li><b><a href="/en/projets-de-loi/37-43-1">Bill 37</a></b> — The Budget Implementation and Tax Statutes Amendment Act, 2024 <span class="pr-meta">· Became law on November 7, 2024 (SM 2024, c. 35). Amendments were adopted before final passage.</span></li>
+        <li><b><a href="/en/projets-de-loi/21-43-1">Bill 21</a></b> — The Public Schools Amendment Act <span class="pr-meta">· Became law on November 7, 2024 (SM 2024, c. 34). Amendments were adopted before final passage.</span></li>
+        <li><b><a href="/en/projets-de-loi/16-43-1">Bill 16</a></b> — The Regulatory Accountability Reporting Act and Amendments to the Statutes and Regulations Act <span class="pr-meta">· Became law on November 7, 2024 (SM 2024, c. 33).</span></li>
+        <li><b><a href="/en/projets-de-loi/9-43-1">Bill 9</a></b> — The Employment Standards Code Amendment Act <span class="pr-meta">· Became law on November 7, 2024 (SM 2024, c. 32).</span></li>
+        <li><b><a href="/en/projets-de-loi/7-43-1">Bill 7</a></b> — The Public Sector Construction Projects (Tendering) Repeal Act <span class="pr-meta">· Became law on November 7, 2024 (SM 2024, c. 31).</span></li>
+        <li><b><a href="/en/projets-de-loi/212-43-1">Bill 212</a></b> — The Asian Heritage Month Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 29).</span></li>
+        <li><b><a href="/en/projets-de-loi/211-43-1">Bill 211</a></b> — The Drivers and Vehicles Amendment Act (Manitoba Parks Licence Plates) <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 28).</span></li>
+        <li><b><a href="/en/projets-de-loi/208-43-1">Bill 208</a></b> — The Two-Spirit and Transgender Day of Visibility Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 27).</span></li>
+        <li><b><a href="/en/projets-de-loi/207-43-1">Bill 207</a></b> — The Islamic Heritage Month Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 26).</span></li>
+        <li><b><a href="/en/projets-de-loi/202-43-1">Bill 202</a></b> — The Community Foundation Day Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 25).</span></li>
+        <li><b><a href="/en/projets-de-loi/201-43-1">Bill 201</a></b> — The Manitoba Emblems Amendment Act (Provincial Stone) <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 24).</span></li>
+        <li><b><a href="/en/projets-de-loi/36-43-1">Bill 36</a></b> — The Regulated Health Professions Amendment Act <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 23).</span></li>
+        <li><b><a href="/en/projets-de-loi/34-43-1">Bill 34</a></b> — The Liquor, Gaming and Cannabis Control Amendment Act <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 22).</span></li>
+        <li><b><a href="/en/projets-de-loi/33-43-1">Bill 33</a></b> — The Change of Name Amendment Act (3) <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 21).</span></li>
+        <li><b><a href="/en/projets-de-loi/31-43-1">Bill 31</a></b> — The Captured Carbon Storage Act <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 20).</span></li>
+        <li><b><a href="/en/projets-de-loi/30-43-1">Bill 30</a></b> — The Unexplained Wealth Act (Criminal Property Forfeiture Act and Corporations Act Amended) <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 19).</span></li>
+        <li><b><a href="/en/projets-de-loi/29-43-1">Bill 29</a></b> — The Body Armour and Fortified Vehicle Control Amendment Act <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 18).</span></li>
+        <li><b><a href="/en/projets-de-loi/24-43-1">Bill 24</a></b> — The Intimate Image Protection Amendment Act (Distribution of Fake Intimate Images) <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 17).</span></li>
+        <li><b><a href="/en/projets-de-loi/23-43-1">Bill 23</a></b> — The Change of Name Amendment Act (2) <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 16).</span></li>
+        <li><b><a href="/en/projets-de-loi/22-43-1">Bill 22</a></b> — The Celebration of Nigerian Independence Day Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 15).</span></li>
+        <li><b><a href="/en/projets-de-loi/20-43-1">Bill 20</a></b> — The Highway Traffic Amendment Act <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 14).</span></li>
+        <li><b><a href="/en/projets-de-loi/19-43-1">Bill 19</a></b> — The Drivers and Vehicles Amendment Act <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 13).</span></li>
+        <li><b><a href="/en/projets-de-loi/18-43-1">Bill 18</a></b> — The Community Child Care Standards Amendment Act <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 12).</span></li>
+        <li><b><a href="/en/projets-de-loi/17-43-1">Bill 17</a></b> — The Workplace Safety and Health Amendment Act <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 11).</span></li>
+        <li><b><a href="/en/projets-de-loi/15-43-1">Bill 15</a></b> — The Credit Unions and Caisses Populaires Amendment Act <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 10).</span></li>
+        <li><b><a href="/en/projets-de-loi/14-43-1">Bill 14</a></b> — The Minor Amendments and Corrections Act, 2024 <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 9).</span></li>
+        <li><b><a href="/en/projets-de-loi/13-43-1">Bill 13</a></b> — The Emergency Medical Response and Stretcher Transportation Amendment Act <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 8).</span></li>
+        <li><b><a href="/en/projets-de-loi/11-43-1">Bill 11</a></b> — The Statutes and Regulations Amendment and Interpretation Amendment Act <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 7).</span></li>
+        <li><b><a href="/en/projets-de-loi/10-43-1">Bill 10</a></b> — The Advanced Education Administration Amendment Act <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 6). Amendments were adopted before final passage.</span></li>
+        <li><b><a href="/en/projets-de-loi/8-43-1">Bill 8</a></b> — The Safe Access to Abortion Services Act <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 5).</span></li>
+        <li><b><a href="/en/projets-de-loi/6-43-1">Bill 6</a></b> — The Manitoba Assistance Amendment Act <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 4).</span></li>
+        <li><b><a href="/en/projets-de-loi/5-43-1">Bill 5</a></b> — The Adult Literacy Act <span class="pr-meta">· Became law on June 4, 2024 (SM 2024, c. 3).</span></li>
+        <li><b><a href="/en/projets-de-loi/200-43-1">Bill 200</a></b> — The Firefighters Recognition Day Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Became law on April 24, 2024 (SM 2024, c. 2).</span></li>
+        <li><b><a href="/en/projets-de-loi/25-43-1">Bill 25</a></b> — The Interim Appropriation Act, 2024 <span class="pr-meta">· Became law on March 14, 2024 (SM 2024, c. 1).</span></li>
+        <li><b><a href="/en/projets-de-loi/4-43-1">Bill 4</a></b> — The Employment Standards Code Amendment and Interpretation Amendment Act (Orange Shirt Day) <span class="pr-meta">· Became law on December 7, 2023 (SM 2023, c. 50).</span></li>
+        <li><b><a href="/en/projets-de-loi/3-43-1">Bill 3</a></b> — The Fuel Tax Amendment Act (Fuel Tax Holiday) <span class="pr-meta">· Became law on December 7, 2023 (SM 2023, c. 49). Amendments were adopted before final passage.</span></li>
+        <li><b><a href="/en/projets-de-loi/2-43-1">Bill 2</a></b> — The Louis Riel Act <span class="pr-meta">· Became law on December 7, 2023 (SM 2023, c. 48).</span></li>
+        <li><b><a href="/en/projets-de-loi/228-43-4">Bill 228</a></b> — The Moose Hide Campaign Day Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/227-43-4">Bill 227</a></b> — The Climate Action Month Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/226-43-4">Bill 226</a></b> — The Celebration of Philippine Independence Day Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/225-43-4">Bill 225</a></b> — The Highway Traffic Amendment Act (Impaired Driving Measures) <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/224-43-4">Bill 224</a></b> — The Catholic Schools Week Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/223-43-4">Bill 223</a></b> — The Residency Requirements for Elections Act (Various Acts Amended) <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/222-43-4">Bill 222</a></b> — The Municipal Councils and School Boards Elections Amendment Act <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/221-43-4">Bill 221</a></b> — The Wildlife Amendment Act <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/220-43-4">Bill 220</a></b> — The Health System Governance and Accountability Amendment Act (Reporting When Timely Care Not Available) <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/219-43-4">Bill 219</a></b> — The Specialist Wait Time Reporting Act <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/218-43-4">Bill 218</a></b> — The Highway Traffic Amendment Act (Speed Limits on Provincial Roads) <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/217-43-4">Bill 217</a></b> — The Highway Traffic Amendment Act (Increased Penalties for Passing School Buses) <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/216-43-4">Bill 216</a></b> — The School Bus Seat Belt Safety Act <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/215-43-4">Bill 215</a></b> — The Fiscal Responsibility and Taxpayer Protection Amendment Act <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/214-43-4">Bill 214</a></b> — The Municipal Assessment Amendment Act <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/213-43-4">Bill 213</a></b> — The Workers Compensation Amendment Act (Distribution of Surplus Funds) <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/212-43-4">Bill 212</a></b> — The Manitoba Hydro Amendment Act (Net-Metering Agreements) <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/211-43-4">Bill 211</a></b> — The Retail Sales Tax Amendment Act (Farmer's Identification Number) <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/210-43-4">Bill 210</a></b> — The Drivers and Vehicles Amendment Act (Veteran Status on Drivers' Licences and Identification Cards) <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/209-43-4">Bill 209</a></b> — The Buildings Amendment Act (Radon Notice) <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/208-43-4">Bill 208</a></b> — The Pharmaceutical Amendment Act <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/207-43-4">Bill 207</a></b> — The Christian Heritage Month Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/206-43-4">Bill 206</a></b> — The Deaf Awareness Week and Day of Sign Languages Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/205-43-4">Bill 205</a></b> — The Highway Traffic Amendment Act (Stalking-Related Measures) <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/204-43-4">Bill 204</a></b> — The Criminal Trespassers Act and Amendments to The Occupiers' Liability Act <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/201-43-4">Bill 201</a></b> — The Conflict of Interest (Members and Ministers) Amendment Act <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/200-43-4">Bill 200</a></b> — The Missing Persons Amendment Act (Indigo Alert) <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/7-43-4">Bill 7</a></b> — The Workers Compensation Amendment Act <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/6-43-4">Bill 6</a></b> — The Child Sexual Exploitation and Human Trafficking Amendment and Domestic Violence and Stalking Amendment Act <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/5-43-4">Bill 5</a></b> — The Residential Tenancies Amendment Act <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/4-43-4">Bill 4</a></b> — The Research Manitoba Amendment Act <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/3-43-4">Bill 3</a></b> — The Private Investigators and Security Guards Amendment Act <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/2-43-4">Bill 2</a></b> — The Livestock and Livestock Products Amendment Act <span class="pr-meta">· Introduced during the current session. The exact stage is not shown here: the Assembly publishes dated bill status only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others.</span></li>
+        <li><b><a href="/en/projets-de-loi/1-43-4">Bill 1</a></b> — An Act respecting the Administration of Oaths of Office — FORMAL BILL (not printed) <span class="pr-meta">· Formal bill, introduced at the opening of the session. The Assembly lists it as a "FORMAL BILL": its text is not published and it has not received Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/242-43-3">Bill 242</a></b> — The Drivers and Vehicles Amendment Act (Veteran Status on Drivers' Licences and Identification Cards) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/241-43-3">Bill 241</a></b> — The Buildings Amendment Act (Radon Notice) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/240-43-3">Bill 240</a></b> — The Pharmaceutical Amendment Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/237-43-3">Bill 237</a></b> — The Emergency 911 Public Safety Answering Point Amendment Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/236-43-3">Bill 236</a></b> — The Public Schools Amendment Act (Chronic Absenteeism Reporting) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/235-43-3">Bill 235</a></b> — The Fiscal Responsibility and Taxpayer Protection Amendment Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/233-43-3">Bill 233</a></b> — The Municipal Assessment Amendment Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/230-43-3">Bill 230</a></b> — The Moose Hide Campaign Day Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/229-43-3">Bill 229</a></b> — The Christian Heritage Month Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/228-43-3">Bill 228</a></b> — The Workers Compensation Amendment Act (Distribution of Surplus Funds) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/227-43-3">Bill 227</a></b> — The Highway Traffic Amendment Act (Impaired Driving Measures) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/226-43-3">Bill 226</a></b> — The Catholic Schools Week Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/225-43-3">Bill 225</a></b> — The Deaf Awareness Week and Day of Sign Languages Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/224-43-3">Bill 224</a></b> — The Residency Requirements for Elections Act (Various Acts Amended) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/223-43-3">Bill 223</a></b> — The Municipal Councils and School Boards Elections Amendment Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/222-43-3">Bill 222</a></b> — The Highway Traffic Amendment Act (Speed Limits on Provincial Roads) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/221-43-3">Bill 221</a></b> — The Highway Traffic Amendment Act (Increased Penalties for Passing School Buses) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/220-43-3">Bill 220</a></b> — The School Bus Seat Belt Safety Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/218-43-3">Bill 218</a></b> — The Climate Action Month Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/217-43-3">Bill 217</a></b> — The Celebration of Philippine Independence Day Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/216-43-3">Bill 216</a></b> — The Elections Amendment Act (Election Day on Saturday) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/215-43-3">Bill 215</a></b> — The Wildlife Amendment Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/214-43-3">Bill 214</a></b> — The Official Time Amendment Act, 2025 <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/213-43-3">Bill 213</a></b> — The Earlier Screening for Breast Cancer Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/212-43-3">Bill 212</a></b> — The Highway Traffic Amendment Act (Stalking-Related Measures) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/211-43-3">Bill 211</a></b> — The Budget Bill Public Accountability Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/210-43-3">Bill 210</a></b> — The Criminal Trespassers Act and Amendments to The Occupiers' Liability Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/209-43-3">Bill 209</a></b> — The Manitoba Hydro Amendment Act (Net-Metering Agreements) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/208-43-3">Bill 208</a></b> — The Retail Sales Tax Amendment Act (Farmer's Identification Number) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/207-43-3">Bill 207</a></b> — The Health System Governance and Accountability Amendment Act (Reporting When Timely Care Not Available) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/206-43-3">Bill 206</a></b> — The Specialist Wait Time Reporting Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/205-43-3">Bill 205</a></b> — The Milk Prices Review Amendment Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/204-43-3">Bill 204</a></b> — The Timely Construction of Residential Housing Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/203-43-3">Bill 203</a></b> — The Correctional Services Amendment Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/202-43-3">Bill 202</a></b> — The Financial Administration Amendment Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/201-43-3">Bill 201</a></b> — The Employment Standards Code Amendment Act (Right to Religious Observance) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/59-43-3">Bill 59</a></b> — The Residential Tenancies Amendment Act (2) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/1-43-3">Bill 1</a></b> — An Act respecting the Administration of Oaths of Office — FORMAL BILL (not printed) <span class="pr-meta">· Formal bill, introduced at the opening of the session. The Assembly lists it as a "FORMAL BILL": its text is not published and it has not received Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/300-43-2">Bill 300</a></b> — The Winnipeg Foundation Amendment Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/236-43-2">Bill 236</a></b> — The Highway Traffic Amendment Act (Stalking-Related Measures) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/233-43-2">Bill 233</a></b> — The Lyme and Other Tick-borne Diseases Awareness Month Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/230-43-2">Bill 230</a></b> — The Grocery Store Food Waste Prevention Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/229-43-2">Bill 229</a></b> — The Human Rights Code Amendment Act (Non-Disclosure Agreements) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/228-43-2">Bill 228</a></b> — The Retail Sales Tax Amendment Act (Farmer's Identification Number) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/227-43-2">Bill 227</a></b> — The Free Trade and Mobility Within Canada Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/226-43-2">Bill 226</a></b> — The Health System Governance and Accountability Amendment Act (Reporting When Timely Care Not Available) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/224-43-2">Bill 224</a></b> — The Budget Bill Public Accountability Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/223-43-2">Bill 223</a></b> — The Official Time Amendment Act, 2025 <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/222-43-2">Bill 222</a></b> — The Criminal Trespassers Act and Amendments to The Occupiers' Liability Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/221-43-2">Bill 221</a></b> — The Wildlife Amendment Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/220-43-2">Bill 220</a></b> — The Criminal Property Forfeiture Amendment Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/219-43-2">Bill 219</a></b> — The Police Services Amendment Act (Obligation to Respond to Police Wrongdoings) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/218-43-2">Bill 218</a></b> — The Climate Action Month Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/217-43-2">Bill 217</a></b> — The Energy Efficiency Disclosure Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/216-43-2">Bill 216</a></b> — The Health System Governance and Accountability Amendment Act (Plebiscite Before Permanent Emergency Room Closure) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/215-43-2">Bill 215</a></b> — The Specialist Wait Time Reporting Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/214-43-2">Bill 214</a></b> — The Board Parity and Diversity Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/213-43-2">Bill 213</a></b> — The Employment Standards Code Amendment Act (Non-Compete Agreements) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/212-43-2">Bill 212</a></b> — The Residential Tenancies Amendment Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/211-43-2">Bill 211</a></b> — The Local Elections Voter Eligibility Act (Various Acts Amended) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/209-43-2">Bill 209</a></b> — The Celebration of Philippine Independence Day Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/207-43-2">Bill 207</a></b> — The Public Schools Amendment Act (Teaching Experience of Principals) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/206-43-2">Bill 206</a></b> — The Homeowner Protection from Unsolicited Purchase Offers Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/205-43-2">Bill 205</a></b> — The Budget Impact Reporting Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/204-43-2">Bill 204</a></b> — The Highway Traffic Amendment Act (Reason for Traffic Stop) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/203-43-2">Bill 203</a></b> — The Earlier Screening for Breast Cancer Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/202-43-2">Bill 202</a></b> — The Manitoba Hydro Amendment Act (Net-Metering Agreements) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/201-43-2">Bill 201</a></b> — The Liquor, Gaming and Cannabis Control Amendment and Manitoba Liquor and Lotteries Corporation Amendment Act (Expanding Liquor Retail) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/50-43-2">Bill 50</a></b> — The Constitutional Questions Amendment Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/49-43-2">Bill 49</a></b> — The Manitoba Public Insurance Corporation Amendment Act (2) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/1-43-2">Bill 1</a></b> — An Act respecting the Administration of Oaths of Office — FORMAL BILL (not printed) <span class="pr-meta">· Formal bill, introduced at the opening of the session. The Assembly lists it as a "FORMAL BILL": its text is not published and it has not received Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/300-43-1">Bill 300</a></b> — The Winnipeg Foundation Amendment Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/223-43-1">Bill 223</a></b> — The Indigenous Veterans Day Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/221-43-1">Bill 221</a></b> — The Earlier Screening for Breast Cancer Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/218-43-1">Bill 218</a></b> — The Celebration of Philippine Independence Day Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/216-43-1">Bill 216</a></b> — The Manitoba Small Business Month Act (Commemoration of Days, Weeks and Months Act Amended) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/214-43-1">Bill 214</a></b> — The Manitoba Hydro Amendment Act (Net-Metering Agreements) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/213-43-1">Bill 213</a></b> — The Liquor, Gaming and Cannabis Control Amendment and Manitoba Liquor and Lotteries Corporation Amendment Act (Expanding Liquor Retail) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/210-43-1">Bill 210</a></b> — The Homeowner Protection from Unsolicited Purchase Offers Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/209-43-1">Bill 209</a></b> — The Provincial Court Amendment Act (Expanded Training for Judges and Judicial Justices of the Peace) <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/203-43-1">Bill 203</a></b> — The Occupiers' Liability Amendment Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/42-43-1">Bill 42</a></b> — The Planning Amendment Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/41-43-1">Bill 41</a></b> — The Provincial Court Amendment Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/40-43-1">Bill 40</a></b> — The City of Winnipeg Charter Amendment and Planning Amendment Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/26-43-1">Bill 26</a></b> — The Residential Tenancies Amendment Act <span class="pr-meta">· Did not pass: the session ended without this bill receiving Royal Assent.</span></li>
+        <li><b><a href="/en/projets-de-loi/1-43-1">Bill 1</a></b> — An Act respecting the Administration of Oaths of Office — FORMAL BILL (not printed) <span class="pr-meta">· Formal bill, introduced at the opening of the session. The Assembly lists it as a "FORMAL BILL": its text is not published and it has not received Royal Assent.</span></li>
       </ul>
-      <p class="pr-note">The 141 bills, most recently active first. Full text of each: <a href="https://www.assembly.ab.ca/" rel="noopener">assembly.ab.ca</a>.</p>
+      <p class="pr-note">The 272 bills, most recently active first. Full text of each: <a href="https://web2.gov.mb.ca/bills/" rel="noopener">web2.gov.mb.ca</a>.</p>
     </div>
 
 
@@ -447,27 +569,16 @@ function goToFederal(evt){
   </section>
 
   <!-- MINISTRES & DÉPUTÉS -->
-  
+  <!-- La vue MINISTRES est retirée le 4 déc. 2026, avec celle des VOTES : le Conseil des
+       ministres, les député·e·s et les votes nominatifs du Manitoba ne sont publiés que sur
+       www.gov.mb.ca, qui nous interdit tout le site dans son robots.txt. Les deux sections
+       étaient encore là, invisibles mais pré-rendues dans ministres.html et votes.html.
+       Leur contenu est dans git (commit 0096667 et ses parents). -->
 
   <!-- PROJETS DE LOI -->
   
 
   <!-- VOTES -->
-  
-
-  <!-- L'ABONNEMENT FACULTATIF (retiré le 27 sept. 2026, remis le 21 oct. 2026). Le texte du site et
-       le suivi restent gratuits ; l'abonnement vend des outils en plus, aucun municipal. Chaque outil
-       porte son état : « Disponible » seulement s'il est réellement livré. La zone #abEtat (s'abonner,
-       gérer, annuler) est remplie par renderAbonnement (commun/dq.js) depuis /api/abonnement. -->
-  <!-- N.-B. (Martin, 7 nov. 2026) : vue de l'abonnement retirée pour l'instant (à reprendre de DossierQuébec). -->
-
-  <!-- REPRÉSENTEZ VOTRE VILLE (Martin, 9 novembre 2026). Jusqu'ici la pastille « Villes »
-       envoyait vers le formulaire de DossierQuébec, avec une liste de villes québécoises :
-       quelqu'un de Bathurst n'y trouvait rien. DossierAlberta a maintenant la sienne, avec les
-       quinze villes de la province et l'état de chacune, relevé le 8 novembre 2026.
-       Les textes vivent en double (.fr-txt / .en-txt) : c'est une page à part, qui ne sert
-       qu'ici, et scripts/build-en.js en tire la version anglaise. Le formulaire poste sur
-       /api/represente, qui envoie le tout par courriel. -->
   
 
   <!-- ARCHIVES (N.-B., Martin, 9 nov. 2026) : copiée de DQ. Les législatures terminées, une carte
@@ -519,9 +630,7 @@ function goToFederal(evt){
 <footer>
   <nav class="footer-nav" aria-label="Plan du site">
     <a href="/en/" data-i18n="nav.apercu">Overview</a>
-    <a href="/en/ministres" data-i18n="nav.ministres">Ministers</a>
     <a href="/en/projets-de-loi" data-i18n="nav.projets">Bills</a>
-    <a href="/en/votes" data-i18n="nav.votes">Votes</a>
     <a href="/en/archives" data-i18n="nav.archives">Archives</a>
     <a href="/en/lexique" data-i18n="nav.lexique">Glossary</a>
     <a href="/en/sources" data-i18n="fil.bd">Site updates</a>
@@ -531,11 +640,11 @@ function goToFederal(evt){
     </span>
   </nav>
   <div class="footer-inner">
-  <span class="footer-left-line"><span id="footerLeft">Unofficial site — public data from Alberta's Legislative Assembly ·</span> <span id="footerRight">A project by</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com/en" target="_blank" rel="noopener">DAFR Solution</a></span>
+  <span class="footer-left-line"><span id="footerLeft">Unofficial site — public data from Manitoba's Legislative Assembly ·</span> <span id="footerRight">A project by</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com/en" target="_blank" rel="noopener">DAFR Solution</a></span>
   <span class="footer-right-group">
     <a class="footer-gh" href="/en/regles" data-i18n="footer.regles">The rules</a>
     <!-- N.-B. (Martin, 7 nov. 2026) : abonnement, café, flux RSS des abonné·e·s et crédit Flaticon retirés pour l'instant. -->
-    <a class="footer-gh" href="https://github.com/GrandFFormat/dossieralberta" target="_blank" rel="noopener" data-i18n="footer.source">Source code</a>
+    <a class="footer-gh" href="https://github.com/GrandFFormat/dossiermanitoba" target="_blank" rel="noopener" data-i18n="footer.source">Source code</a>
   </span>
   </div>
 </footer>

@@ -19,9 +19,9 @@ const SUJETS = { idee: 'Idée', suggestion: 'Suggestion', probleme: 'Problème s
 const VILLES = { quebec: 'Québec', montreal: 'Montréal', levis: 'Lévis', longueuil: 'Longueuil', laval: 'Laval' };
 const PAR_JOUR = 5;
 // Le site d'où part le message (la table messages_utilisateurs est partagée avec DossierQuébec :
-// le message porte « [DossierAlberta] » en tête pour qu'on sache d'où il vient).
-const SITE = (process.env.PUBLIC_SITE_URL || 'https://dossieralberta.ca').replace(/\/$/, '');
-const MARQUE = '[DossierAlberta]';
+// le message porte « [DossierManitoba] » en tête pour qu'on sache d'où il vient).
+const SITE = (process.env.PUBLIC_SITE_URL || 'https://dossiermanitoba.ca').replace(/\/$/, '');
+const MARQUE = '[DossierManitoba]';
 
 const NUMERO = /^[\p{L}\p{N} ._\-/]{1,80}$/u;
 const PAGE = /^\/[\w\-./?=&%+~]{0,299}$/;

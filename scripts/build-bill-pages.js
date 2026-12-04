@@ -22,7 +22,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync
 import { PAGES_EN } from './pages-en.js';
 import { slugMinistre, norm } from './build-minister-pages.js';
 
-const SITE = 'https://dossieralberta.ca';
+const SITE = 'https://dossiermanitoba.ca';
 const DOSSIER = 'projets-de-loi';
 const echapper = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const texte = (html) => String(html ?? '').replace(/<details[\s\S]*?<\/details>/g, '').replace(/([^.!?])\s*<\/li>/g, '$1. ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -120,13 +120,16 @@ export function construirePagesProjets() {
     // Un numéro repris d'une session à l'autre porte sa session, sinon deux pages auraient le même titre.
     const nomFr = `Projet de loi ${b.num}`;
     const nomEn = `Bill ${b.num}`;
-    const titre = `${nomFr} (Alb.${doublon ? `, ${ordFr(b.introSession)} session` : ''}) : ${couper(b.title, 60)} — DossierAlberta`;
-    const titreEnPage = `${nomEn} (Alta.${doublon ? `, ${ordEn(b.introSession)} session` : ''}): ${couper(titreEn, 60)} — DossierAlberta`;
+    // « Man. », l'abréviation du Manitoba dans les deux langues. Elle était restée à « Alb. » et
+    // « Alta. », celles de l'Alberta : les 272 pages de projets de loi, dans les deux langues,
+    // s'annonçaient à Google comme des projets de loi albertains.
+    const titre = `${nomFr} (Man.${doublon ? `, ${ordFr(b.introSession)} session` : ''}) : ${couper(b.title, 60)} — DossierManitoba`;
+    const titreEnPage = `${nomEn} (Man.${doublon ? `, ${ordEn(b.introSession)} session` : ''}): ${couper(titreEn, 60)} — DossierManitoba`;
     const parrain = nomDuParrain(b.sponsor);
     const etapeFr = (b.note || '').replace(/ le (\d{4}-\d{2}-\d{2})/g, (_, d) => ` le ${dateFr(d)}`);
     const etapeEn = (b.noteEn || '').replace(/ on (\d{4}-\d{2}-\d{2})/g, (_, d) => ` on ${dateEn(d)}`);
-    const baseFr = resume || [`${b.title}.`, etapeFr ? `${etapeFr}.` : '', parrain ? `Parrain : ${parrain}.` : '', 'Assemblée législative de l’Alberta.'].filter(Boolean).join(' ');
-    const baseEn = resumeEn || [`${titreEn}.`, etapeEn ? `${etapeEn}.` : '', parrain ? `Sponsor: ${parrain}.` : '', 'Legislative Assembly of Alberta.'].filter(Boolean).join(' ');
+    const baseFr = resume || [`${b.title}.`, etapeFr ? `${etapeFr}.` : '', parrain ? `Parrain : ${parrain}.` : '', 'Assemblée législative du Manitoba.'].filter(Boolean).join(' ');
+    const baseEn = resumeEn || [`${titreEn}.`, etapeEn ? `${etapeEn}.` : '', parrain ? `Sponsor: ${parrain}.` : '', 'Legislative Assembly of Manitoba.'].filter(Boolean).join(' ');
     const desc = couper(`${nomFr} : ${baseFr}`, 160);
     const descEn = couper(`${nomEn}: ${baseEn}`, 160);
     const lienParrain = ficheDuParrain(b.sponsor);
@@ -136,7 +139,7 @@ export function construirePagesProjets() {
       name: en ? titreEn : b.title,
       alternateName: en ? nomEn : nomFr,
       legislationIdentifier: `${b.legislature}-${b.introSession}-${b.num}`,
-      legislationJurisdiction: en ? 'Alberta' : 'Alberta',
+      legislationJurisdiction: en ? 'Manitoba' : 'Manitoba',
       legislationType: en ? (b.typeEn || 'Bill') : (b.type || 'Projet de loi'),
       inLanguage: en ? 'en-CA' : 'fr-CA',
       ...(b.presentedOn ? { legislationDate: b.presentedOn } : {}),
@@ -188,7 +191,7 @@ export function construirePagesProjets() {
 <h2>${echapper(en ? `${nomEn}: ${titreEn}` : `${nomFr} : ${b.title}`)}</h2>
 <p>${etape}${ligneParrain}</p>
 ${en ? resumePageEn : resumePage}
-<p><a href="${echapper(en ? (b.urlEn || b.url) : b.url)}" rel="noopener">${en ? 'The bill on the Legislative Assembly website (assembly.ab.ca)' : 'Le projet de loi sur le site de l’Assemblée législative (assembly.ab.ca)'}</a></p>
+<p><a href="${echapper(en ? (b.urlEn || b.url) : b.url)}" rel="noopener">${en ? 'The bill on the Legislative Assembly website (web2.gov.mb.ca)' : 'Le projet de loi sur le site de l’Assemblée législative (web2.gov.mb.ca)'}</a></p>
 </article></div>`;
     };
     remplacer(/<div id="billsList"><\/div>/, fiche(false));

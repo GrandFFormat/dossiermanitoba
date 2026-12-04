@@ -33,23 +33,22 @@ function runOrThrow(label, nodeArgs) {
 }
 
 
-// Alberta : pas de pétitions en ligne ni de promesses (étapes à venir).
+// Au Manitoba : ni pétitions en ligne ni promesses (rien de lisible par un robot).
 const doPetitions = false;
 
-// 1) Scrapers (source -> data/*.json) — TOLÉRANT. L'ordre compte : les projets de loi rattachent
-// leur parrain à la liste des député·e·s, et les votes ont besoin des deux. Le Conseil exécutif vient
-// des fiches des député·e·s (deputes.js écrit aussi data/ministers.json).
-// assembly.ab.ca ne demande aucun délai ; on garde quand même 10 secondes entre deux lectures.
+// 1) Scrapers (source -> data/*.json) — TOLÉRANT.
+//
+// Au Manitoba, une seule source est lisible par un robot : web2.gov.mb.ca, où l'Assemblée publie
+// les projets de loi et les lois. Les député·e·s, le Conseil des ministres, les votes nominatifs
+// et les motions vivent sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres :
+// on ne les lit pas, et le site ne prétend pas les avoir (voir l'en-tête de scrapers/mb-commun.js).
+// Cinq secondes entre deux lectures, même si web2 n'en demande aucune.
 const SCRAPERS = [
-  ['Scrape : député·e·s et Conseil exécutif (assembly.ab.ca)', ['scrapers/deputes.js']],
-  ['Courriels des député·e·s (fiches lues par deputes.js)', ['scrapers/depute-emails.js']],
-  ['Scrape : projets de loi (assembly.ab.ca)', ['scrapers/bills.js']],
-  // Résumés en langage clair : seulement ceux qui manquent. Après bills.js (il lui faut le PDF du
-  // projet) ; bills.js les verse dans les projets au passage suivant. Doux : une panne de l'API ne
-  // bloque pas le reste.
-  ['Résumés IA des projets qui n’en ont pas', ['scrapers/ab-resumes.js'], { soft: true }],
-  ['Scrape : votes nominatifs (Votes and Proceedings, assembly.ab.ca)', ['scrapers/votes.js']],
-  ['Scrape : motions (Votes and Proceedings, assembly.ab.ca)', ['scrapers/motions.js'], { soft: true }],
+  ['Scrape : projets de loi (web2.gov.mb.ca)', ['scrapers/bills.js']],
+  // Les notes explicatives officielles. Incrémental : seuls les projets dont la note manque
+  // encore sont relus, donc un passage quotidien ne coûte que les nouveaux projets. Douce :
+  // un échec ne doit pas bloquer la publication des projets de loi.
+  ['Scrape : notes explicatives officielles', ['scrapers/notes.js'], { soft: true }],
 ];
 
 const failed = [];      // sources critiques → déclenchent l'alerte (run rouge)
@@ -73,7 +72,9 @@ function sanityCheck() {
     try { return JSON.parse(readFileSync(path, 'utf-8'))[key] || []; }
     catch { return []; }
   };
-  const deputes = arr('data/deputes.json', 'deputes');
+  // Un seul jeu de données existe au Manitoba : les projets de loi. Les contrôles sur les
+  // député·e·s et les ministres sont retirés — leurs fichiers n'existent pas, le garde-fou
+  // aurait trouvé 0 contre un minimum de 70 et bloqué chaque rafraîchissement.
   // Projets de loi : scrapers/bills.js ne garde que la législature la plus récente. Au premier
   // projet de la 44e (après le 17 nov. 2026), la liste passe de ~143 à 1, puis grandit : un
   // plancher fixe de 50 bloquerait TOUT le rafraîchissement pendant des semaines. Le plancher
@@ -90,10 +91,9 @@ function sanityCheck() {
   } catch { /* pas de veille lisible : on garde 50 */ }
   const checks = [
     ['projets de loi', bills.length, plancherBills],
-    // Alberta : 87 sièges (quelques-uns peuvent être vacants), pas de régions.
-    ['député·e·s', deputes.length, 70],
-    ['député·e·s avec parti', deputes.filter((d) => d.party).length, 70],
-    ['ministres', arr('data/ministers.json', 'ministers').length, 10],
+    // Les titres français sont officiels au Manitoba : s'ils s'effondrent, c'est que l'index
+    // français a changé de forme ou d'encodage (déjà vu le 4 déc. 2026). On refuse de publier.
+    ['titres français officiels', bills.filter((b) => b.titleFrOfficiel).length, Math.max(1, Math.floor(bills.length * 0.9))],
   ];
   const failures = checks.filter(([, n, min]) => n < min);
   if (failures.length) {
@@ -110,18 +110,17 @@ try {
   sanityCheck();
   const BUILDS = [
     ['Build : projets de loi -> gabarit.html', ['scrapers/build-frontend-data.js']],
-    ['Build : députés -> gabarit.html', ['scrapers/build-deputes-data.js']],
-    ['Build : courriels -> gabarit.html', ['scrapers/build-depute-emails-data.js']],
-    ['Build : votes -> gabarit.html', ['scrapers/build-votes-data.js']],
-    ['Build : ministres -> gabarit.html', ['scrapers/build-ministers-data.js']],
     ...(doPetitions ? [['Build : pétitions -> gabarit.html (hebdo)', ['scrapers/build-petitions-data.js']]] : []),
     // Promesses électorales : données saisies à la main (data/promises.json),
-    // pas scrapées. Le build tourne quand même chaque jour pour que toute
-    // édition du JSON se retrouve dans la page sans étape manuelle.
-    ['Build : promesses -> gabarit.html', ['scrapers/build-promises-data.js']],
+    // pas scrapées. Le build tourne chaque jour pour que toute édition du JSON se retrouve dans
+    // la page sans étape manuelle — mais SEULEMENT si le fichier existe. Ce dépôt n'en a pas :
+    // les promesses des partis manitobains n'ont jamais été saisies. Sans cette garde, l'étape
+    // plantait, elle est FATALE, et le rafraîchissement quotidien ne publiait plus rien du tout.
+    ...(existsSync('data/promises.json')
+      ? [['Build : promesses -> gabarit.html', ['scrapers/build-promises-data.js']]]
+      : []),
     // « Quoi de neuf » dérivé des projets de loi et des votes déjà scrapés —
     // APRÈS eux, donc, pour refléter les données du jour.
-    ['Build : quoi de neuf -> gabarit.html', ['scrapers/build-news-data.js']],
     // Pages de section pré-rendues (SEO) : APRÈS toutes les injections ci-dessus.
     ['Build : les 7 pages, depuis gabarit.html', ['scripts/build-section-pages.js']],
   ];

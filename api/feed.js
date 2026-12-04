@@ -1,7 +1,7 @@
-// Sert le flux RSS de DossierAlberta (/feed.xml, réécrit vers /api/feed par vercel.json) ET
+// Sert le flux RSS de DossierManitoba (/feed.xml, réécrit vers /api/feed par vercel.json) ET
 // compte chaque lecture : un flux est du XML lu par des machines, Vercel Analytics ne le voit jamais.
 //
-// Le flux est PUBLIC : DossierAlberta n'a pas d'abonnement. (La version copiée de DossierQuébec
+// Le flux est PUBLIC : DossierManitoba n'a pas d'abonnement. (La version copiée de DossierQuébec
 // servait l'avis « flux réservé aux abonné·e·s » de DossierQuébec : retirée le 11 nov. 2026.)
 //
 // Le XML est généré par scrapers/build-news-data.js dans api/feed-data.xml, un chemin que Vercel ne
@@ -24,7 +24,7 @@ async function compter(req) {
   await fetch(`${url}/rest/v1/feed_hits`, {
     method: 'POST',
     headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-    body: JSON.stringify({ ua: `[AB] ${ua}`.slice(0, 300), abonnes: m ? Number(m[1]) : null }),
+    body: JSON.stringify({ ua: `[MB] ${ua}`.slice(0, 300), abonnes: m ? Number(m[1]) : null }),
     signal: AbortSignal.timeout(800),
   });
 }

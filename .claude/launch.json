@@ -1,0 +1,15 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dossiermanitoba",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "process.chdir('C:/Users/pc/Documents/Dossier/dossiermanitoba'); process.env.PORT='4196'; import('file:///C:/Users/pc/Documents/Dossier/dossiermanitoba/scripts/static-server.js')"
+      ],
+      "port": 4196,
+      "autoPort": false
+    }
+  ]
+}

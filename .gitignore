@@ -33,3 +33,6 @@ data/textes/
 fredericton/pv-a-la-main/
 fredericton/budget-pdf/
 fredericton/odj-a-la-main/
+
+# Essais jetables des scrapers (jamais dans le dépôt)
+.tmp/

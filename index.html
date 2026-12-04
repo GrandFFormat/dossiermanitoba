@@ -3,19 +3,7 @@
 <head>
 <!-- Consentement (Loi 25) : par défaut, Google Analytics n'a PAS le droit de déposer de témoins.
      La bannière (commun/consentement.js) passe analytics_storage à « granted » après « Accepter ». -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: (function(){ try { return localStorage.getItem('dq:temoins') === 'oui' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-</script>
-<!-- Google Analytics : propriété DossierAlberta (3 déc. 2026). -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-77C75PCNQ0"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-77C75PCNQ0', { content_group: 'Assemblée' });
-</script>
+<!-- Google Analytics : propriété du Manitoba à créer par Martin, puis remettre le bloc gtag ici. -->
 <script src="/commun/consentement.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -44,12 +32,12 @@
   }catch(e){}
 })();
 </script>
-<title>L'Assemblée de l’Alberta en clair — DossierAlberta</title>
-<meta name="description" content="Suivez l'Assemblée législative de l’Alberta en langage clair : projets de loi et leurs étapes, votes nominatifs de chaque député·e, Conseil exécutif.">
-<link rel="canonical" href="https://dossieralberta.ca/">
-<link rel="alternate" hreflang="fr-CA" href="https://dossieralberta.ca/">
-<link rel="alternate" hreflang="en-CA" href="https://dossieralberta.ca/en/">
-<link rel="alternate" hreflang="x-default" href="https://dossieralberta.ca/">
+<title>L'Assemblée du Manitoba en clair — DossierManitoba</title>
+<meta name="description" content="Les projets de loi de l’Assemblée du Manitoba en langage clair : titre officiel dans les deux langues, note explicative de ses légistes, lois sanctionnées.">
+<link rel="canonical" href="https://dossiermanitoba.ca/">
+<link rel="alternate" hreflang="fr-CA" href="https://dossiermanitoba.ca/">
+<link rel="alternate" hreflang="en-CA" href="https://dossiermanitoba.ca/en/">
+<link rel="alternate" hreflang="x-default" href="https://dossiermanitoba.ca/">
 <!-- Plus de <link rel="alternate"> vers /feed.xml : le flux RSS est réservé aux abonné·e·s depuis le
      21 oct. 2026 (api/feed.js), chacun avec son adresse personnelle dans Mon dossier. -->
 <meta name="robots" content="index, follow">
@@ -57,21 +45,21 @@
 
 <!-- Open Graph (aperçu au partage : Facebook, LinkedIn, iMessage…) -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="DossierAlberta">
+<meta property="og:site_name" content="DossierManitoba">
 <meta property="og:locale" content="fr_CA">
-<meta property="og:title" content="L'Assemblée de l’Alberta en clair — DossierAlberta">
-<meta property="og:description" content="Suivez l'Assemblée législative de l’Alberta en langage clair : projets de loi et leurs étapes, votes nominatifs de chaque député·e, Conseil exécutif.">
-<meta property="og:url" content="https://dossieralberta.ca/">
-<meta property="og:image" content="https://dossieralberta.ca/dossieralberta-partage.png">
+<meta property="og:title" content="L'Assemblée du Manitoba en clair — DossierManitoba">
+<meta property="og:description" content="Les projets de loi de l’Assemblée du Manitoba en langage clair : titre officiel dans les deux langues, note explicative de ses légistes, lois sanctionnées.">
+<meta property="og:url" content="https://dossiermanitoba.ca/">
+<meta property="og:image" content="https://dossiermanitoba.ca/dossiermanitoba-partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DossierAlberta — veille citoyenne de l'Assemblée législative de l’Alberta">
+<meta property="og:image:alt" content="DossierManitoba — veille citoyenne de l’Assemblée législative du Manitoba">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="L'Assemblée de l’Alberta en clair — DossierAlberta">
-<meta name="twitter:description" content="Suivez l'Assemblée législative de l’Alberta en langage clair : projets de loi et leurs étapes, votes nominatifs de chaque député·e, Conseil exécutif.">
-<meta name="twitter:image" content="https://dossieralberta.ca/dossieralberta-partage.png">
+<meta name="twitter:title" content="L'Assemblée du Manitoba en clair — DossierManitoba">
+<meta name="twitter:description" content="Les projets de loi de l’Assemblée du Manitoba en langage clair : titre officiel dans les deux langues, note explicative de ses légistes, lois sanctionnées.">
+<meta name="twitter:image" content="https://dossiermanitoba.ca/dossiermanitoba-partage.png">
 
 <link rel="icon" type="image/svg+xml" href="/commun/nb.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -86,35 +74,35 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://dossieralberta.ca/#site",
-      "name": "DossierAlberta",
-      "url": "https://dossieralberta.ca/",
-      "description": "Suivez l'Assemblée législative de l’Alberta en langage clair : projets de loi et leurs étapes, votes nominatifs de chaque député·e, Conseil exécutif.",
+      "@id": "https://dossiermanitoba.ca/#site",
+      "name": "DossierManitoba",
+      "url": "https://dossiermanitoba.ca/",
+      "description": "Les projets de loi de l’Assemblée du Manitoba en langage clair : titre officiel dans les deux langues, note explicative de ses légistes, lois sanctionnées.",
       "inLanguage": "fr-CA",
       "publisher": {
-        "@id": "https://dossieralberta.ca/#organisation"
+        "@id": "https://dossiermanitoba.ca/#organisation"
       }
     },
     {
       "@type": "Organization",
-      "@id": "https://dossieralberta.ca/#organisation",
-      "name": "DossierAlberta",
-      "url": "https://dossieralberta.ca/",
+      "@id": "https://dossiermanitoba.ca/#organisation",
+      "name": "DossierManitoba",
+      "url": "https://dossiermanitoba.ca/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://dossieralberta.ca/commun/nb-512.png",
+        "url": "https://dossiermanitoba.ca/commun/nb-512.png",
         "width": 512,
         "height": 512
       },
       "sameAs": [
-        "https://github.com/GrandFFormat/dossieralberta"
+        "https://github.com/GrandFFormat/dossiermanitoba"
       ]
     }
   ]
 }
 </script>
 <link rel="stylesheet" href="/commun/dq.css">
-<!-- Le design de l’Alberta, posé par-dessus dq.css. Il apporte ses polices (Barlow,
+<!-- Le design du Manitoba, posé par-dessus dq.css. Il apporte ses polices (Barlow,
      servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
 <link rel="stylesheet" href="/commun/nb.css">
 </head>
@@ -124,8 +112,8 @@
      données par renderTicker() (appelé une fois les datasets chargés). -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span class="ticker-text" id="tickerA">● DossierAlberta — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
-    <span class="ticker-text" id="tickerB">● DossierAlberta — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerA">● DossierManitoba — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierManitoba — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
   </div>
 </div>
 
@@ -140,7 +128,7 @@
            (Pas de balise écrite en toutes lettres dans ce commentaire : elle
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
-      <div class="brand-title">Dossier<span class="brand-blue">Alberta</span></div>
+      <div class="brand-title">Dossier<span class="brand-blue">Manitoba</span></div>
       <p>Qui siège, qui légifère, qui vote quoi</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
@@ -163,7 +151,7 @@
         <span data-i18n="nav.villes">Villes</span>
       </summary>
       <ul>
-        <!-- Alberta : aucun volet de ville pour l'instant. -->
+        <!-- Manitoba : aucun volet de ville pour l'instant. -->
         <li class="villes-rtv"><a id="lienRtv" href="/represente-ta-ville">+ <span data-i18n="nav.rtv">Représentez votre ville</span></a></li>
       </ul>
     </details>
@@ -183,14 +171,16 @@
     <!-- De vrais liens, pas des <button> : un moteur de recherche ne suit pas un bouton, et
          /ministres, /projets-de-loi, /votes et /lexique n'avaient aucun lien qu'il puisse suivre. -->
     <a class="active" aria-current="page" href="/" data-view="apercu"><span class="n">01</span><span data-i18n="nav.apercu">Aperçu</span></a>
-    <a href="/ministres" data-view="ministres"><span class="n">02</span><span data-i18n="nav.ministres">Ministres</span></a>
-    <a href="/projets-de-loi" data-view="projets"><span class="n">03</span><span data-i18n="nav.projets">Projets de loi</span></a>
+    <!-- Ministres a quitté la barre le 4 déc. 2026 : au Manitoba, le Conseil des ministres
+         n'est publié que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres. Le site ne
+         montre pas une page vide ; la page Sources dit ce qui manque et pourquoi. -->
+    <a href="/projets-de-loi" data-view="projets"><span class="n">02</span><span data-i18n="nav.projets">Projets de loi</span></a>
     <!-- Votes a quitté la barre le 30 oct. 2026 : les votes vivent dans les cartes des projets de
          loi, et /votes reste lié du pied de page et de la page des projets. -->
     <!-- N.-B. : l'onglet Archives, comme chez DQ (Martin, 9 nov. 2026), même avant la première
          législature terminée. Toujours pas de page Promesses : aucune promesse du N.-B. -->
-    <a href="/archives" data-view="archives"><span class="n">04</span><span data-i18n="nav.archives">Archives</span></a>
-    <a href="/lexique" data-view="lexique"><span class="n">05</span><span data-i18n="nav.lexique">Lexique</span></a>
+    <a href="/archives" data-view="archives"><span class="n">03</span><span data-i18n="nav.archives">Archives</span></a>
+    <a href="/lexique" data-view="lexique"><span class="n">04</span><span data-i18n="nav.lexique">Lexique</span></a>
     <a href="/mon-dossier" data-view="mondossier" class="nav-mondossier"><span class="n">★</span><span data-i18n="nav.mondossier">Mon dossier</span></a>
     <!-- Le menu des villes a quitté la barre d'onglets le 9 novembre 2026 : il est redevenu la
          pastille à côté du nom du site, comme chez DossierQuébec. Voir .brand plus haut. -->
@@ -268,34 +258,35 @@ function goToFederal(evt){
       <!-- N.-B. : la législature et la session en cours, posées par poserSessionAffiche(). -->
       <p class="hero-session" id="heroSession" hidden></p>
       <h1 class="hero-h1">
-        <span class="hero-sujet" data-i18n="sujet.apercu">L'Assemblée législative de l’Alberta en clair</span>
+        <span class="hero-sujet" data-i18n="sujet.apercu">L'Assemblée législative du Manitoba en clair</span>
         <span data-i18n="hero.l1">Qui siège,</span>
         <span class="hero-outline" data-i18n="hero.l2">qui légifère,</span>
         <span class="hero-blue" data-i18n="hero.l3">qui vote quoi.</span>
       </h1>
       <div class="hero-row">
         <div class="hero-manifesto">
-          <p data-i18n="hero.manifesto">L'Assemblée législative de l’Alberta, réorganisée <b>par personne</b> et traduite <b>en langage clair</b> — <b>sans jugement ni verdict</b>. Site citoyen indépendant, vraies données publiques.</p>
+          <p data-i18n="hero.manifesto">Les projets de loi de l'Assemblée législative du Manitoba, <b>dans les deux langues officielles</b> et expliqués <b>en langage clair</b> — <b>sans jugement ni verdict</b>. Site citoyen indépendant, vraies données publiques.</p>
         </div>
         <a class="hero-cta" href="/projets-de-loi" data-i18n="hero.cta">Explorer →</a>
-        <a class="hero-cta hero-cta-ligne" href="/ministres" data-i18n="hero.cta2">Les député·e·s</a>
+        <!-- Le bouton « Les député·e·s » est retiré le 4 déc. 2026 : la page /ministres n'existe plus. -->
       </div>
     </div>
 
     <!-- Bande de stats (vraies données — mêmes ids qu'avant, peuplés par le JS) -->
     <div class="stat-band bleed">
-      <div class="stat-cell"><b id="statMinistres">26</b><span data-i18n="stat.ministres">Ministres au Conseil</span></div>
-      <div class="stat-cell"><b id="statProjets">141</b><span data-i18n="stat.projets">Projets de loi suivis</span></div>
-      <div class="stat-cell"><b id="statVotes">242</b><span data-i18n="stat.votes">Votes nominatifs</span></div>
+      <div class="stat-cell"><b id="statProjets">272</b><span data-i18n="stat.projets">Projets de loi suivis</span></div>
+      <div class="stat-cell"><b id="statLois">152</b><span data-i18n="stat.lois">Devenus loi</span></div>
+      <div class="stat-cell"><b id="statSessions">4</b><span data-i18n="stat.sessions">Sessions couvertes</span></div>
     </div>
 
     <!-- N.-B. (maquette, Martin, 7 nov. 2026) : l'état de l'Assemblée, sous l'affiche. renderTicker()
          lit .calendar-box .status : la classe reste. -->
     <div class="calendar-box nb-etat">
-      <div class="status" data-i18n="cal.status">● Assemblée législative de l’Alberta</div>
-      <!-- Le drapeau de l'affiche expliqué (Martin, 3 déc. 2026) : franco-albertain en français, albertain en anglais. -->
-      <span class="hero-drapeau fr-txt"><a href="https://fr.wikipedia.org/wiki/Drapeau_franco-albertain" target="_blank" rel="noopener">Le drapeau franco-albertain ↗</a></span>
-      <span class="hero-drapeau en-txt"><a href="https://en.wikipedia.org/wiki/Flag_of_Alberta" target="_blank" rel="noopener">About the Alberta flag ↗</a></span>
+      <div class="status" data-i18n="cal.status">● Assemblée législative du Manitoba</div>
+      <!-- Les deux liens de drapeau sont retirés le 4 déc. 2026 : ils menaient aux pages
+           Wikipédia de l'ALBERTA (Drapeau_franco-albertain, Flag_of_Alberta) sous un libellé
+           manitobain. À remettre quand Martin aura choisi le drapeau de l'affiche.
+           Voir git, commit 0096667. -->
     </div>
 
     <!-- Les projets signalés (le palmarès « challengés » de DQ, renderChallenged), avec ce qu'il faut
@@ -310,7 +301,7 @@ function goToFederal(evt){
     </div>
     <p class="nb-avis-petition nb-avis-vues" id="avisVues"><span data-i18n="signales.vues">Les pages de projets de loi les plus visitées des 30 derniers jours. Les visites sont comptées sans témoin et rien n'est gardé sur vous. Ce n'est pas une mesure officielle. Tant qu'il y a peu de visites, les projets les plus récemment actifs complètent la liste, marqués « Récent ».</span></p>
     <div id="challengedList"></div>
-    <p class="nb-agir"><span data-i18n="signales.agir">Pour agir officiellement :</span> <a href="/ministres" data-i18n="signales.depute">écrire à votre député·e</a></p>
+    <p class="nb-agir"><span data-i18n="signales.agir">Pour agir officiellement :</span> <a href="https://www.gov.mb.ca/legislature/" target="_blank" rel="noopener" data-i18n="signales.depute">trouver votre député·e sur le site de l'Assemblée ↗</a></p>
     </div>
 
 
@@ -331,15 +322,15 @@ function goToFederal(evt){
     <div id="apercuBills"></div>
     <div class="prerendu" data-prerendu="apercuBills">
       <ul aria-label="Projets de loi récemment actifs">
-        <li><b><a href="/projets-de-loi/44-31-2">Projet de loi n° 44</a></b> — Loi de 2026 modifiant diverses lois en matière de justice, de sécurité publique et d'information <span class="pr-meta">· Adopté en troisième lecture le 2026-12-02, en attente de la sanction royale</span></li>
-        <li><b><a href="/projets-de-loi/39-31-2">Projet de loi n° 39</a></b> — Loi de 2026 modifiant diverses lois sur la santé (no 2) <span class="pr-meta">· Adopté en troisième lecture le 2026-12-02, en attente de la sanction royale</span></li>
-        <li><b><a href="/projets-de-loi/219-31-2">Projet de loi n° 219</a></b> — Loi de 2026 modifiant la Loi sur les relations de travail (employeur commun) <span class="pr-meta">· Déposé le 2026-12-01</span></li>
-        <li><b><a href="/projets-de-loi/217-31-2">Projet de loi n° 217</a></b> — Loi interdisant la propriété de terres agricoles (régimes de retraite et sociétés de fiducie) <span class="pr-meta">· Déposé le 2026-12-01</span></li>
+        <li><b><a href="/projets-de-loi/232-43-3">Projet de loi n° 232</a></b> — Loi sur la stratégie sur l'autisme <span class="pr-meta">· Devenu loi le 29 octobre 2026 (SM 2026, c. 57). Des amendements ont été adoptés avant l'adoption finale.</span></li>
+        <li><b><a href="/projets-de-loi/231-43-3">Projet de loi n° 231</a></b> — Loi sur le Mois du patrimoine autochtone (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· Devenu loi le 29 octobre 2026 (SM 2026, c. 56).</span></li>
+        <li><b><a href="/projets-de-loi/60-43-3">Projet de loi n° 60</a></b> — Loi de 2026 portant affectation principale et supplémentaire de crédits <span class="pr-meta">· Devenu loi le 29 octobre 2026 (SM 2026, c. 48).</span></li>
+        <li><b><a href="/projets-de-loi/58-43-3">Projet de loi n° 58</a></b> — Loi modifiant la Loi sur les délais de prescription (violence entre partenaires intimes) <span class="pr-meta">· Devenu loi le 29 octobre 2026 (SM 2026, c. 55).</span></li>
       </ul>
-      <p class="pr-note">Source officielle : <a href="https://www.assembly.ab.ca/" rel="noopener">assembly.ab.ca</a>.</p>
+      <p class="pr-note">Source officielle : <a href="https://web2.gov.mb.ca/bills/" rel="noopener">web2.gov.mb.ca</a>.</p>
     </div>
     </div>
-    <p class="nb-recents-source" data-i18n="apercu.source">Source officielle : <a href="https://www.assembly.ab.ca/" target="_blank" rel="noopener">assembly.ab.ca</a></p>
+    <p class="nb-recents-source" data-i18n="apercu.source">Source officielle : <a href="https://web2.gov.mb.ca/bills/" target="_blank" rel="noopener">web2.gov.mb.ca</a></p>
     </div>
 
     <aside class="nb-recents-cote">
@@ -381,16 +372,9 @@ function goToFederal(evt){
     <div id="newsList"></div>
     <div class="prerendu" data-prerendu="newsItems">
       <ul aria-label="Quoi de neuf à l’Assemblée législative">
-        <li><span class="pr-meta">1er décembre 2026 —</span> Motion 50 (gouvernement), adoptée : « the Standing Committee on Legislative Offices be appointed for the purpose of inviting applications for the position of Information and Privacy Commi… » (en anglais)</li>
-        <li><span class="pr-meta">1er décembre 2026 —</span> Motion 51 (gouvernement), adoptée : « pursuant to section 3 of the Statutes Repeal Act, SA 2013, cS-19.3, the following statute, appearing on the list of statutes to be repealed which was… » (en anglais)</li>
-        <li><span class="pr-meta">1er décembre 2026 —</span> Motion 52 (gouvernement), adoptée : « concur in the November 2026 report of the Standing Committee on Legislative Offices (Sessional Paper 662/2025-26) and recommend to the Lieutenant Gov… » (en anglais)</li>
-        <li><span class="pr-meta">1er décembre 2026 —</span> Motion 53 (gouvernement), adoptée : « the Standing Orders of the Legislative Assembly of Alberta, effective March 16, 2026, be amended in Standing Order 59.01(5) as follows: (i) in clause… » (en anglais)</li>
-        <li><span class="pr-meta">1er décembre 2026 —</span> Motion 54 (gouvernement), adoptée : « pursuant to Standing Order 3(9), the 2026 Fall Sitting of the Assembly shall stand adjourned upon the Government House Leader advising the Assembly t… » (en anglais)</li>
-        <li><span class="pr-meta">30 novembre 2026 —</span> Motion 516 (député·e), rejetée : « acknowledge that rural municipalities across Alberta are facing a chronic infrastructure deficit of more than $17 billion because of historical Gover… » (en anglais)</li>
-        <li><span class="pr-meta">26 novembre 2026 —</span> Motion 49 (gouvernement), adoptée : « approve, pursuant to section 3 of the Alberta Sovereignty Within a United Canada Act, the following motion: 1. The Legislative Assembly is of the vie… » (en anglais)</li>
-        <li><span class="pr-meta">23 novembre 2026 —</span> Motion 515 (député·e), rejetée : « acknowledge that (i) municipalities and taxpayers across the province continue to bear the financial burden of outstanding property tax and lease pay… » (en anglais)</li>
+
       </ul>
-      <p class="pr-note">Source officielle : <a href="https://www.assembly.ab.ca/" rel="noopener">assembly.ab.ca</a>.</p>
+      <p class="pr-note">Source officielle : <a href="https://web2.gov.mb.ca/bills/" rel="noopener">web2.gov.mb.ca</a>.</p>
     </div>
     </div>
     </div>
@@ -407,7 +391,7 @@ function goToFederal(evt){
         <p class="mission-statement"><span data-i18n="mission.st1">Le site officiel est la source la plus fiable. Celui-ci la rend juste </span><span class="hl" data-i18n="mission.st2">plus facile à suivre.</span></p>
         <div class="compare">
           <div class="compare-col">
-            <span class="tag" data-i18n="mission.assnat.tag">assembly.ab.ca fait</span>
+            <span class="tag" data-i18n="mission.assnat.tag">l’Assemblée fait</span>
             <ul>
               <li data-i18n="mission.assnat.1">Organise tout par document officiel</li>
               <li data-i18n="mission.assnat.2">La source légale et complète de tout</li>
@@ -430,27 +414,16 @@ function goToFederal(evt){
   </section>
 
   <!-- MINISTRES & DÉPUTÉS -->
-  
+  <!-- La vue MINISTRES est retirée le 4 déc. 2026, avec celle des VOTES : le Conseil des
+       ministres, les député·e·s et les votes nominatifs du Manitoba ne sont publiés que sur
+       www.gov.mb.ca, qui nous interdit tout le site dans son robots.txt. Les deux sections
+       étaient encore là, invisibles mais pré-rendues dans ministres.html et votes.html.
+       Leur contenu est dans git (commit 0096667 et ses parents). -->
 
   <!-- PROJETS DE LOI -->
   
 
   <!-- VOTES -->
-  
-
-  <!-- L'ABONNEMENT FACULTATIF (retiré le 27 sept. 2026, remis le 21 oct. 2026). Le texte du site et
-       le suivi restent gratuits ; l'abonnement vend des outils en plus, aucun municipal. Chaque outil
-       porte son état : « Disponible » seulement s'il est réellement livré. La zone #abEtat (s'abonner,
-       gérer, annuler) est remplie par renderAbonnement (commun/dq.js) depuis /api/abonnement. -->
-  <!-- N.-B. (Martin, 7 nov. 2026) : vue de l'abonnement retirée pour l'instant (à reprendre de DossierQuébec). -->
-
-  <!-- REPRÉSENTEZ VOTRE VILLE (Martin, 9 novembre 2026). Jusqu'ici la pastille « Villes »
-       envoyait vers le formulaire de DossierQuébec, avec une liste de villes québécoises :
-       quelqu'un de Bathurst n'y trouvait rien. DossierAlberta a maintenant la sienne, avec les
-       quinze villes de la province et l'état de chacune, relevé le 8 novembre 2026.
-       Les textes vivent en double (.fr-txt / .en-txt) : c'est une page à part, qui ne sert
-       qu'ici, et scripts/build-en.js en tire la version anglaise. Le formulaire poste sur
-       /api/represente, qui envoie le tout par courriel. -->
   
 
   <!-- ARCHIVES (N.-B., Martin, 9 nov. 2026) : copiée de DQ. Les législatures terminées, une carte
@@ -502,9 +475,7 @@ function goToFederal(evt){
 <footer>
   <nav class="footer-nav" aria-label="Plan du site">
     <a href="/" data-i18n="nav.apercu">Aperçu</a>
-    <a href="/ministres" data-i18n="nav.ministres">Ministres</a>
     <a href="/projets-de-loi" data-i18n="nav.projets">Projets de loi</a>
-    <a href="/votes" data-i18n="nav.votes">Votes</a>
     <a href="/archives" data-i18n="nav.archives">Archives</a>
     <a href="/lexique" data-i18n="nav.lexique">Lexique</a>
     <a href="/sources" data-i18n="fil.bd">Mises à jour du site</a>
@@ -514,11 +485,11 @@ function goToFederal(evt){
     </span>
   </nav>
   <div class="footer-inner">
-  <span class="footer-left-line"><span id="footerLeft">Site non officiel — données publiques de l'Assemblée législative de l’Alberta ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
+  <span class="footer-left-line"><span id="footerLeft">Site non officiel — données publiques de l’Assemblée législative du Manitoba ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
   <span class="footer-right-group">
     <a class="footer-gh" href="/regles" data-i18n="footer.regles">Les règles</a>
     <!-- N.-B. (Martin, 7 nov. 2026) : abonnement, café, flux RSS des abonné·e·s et crédit Flaticon retirés pour l'instant. -->
-    <a class="footer-gh" href="https://github.com/GrandFFormat/dossieralberta" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a>
+    <a class="footer-gh" href="https://github.com/GrandFFormat/dossiermanitoba" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a>
   </span>
   </div>
 </footer>

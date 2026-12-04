@@ -45,8 +45,8 @@
     b.setAttribute('role', 'dialog');
     b.setAttribute('aria-label', en ? 'Cookies' : 'Témoins');
     b.innerHTML = '<p>' + (en
-      ? 'DossierAlberta would like to use <strong>Google Analytics</strong> to count visits. It sets cookies. Nothing else changes if you decline.'
-      : 'DossierAlberta aimerait utiliser <strong>Google Analytics</strong> pour compter les visites. Il dépose des témoins (cookies). Rien d’autre ne change si vous refusez.')
+      ? 'DossierManitoba would like to use <strong>Google Analytics</strong> to count visits. It sets cookies. Nothing else changes if you decline.'
+      : 'DossierManitoba aimerait utiliser <strong>Google Analytics</strong> pour compter les visites. Il dépose des témoins (cookies). Rien d’autre ne change si vous refusez.')
       + '</p><div class="dq-temoins-boutons"><button type="button" data-choix="oui">' + (en ? 'Accept' : 'Accepter')
       + '</button><button type="button" data-choix="non">' + (en ? 'Decline' : 'Refuser') + '</button></div>';
     b.addEventListener('click', function (e) {
@@ -86,6 +86,16 @@
   }
 
   function auChargement(f) { if (document.body) f(); else document.addEventListener('DOMContentLoaded', f); }
+
+  // DossierManitoba n'a PAS de Google Analytics : la propriété reste à créer (voir le <head> de
+  // gabarit.html, « remettre le bloc gtag ici »). La bannière demandait donc à chaque visiteur
+  // l'autorisation de déposer des témoins que rien ne dépose, et le pied offrait de changer un
+  // choix sans objet. Tant qu'aucune balise Google n'est posée : ni bannière, ni lien « Témoins ».
+  // Le jour où le bloc gtag revient dans le <head>, les deux reviennent d'eux-mêmes.
+  var AVEC_ANALYTICS = typeof window.gtag === 'function'
+    || !!document.querySelector('script[src*="googletagmanager.com"]');
+  if (!AVEC_ANALYTICS) return;
+
   auChargement(lienPied);
 
   var choix = lire();

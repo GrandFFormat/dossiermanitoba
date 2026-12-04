@@ -19,7 +19,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { slugMinistre } from './build-minister-pages.js';
 import { PAGES_EN } from './pages-en.js';
 
-const BASE = 'https://dossieralberta.ca';
+const BASE = 'https://dossiermanitoba.ca';
 const SRC = 'gabarit.html';
 const CSS_PATH = 'commun/dq.css';
 const JS_PATH = 'commun/dq.js';
@@ -109,9 +109,16 @@ function extraireDonnees() {
   //                deux langues et le parrain. 143 projets complets pour ça, c'était 113 ko.
   const derives = {
     stats: {
-      ministres: valeurs.ministers.length,
       projets: valeurs.bills.length,
-      votes: valeurs.votes.length,
+      lois: valeurs.bills.filter((b) => b.status === 'sanctionne').length,
+      // Les sessions de la législature que le robot a trouvées, pas un chiffre écrit à la main.
+      sessions: new Set(valeurs.bills.map((b) => b.introSession)).size,
+      // La législature et la session EN COURS, telles que le robot les a lues dans l'index de
+      // l'Assemblée. L'affiche les déduisait des projets chargés sur la page ; l'accueil n'en
+      // charge que quatre, tous de la 3e session, et annonçait donc « 3e session en cours »
+      // alors que la 4e siège.
+      legislature: (() => { try { return JSON.parse(readFileSync('data/bills.json', 'utf8')).legislature ?? null; } catch { return null; } })(),
+      sessionEnCours: (() => { try { return JSON.parse(readFileSync('data/bills.json', 'utf8')).sessionEnCours ?? null; } catch { return null; } })(),
       // N.-B. : la prochaine séance de la Chambre (scrapers/calendrier.js), pour le bandeau d'état.
       prochaineSeance: (() => {
         try {
@@ -182,7 +189,7 @@ function extraireDonnees() {
 // affiche les trois compteurs partout. Elle les comptait dans les jeux complets, que la plupart
 // des pages ne chargent plus — elle affichait « 0 vote nominatif » depuis le découpage.
 //
-// RÉFÉRENCEMENT (21 sept. 2026). `title` suit la formule « Sujet — DossierAlberta », 65 caractères
+// RÉFÉRENCEMENT (21 sept. 2026). `title` suit la formule « Sujet — DossierManitoba », 65 caractères
 // au plus ; `desc` fait entre 120 et 165 caractères. Le <h1> de chaque page s'ouvre sur le même
 // sujet (span .hero-sujet dans gabarit.html). `fil` est le nom de la page dans le fil d'Ariane
 // (visible et JSON-LD) ; `cle` sa traduction. `frequence` et `priorite` vont au sitemap. Les
@@ -192,32 +199,16 @@ const PAGES = [
   {
     fichier: 'index.html', vue: 'apercu', onglet: 'apercu', url: '/',
     donnees: ['newsItems', 'petitions', 'apercuBills', 'deputesRaw', 'stats'],
-    title: "L'Assemblée de l’Alberta en clair — DossierAlberta",
-    desc: "Suivez l'Assemblée législative de l’Alberta en langage clair : projets de loi et leurs étapes, votes nominatifs de chaque député·e, Conseil exécutif.",
+    title: "L'Assemblée du Manitoba en clair — DossierManitoba",
+    desc: "Les projets de loi de l’Assemblée du Manitoba en langage clair : titre officiel dans les deux langues, note explicative de ses légistes, lois sanctionnées.",
     frequence: 'daily', priorite: '1.0',
-  },
-  {
-    fichier: 'ministres.html', vue: 'ministres', onglet: 'ministres', url: '/ministres',
-    donnees: ['ministers', 'deputesRaw', 'deputeEmails', 'presences', 'historiqueLeg', 'billsParrains'],
-    title: 'Le Conseil exécutif de l’Alberta — DossierAlberta',
-    desc: "Qui siège au Conseil exécutif de l’Alberta : chaque ministre et ses portefeuilles, puis les 87 député·e·s de l'Assemblée législative, parti par parti.",
-    fil: 'Ministres et député·e·s', cle: 'fil.ministres', frequence: 'weekly', priorite: '0.8',
   },
   {
     fichier: 'projets-de-loi.html', vue: 'projets', onglet: 'projets', url: '/projets-de-loi',
     donnees: ['bills', 'deputesRaw'],
-    title: 'Projets de loi de l’Alberta — DossierAlberta',
-    desc: "Les projets de loi de l'Assemblée législative de l’Alberta, avec leur étape réelle et la date de chaque lecture, et le lien vers le texte officiel.",
+    title: 'Projets de loi du Manitoba — DossierManitoba',
+    desc: "Les projets de loi de l’Assemblée du Manitoba, session par session : titre officiel en français et en anglais, lois sanctionnées, lien vers le texte officiel.",
     fil: 'Projets de loi', cle: 'fil.projets', frequence: 'daily', priorite: '0.9',
-  },
-  {
-    // Plus d'onglet depuis le 30 oct. 2026 : les votes vivent dans les cartes des projets de loi.
-    // La page reste en ligne et indexée, liée du pied de page et de /projets-de-loi.
-    fichier: 'votes.html', vue: 'votes', onglet: null, url: '/votes',
-    donnees: ['votes', 'deputesRaw', 'billsTitres'],
-    title: "Votes nominatifs en Alberta — DossierAlberta",
-    desc: "Les votes nominatifs de l'Assemblée législative de l’Alberta, lus dans ses procès-verbaux : qui a voté pour ou contre, député·e par député·e, sans interprétation.",
-    fil: 'Votes', cle: 'fil.votes', frequence: 'daily', priorite: '0.9',
   },
   {
     // « Représentez votre ville » (9 nov. 2026) : pas d'onglet, on y arrive par la pastille
@@ -225,8 +216,8 @@ const PAGES = [
     // une liste de villes québécoises.
     fichier: 'represente-ta-ville.html', vue: 'represente', onglet: null, url: '/represente-ta-ville',
     donnees: [],
-    title: 'Représentez votre ville — DossierAlberta',
-    desc: "Mettez les décisions de votre conseil municipal en langage clair sur DossierAlberta : comment ça marche, ce que ça coûte, et le prix de chaque ville.",
+    title: 'Représentez votre ville — DossierManitoba',
+    desc: "Mettez les décisions de votre conseil municipal en langage clair sur DossierManitoba : comment ça marche, ce que ça coûte, et le prix de chaque ville.",
     fil: 'Représentez votre ville', cle: 'fil.rtv', frequence: 'monthly', priorite: '0.6',
   },
   {
@@ -234,15 +225,15 @@ const PAGES = [
     // votes. La liste se dessine depuis data/archives/index.json ; vide jusqu'à la 62e législature.
     fichier: 'archives.html', vue: 'archives', onglet: 'archives', url: '/archives',
     donnees: [],
-    title: "Archives de l'Assemblée législative — DossierAlberta",
-    desc: "Les législatures terminées de l'Assemblée législative de l’Alberta : leurs projets de loi et leurs votes nominaux, tels qu'ils étaient à la dernière séance.",
+    title: "Archives de l'Assemblée législative — DossierManitoba",
+    desc: "Les législatures terminées de l’Assemblée législative du Manitoba : leurs projets de loi tels qu'ils étaient à la fin de la dernière session.",
     fil: 'Archives', cle: 'fil.archives', frequence: 'monthly', priorite: '0.5',
   },
   {
     fichier: 'lexique.html', vue: 'lexique', onglet: 'lexique', url: '/lexique',
     donnees: [],
-    title: "Lexique de l'Assemblée législative — DossierAlberta",
-    desc: "Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l'Assemblée législative de l’Alberta expliqué simplement, sources à l'appui.",
+    title: "Lexique de l'Assemblée législative — DossierManitoba",
+    desc: "Première lecture, sanction royale, projet de loi de forme : le vocabulaire de l’Assemblée législative du Manitoba expliqué simplement, sources à l'appui.",
     fil: 'Lexique', cle: 'fil.lexique', frequence: 'monthly', priorite: '0.6',
   },
   {
@@ -253,8 +244,8 @@ const PAGES = [
     // séparés ».
     fichier: 'mon-dossier.html', vue: 'mondossier', onglet: 'mondossier', url: '/mon-dossier', prive: true,
     donnees: ['bills'],
-    title: 'Mon dossier — DossierAlberta',
-    desc: "Votre espace à l'Assemblée législative : les projets de loi que vous suivez, les ministres et député·e·s suivis, vos mots-clés et votre alerte du matin.",
+    title: 'Mon dossier — DossierManitoba',
+    desc: "Votre espace sur DossierManitoba : les projets de loi que vous suivez, les explications que vous avez demandées, vos courriels. Un compte suffit, sans mot de passe.",
     fil: 'Mon dossier', cle: 'fil.mondossier', frequence: 'weekly', priorite: '0.1',
   },
   {
@@ -262,32 +253,32 @@ const PAGES = [
     // hors du sitemap.
     fichier: '404.html', vue: 'introuvable', onglet: null, url: '/404', prive: true,
     donnees: [],
-    title: 'Page introuvable (404) — DossierAlberta',
-    desc: "Cette page n'existe pas sur DossierAlberta, ou son adresse a changé. Les projets de loi, les votes et le Conseil exécutif sont à un clic d'ici.",
+    title: 'Page introuvable (404) — DossierManitoba',
+    desc: "Cette page n'existe pas sur DossierManitoba, ou son adresse a changé. Les projets de loi de l’Assemblée législative du Manitoba sont à un clic d'ici.",
     fil: 'Page introuvable', cle: 'fil.introuvable', frequence: 'yearly', priorite: '0.1',
   },
   {
     // Les règles de sources du site (5 oct. 2026), lien dans le pied de page.
     fichier: 'regles.html', vue: 'regles', onglet: null, url: '/regles',
     donnees: [],
-    title: 'Les règles de sources du site — DossierAlberta',
-    desc: "Les neuf règles de DossierAlberta sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média, citations mot pour mot, aucun verdict.",
+    title: 'Les règles de sources du site — DossierManitoba',
+    desc: "Les règles de DossierManitoba sur ses sources : jamais de donnée inventée, sources primaires seulement, aucun média, citations mot pour mot, aucun verdict.",
     fil: 'Les règles', cle: 'fil.regles', frequence: 'monthly', priorite: '0.5',
   },
   {
     // N.-B. (Martin, 23 nov. 2026) : la page des bénévoles, ouverte par l'icône V de l'en-tête.
     fichier: 'benevoles.html', vue: 'benevoles', onglet: null, url: '/benevoles',
     donnees: [],
-    title: 'Bénévoles : résumés de projets de loi — DossierAlberta',
-    desc: "Aidez à remplacer les résumés IA des projets de loi de l’Alberta par des résumés écrits et relus par des personnes, sur r/DossierCanada.",
+    title: 'Bénévoles : résumés de projets de loi — DossierManitoba',
+    desc: "Aidez à doubler la note explicative officielle des projets de loi du Manitoba de résumés écrits et relus par des personnes, sur r/DossierCanada.",
     fil: 'Bénévoles', cle: 'fil.benevoles', frequence: 'monthly', priorite: '0.4',
   },
   // N.-B. (Martin, 7 nov. 2026) : pas de page /abonnement pour l'instant.
   {
     fichier: 'sources.html', vue: 'bd', onglet: null, url: '/sources',
     donnees: ['journal'],
-    title: 'Mises à jour du site — DossierAlberta',
-    desc: "Ce qui change sur DossierAlberta, site citoyen indépendant qui rend lisible l'Assemblée législative de l’Alberta, et qui est derrière le projet.",
+    title: 'Mises à jour du site — DossierManitoba',
+    desc: "Ce qui change sur DossierManitoba, site citoyen indépendant qui rend lisible l’Assemblée législative du Manitoba, et qui est derrière le projet.",
     fil: 'Mises à jour du site', cle: 'fil.bd', frequence: 'weekly', priorite: '0.4',
   },
 ];
@@ -305,10 +296,10 @@ const ht = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<'
 const ORGANISATION = {
   '@type': 'Organization',
   '@id': `${BASE}/#organisation`,
-  name: 'DossierAlberta',
+  name: 'DossierManitoba',
   url: `${BASE}/`,
   logo: { '@type': 'ImageObject', url: `${BASE}/commun/nb-512.png`, width: 512, height: 512 },
-  sameAs: ['https://github.com/GrandFFormat/dossieralberta'],
+  sameAs: ['https://github.com/GrandFFormat/dossiermanitoba'],
 };
 function jsonLd(page) {
   const donnees = page.url === '/'
@@ -316,7 +307,7 @@ function jsonLd(page) {
       '@context': 'https://schema.org',
       '@graph': [
         {
-          '@type': 'WebSite', '@id': `${BASE}/#site`, name: 'DossierAlberta', url: `${BASE}/`,
+          '@type': 'WebSite', '@id': `${BASE}/#site`, name: 'DossierManitoba', url: `${BASE}/`,
           description: page.desc, inLanguage: 'fr-CA', publisher: { '@id': `${BASE}/#organisation` },
         },
         ORGANISATION,
@@ -344,8 +335,8 @@ function jsonLd(page) {
 //
 // Même source que les cartes (les JSON de data/site/) : rien ici n'est rédigé à la main.
 // N.-B. : une seule source, l'Assemblée législative (le nom ASSNAT est gardé pour suivre DQ).
-const ASSNAT = '<a href="https://www.assembly.ab.ca/" rel="noopener">assembly.ab.ca</a>';
-const QUEBEC_CA = '<a href="https://www.assembly.ab.ca/fr/parlementaires/conseil-executif" rel="noopener">assembly.ab.ca</a>';
+const ASSNAT = '<a href="https://web2.gov.mb.ca/bills/" rel="noopener">web2.gov.mb.ca</a>';
+const QUEBEC_CA = '<a href="https://www.web2.gov.mb.ca/fr/parlementaires/conseil-executif" rel="noopener">web2.gov.mb.ca</a>';
 // Le mot sur JavaScript n'a sa place que là où il y a des filtres ou une recherche.
 const SANS_JS = '<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript>';
 // `jeu` : le fichier de data/site/ dont dépend la liste. commun/dq.js ne retire une liste que si
@@ -403,19 +394,9 @@ function prerendus(valeurs, en = false) {
       [...valeurs.newsItems].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 8)
         .map((n) => `<span class="pr-meta">${ht((en ? n.labelEn : n.label) || d(n.date))} —</span> ${ht(en ? (n.textEn || n.text) : n.text)}`),
       `${source}${en ? ":" : " :"} ${ASSNAT}.`),
-    ministresGrid: bloc('ministers', en ? 'Executive Council' : 'Conseil exécutif',
-      valeurs.ministers.map((m) => `<b><a href="${prefixe}/ministres/${slugMinistre(m.name)}">${ht(m.name)}</a></b> — ${ht(en ? (m.roleEn || m.role) : m.role)} <span class="pr-meta">(${ht(m.party)})</span>`),
-      en
-        ? `Alberta’s Executive Council has ${valeurs.ministers.length} members, including ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].roleEn || valeurs.ministers[0].role || '').split(' · ')[0])} (as of ${dateEn(new Date().toISOString().slice(0, 10))}). Official source: ${QUEBEC_CA}.`
-        : `Le Conseil exécutif de l’Alberta compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0].toLowerCase())} (au ${dateFr(new Date().toISOString().slice(0, 10))}). Source officielle : ${QUEBEC_CA}.`, !en),
-    deputesList: bloc('deputesRaw', en ? 'The rest of the Assembly' : 'Le reste de l’Assemblée',
-      deputes.map((x) => `${ht(x[0])} — ${ht(x[1])} <span class="pr-meta">(${ht(x[3])})</span>`),
-      en ? `The other ${deputes.length} MLAs. Official source: ${ASSNAT}.` : `Les ${deputes.length} autres député·e·s. Source officielle : ${ASSNAT}.`, !en),
+    // ministresGrid, deputesList et votesList sont retirées le 4 déc. 2026, avec leurs vues.
     billsList: bloc('bills', en ? 'Bills' : 'Projets de loi', bills.map((b) => projet(b, en)),
       en ? `The ${bills.length} bills, most recently active first. Full text of each: ${ASSNAT}.` : `Les ${bills.length} projets de loi, du plus récemment actif au plus ancien. Texte intégral de chacun : ${ASSNAT}.`, !en),
-    votesList: bloc('votes', en ? 'Recent recorded divisions' : 'Votes nominatifs récents', votesRecents.map((v) =>
-      `<span class="pr-meta">${ht(d(v.date))} —</span> ${sujetVote(v)} <span class="pr-meta">· ${en ? 'yeas' : 'pour'} ${ht(v.totals?.pour)}, ${en ? 'nays' : 'contre'} ${ht(v.totals?.contre)}, ${en ? 'abstentions' : 'abstentions'} ${ht(v.totals?.abstentions)}</span>`),
-      en ? `The ${votesRecents.length} most recent divisions, out of ${valeurs.votes.length}. Official source: the Votes and Proceedings of the Assembly, ${ASSNAT}.` : `Les ${votesRecents.length} votes les plus récents, sur ${valeurs.votes.length}. Source officielle : les Journaux de l’Assemblée, ${ASSNAT}.`, !en),
     // Les 20 plus récentes seulement, comme la page vivante : sans plafond, le journal ferait
     // grossir /sources sans fin.
     journal: bloc('journal', en ? 'Site updates' : 'Mises à jour du site', journalTrie.slice(0, JOURNAL_PREMIERES).map((e) =>
@@ -629,7 +610,7 @@ for (const nom of Object.keys(pre)) {
   const n = src.split(`<!--PRERENDU:${nom}-->`).length - 1;
   must(n === 1, `liste « ${nom} » : ${n} repère(s) <!--PRERENDU:${nom}--> dans ${SRC} (attendu 1)`);
 }
-pre.compteurs = { statMinistres: valeurs.ministers.length, statProjets: valeurs.bills.length, statVotes: valeurs.votes.length };
+pre.compteurs = { statProjets: valeurs.bills.length, statLois: valeurs.bills.filter((b) => b.status === 'sanctionne').length, statSessions: new Set(valeurs.bills.map((b) => b.introSession)).size };
 pre.filtres = filtresPromesses(valeurs.promises);
 const { tronc, vues, REPERE } = decouper();
 const troncSansDonnees = retirerDonneesEnLigne(tronc);
@@ -668,7 +649,7 @@ for (const { page, html } of produites) {
     const f = page.fichier;
     const titre = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
     must(titre === page.title, `${f} : <title> inattendu`);
-    must(titre.length <= 65 && titre.endsWith(' — DossierAlberta'), `${f} : le titre doit suivre « Sujet — DossierAlberta » en 65 caractères au plus (${titre.length})`);
+    must(titre.length <= 65 && titre.endsWith(' — DossierManitoba'), `${f} : le titre doit suivre « Sujet — DossierManitoba » en 65 caractères au plus (${titre.length})`);
     must(page.desc.length >= 120 && page.desc.length <= 165, `${f} : description de ${page.desc.length} caractères (attendu 120 à 165)`);
     const h1 = html.match(/<h1[\s>][\s\S]*?<\/h1>/g) || [];
     must(h1.length === 1, `${f} : ${h1.length} <h1> (attendu 1)`);
@@ -725,7 +706,12 @@ for (const { page, html } of produites) {
 // abîmées ne doit pas empêcher la publication des votes et des projets de loi du jour.
 // Lévis, Longueuil et Laval sont en pause depuis le 7 oct. 2026 (commun/navigation.js, VILLES_EN_PAUSE) :
 // leurs pages restent en ligne, avec un avis, mais sortent du sitemap. Les rendre ici pour les y remettre.
-const VILLES = ['quebec', 'montreal'];
+// Vidé le 4 déc. 2026 : la liste disait ['quebec', 'montreal'], deux villes du Québec. Aucune ville
+// du Manitoba n'est couverte, donc aucun volet n'entre au sitemap. Le build avertissait à chaque
+// passage que montreal/sources-des-donnees-de-montreal.html était introuvable — forcément.
+// Le jour où une ville du Manitoba ouvre, son nom s'ajoute ici et PAGES_VILLE plus bas lui donne
+// ses adresses (decisions-de-la-ville-de-winnipeg, etc.).
+const VILLES = [];
 const PAGES_VILLE = [
   { page: 'index', frequence: 'daily', priorite: '0.8', jeu: 'decisions' },
   // Chaque ville a son adresse : « Décisions de la Ville de Québec » donne decisions-de-la-ville-de-quebec.
@@ -819,16 +805,16 @@ console.log(`✓ sitemap.xml : ${sitemap.n} adresses (${sitemap.n - sitemap.vill
 // scripts/build-en.js à la fin du build. Titre et description anglais ici ; les listes écrites dans
 // le HTML, dans leur version anglaise (preEn).
 const EN = {
-  "/": ["Alberta’s Legislative Assembly in plain language — DossierAlberta", "Follow Alberta’s Legislative Assembly in plain language: bills and their stages, how each MLA voted on recorded divisions, and the Executive Council."],
-  "/ministres": ["Alberta’s Executive Council and MLAs — DossierAlberta", "Who sits on Alberta’s Executive Council: each minister and their portfolios, then the 87 MLAs of the Legislative Assembly, party by party."],
-  "/projets-de-loi": ["Alberta bills — DossierAlberta", "Bills before Alberta’s Legislative Assembly, with their actual stage, the date of each reading and a link to the official text on assembly.ab.ca."],
-  "/votes": ["Recorded divisions in Alberta — DossierAlberta", "Recorded divisions of Alberta’s Legislative Assembly, read from its Votes and Proceedings: who voted for or against, MLA by MLA, without interpretation."],
-  "/represente-ta-ville": ["Represent your city — DossierAlberta", "Put your city council’s decisions in plain language on DossierAlberta: how it works, what it costs, and the price for every Alberta city."],
-  "/archives": ["Legislative Assembly archives — DossierAlberta", "Past legislatures of Alberta’s Legislative Assembly: their bills and recorded divisions, as they stood at the last sitting."],
-  "/lexique": ["Legislative Assembly glossary — DossierAlberta", "First reading, royal assent, recorded division: the vocabulary of Alberta’s Legislative Assembly explained simply, with sources."],
-  "/benevoles": ["Volunteers: bill summaries — DossierAlberta", "Help replace AI summaries of Alberta bills with summaries written and reviewed by people, on r/DossierCanada."],
-  "/regles": ["DossierAlberta’s sourcing rules — DossierAlberta", "DossierAlberta’s nine sourcing rules: never invented data, primary sources only, no media, word-for-word quotes, no verdict."],
-  "/sources": ["Site updates — DossierAlberta", "What changes on DossierAlberta, an independent citizen site that makes Alberta’s Legislative Assembly readable, and who is behind it."],
+  "/": ["Manitoba’s Legislative Assembly in plain language — DossierManitoba", "Follow Manitoba’s Legislative Assembly in plain language: bills and their stages, how each MLA voted on recorded divisions, and the Cabinet."],
+  "/ministres": ["Manitoba’s Cabinet and MLAs — DossierManitoba", "Who sits on Manitoba’s Cabinet: each minister and their portfolios, then the 87 MLAs of the Legislative Assembly, party by party."],
+  "/projets-de-loi": ["Manitoba bills — DossierManitoba", "Bills before Manitoba’s Legislative Assembly, with their actual stage, the date of each reading and a link to the official text on web2.gov.mb.ca."],
+  "/votes": ["Recorded divisions in Manitoba — DossierManitoba", "Recorded divisions of Manitoba’s Legislative Assembly, read from its Votes and Proceedings: who voted for or against, MLA by MLA, without interpretation."],
+  "/represente-ta-ville": ["Represent your city — DossierManitoba", "Put your city council’s decisions in plain language on DossierManitoba: how it works, what it costs, and the price for every Manitoba city."],
+  "/archives": ["Legislative Assembly archives — DossierManitoba", "Past legislatures of Manitoba’s Legislative Assembly: their bills and recorded divisions, as they stood at the last sitting."],
+  "/lexique": ["Legislative Assembly glossary — DossierManitoba", "First reading, royal assent, recorded division: the vocabulary of Manitoba’s Legislative Assembly explained simply, with sources."],
+  "/benevoles": ["Volunteers: bill summaries — DossierManitoba", "Help replace AI summaries of Manitoba bills with summaries written and reviewed by people, on r/DossierCanada."],
+  "/regles": ["DossierManitoba’s sourcing rules — DossierManitoba", "DossierManitoba’s nine sourcing rules: never invented data, primary sources only, no media, word-for-word quotes, no verdict."],
+  "/sources": ["Site updates — DossierManitoba", "What changes on DossierManitoba, an independent citizen site that makes Manitoba’s Legislative Assembly readable, and who is behind it."],
 };
 const JEU_DE = { apercuBills: "apercuBills", newsList: "newsItems", ministresGrid: "ministers", deputesList: "deputesRaw", billsList: "bills", votesList: "votes", journal: "journal" };
 for (const { page, html } of produites) {
@@ -847,15 +833,14 @@ construirePagesProjets();
 const { construireLlms } = await import('./build-llms.js');
 construireLlms();
 
-// Une page par ministre (/ministres/nicolas-marceau), à partir de ministres.html : scripts/build-minister-pages.js.
-const { construirePagesMinistres } = await import('./build-minister-pages.js');
-construirePagesMinistres();
-
-// N.-B. : pas de page des anciens ministres (aucune législature terminée sur ce site).
-
-// Les chefs de l'opposition qui siègent (/deputes/charles-milliard) : scripts/build-chefs-opposition.js.
-const { construirePagesChefs } = await import('./build-chefs-opposition.js');
-construirePagesChefs();
+// Retirés le 4 déc. 2026, avec les pages qu'ils fabriquaient :
+//   — une page par ministre (construirePagesMinistres) : elle était découpée dans ministres.html,
+//     qui n'existe plus. Le fichier scripts/build-minister-pages.js reste : build-section-pages.js
+//     lui emprunte slugMinistre plus haut.
+//   — une page par chef de l'opposition (construirePagesChefs) : scripts/build-chefs-opposition.js
+//     n'a jamais été copié dans ce dépôt, l'import faisait planter tout le build.
+// Le Manitoba ne publie son Conseil des ministres et sa liste de député·e·s que sur www.gov.mb.ca,
+// dont le robots.txt nous interdit tout le site.
 
 // N.-B. (8 nov. 2026) : les pages anglaises, sous /en/, et les liens hreflang entre les deux versions.
 const { construirePagesAnglaises } = await import('./build-en.js');

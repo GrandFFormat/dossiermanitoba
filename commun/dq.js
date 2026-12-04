@@ -71,7 +71,7 @@ async function chargerDonnees(){
     }
   }));
   deputes = deputesRaw.map(d => ({ name: d[0], riding: d[1], region: d[2], party: d[3], assnatId: d[4], mandats: d[5] ?? null, wiki: d[6] ?? null, role: d[7] ?? null }));
-  // N.-B. : la présidence vient des données (deputes.js la lit sur assembly.ab.ca), pas d'une liste écrite à la main.
+  // N.-B. : la présidence vient des données (deputes.js la lit sur web2.gov.mb.ca), pas d'une liste écrite à la main.
   for(const d of deputes) if(d.role === 'speaker') presidingRoles[norm(d.name)] = { fr: "Présidence de l'Assemblée législative", en: 'Speaker of the Legislative Assembly' };
   deputeById = new Map(deputes.map(d => [d.assnatId, d]));
   voteById = new Map(votes.map(v => [v.id, v]));
@@ -80,9 +80,9 @@ async function chargerDonnees(){
   // renderVotes — des vues qui ne sont plus sur cette page. Ils viennent maintenant de stats.
   if(stats){
     const poser = (id, n) => { const e = document.getElementById(id); if(e) e.textContent = n; };
-    poser('statMinistres', stats.ministres);
     poser('statProjets', stats.projets);
-    poser('statVotes', stats.votes);
+    poser('statLois', stats.lois);
+    poser('statSessions', stats.sessions);
   }
   poserSessionAffiche();
 }
@@ -143,8 +143,8 @@ function renderArchivesNote(){
       ? `<b>Archives: ${nomLegislature(archiveLeg, true)}.</b> These bills belong to a legislature that has ended. <a href="/projets-de-loi${lang}">← Current bills</a>`
       : `<b>Archives de la ${nomLegislature(archiveLeg, false)}.</b> Ces projets datent d'une législature terminée. <a href="/projets-de-loi">← Projets de loi en cours</a>`],
     [document.querySelector('#view-votes .section-head'), true, isEn
-      ? `<b>Archives: ${nomLegislature(archiveLeg, true)}.</b> These votes belong to a legislature that has ended. <a href="/votes${lang}">← Current votes</a>`
-      : `<b>Archives de la ${nomLegislature(archiveLeg, false)}.</b> Ces votes datent d'une législature terminée. <a href="/votes">← Votes en cours</a>`],
+      ? `<b>Archives: ${nomLegislature(archiveLeg, true)}.</b> These votes belong to a legislature that has ended.`
+      : `<b>Archives de la ${nomLegislature(archiveLeg, false)}.</b> Ces votes datent d'une législature terminée.`],
   ]){
     if(!tete) continue;
     let note = tete.parentNode.querySelector(':scope > .archives-note.archives-bande');
@@ -167,15 +167,14 @@ function renderArchives(){
   if(!archivesDispo.length){
     const l = legEnDirect || 43;
     liste.innerHTML = `<li class="regle"><p>${isEn
-      ? `The ${nomLegislature(l, true)} will be archived here when the ${nomLegislature(l + 1, true)} opens${l === 43 ? ', on 17 November 2026' : ''}. Until then, its bills and votes are on the <a href="/projets-de-loi${q(true)}">Bills</a> and <a href="/votes${q(true)}">Votes</a> pages.`
-      : `La ${nomLegislature(l, false)} sera archivée ici à l'ouverture de la ${nomLegislature(l + 1, false)}${l === 43 ? ', le 17 novembre 2026' : ''}. D'ici là, ses projets de loi et ses votes sont sur les pages <a href="/projets-de-loi">Projets de loi</a> et <a href="/votes">Votes</a>.`}</p></li>`;
+      ? `The ${nomLegislature(l, true)} will be archived here when the ${nomLegislature(l + 1, true)} opens. Until then, its bills are on the <a href="/projets-de-loi${q(true)}">Bills</a> page.`
+      : `La ${nomLegislature(l, false)} sera archivée ici à l'ouverture de la ${nomLegislature(l + 1, false)}. D'ici là, ses projets de loi sont sur la page <a href="/projets-de-loi">Projets de loi</a>.`}</p></li>`;
     return;
   }
   liste.innerHTML = archivesDispo.slice().sort((a, b) => b - a).map(l => `
       <li class="regle">
         <h2 class="regle-titre"><span class="regle-no">${l}<sup>${isEn ? '' : 'e'}</sup></span><span>${isEn ? `The ${nomLegislature(l, true)}` : `La ${nomLegislature(l, false)}`}</span></h2>
-        <p class="archives-liens"><a href="/projets-de-loi?archives=${l}${q(false)}">${isEn ? `Bills of the ${nomLegislature(l, true)}` : `Projets de loi de la ${nomLegislature(l, false)}`} →</a><br>
-        <a href="/votes?archives=${l}${q(false)}">${isEn ? `Votes of the ${nomLegislature(l, true)}` : `Votes de la ${nomLegislature(l, false)}`} →</a></p>
+        <p class="archives-liens"><a href="/projets-de-loi?archives=${l}${q(false)}">${isEn ? `Bills of the ${nomLegislature(l, true)}` : `Projets de loi de la ${nomLegislature(l, false)}`} →</a></p>
       </li>`).join('');
 }
 
@@ -185,14 +184,10 @@ const translations = {
     'nav.close':"Fermer",'nav.villes':"Villes",'nav.rtv':"Représentez votre ville",'nav.apercu':"Aperçu",'nav.ministres':"Ministres",'nav.projets':"Projets de loi",
     'nav.votes':"Votes",'nav.archives':"Archives",'nav.quoideneuf':"Quoi de neuf",'nav.compte':"Compte & à propos",'nav.trouve':"Trouvez votre député",
     'nav.lexique':"Lexique",'nav.personnes':"Qui gravite autour",'nav.petitions':"Pétitions",'nav.apropos':"D'où viennent ces données",
-    'stat.ministres':"Ministres",'stat.projets':"Projets de loi",'stat.votes':"Votes enregistrés",
+    'stat.projets':"Projets de loi",'stat.lois':"Devenus loi",'stat.sessions':"Sessions couvertes",
     'h.composition':"Composition de l'Assemblée",
     'h.billsrecent':"Projets de loi récemment actifs",
-    'h.ministres':"Ministres et député·e·s",
-    'h.projets':"Projets de loi",
-    'h.votes':"Registre des votes",
     'h.compte':"Compte",
-    'h.trouve':"Trouvez votre député",
     'h.quoideneuf':"Quoi de neuf",
     'h.quoideneuf.sub':"Les dernières motions à l'Assemblée",
     'quoideneuf.fil':"Les 2 dernières semaines, du plus récent au plus ancien. Cliquez sur une motion pour voir sa source officielle.",
@@ -201,46 +196,31 @@ const translations = {
     'h.personnes':"Qui gravite autour de l'Assemblée",
     'h.petitions':"Pétitions à l'Assemblée législative",
     'h.apropos':"D'où viennent ces données, et comment aller plus loin",
-    'ph.searchMinistres':"Nom, circonscription, parti…",
     'ph.searchBills':"Numéro, titre ou mot-clé…",
     // Voir la note du côté anglais : la bande « C'est quoi, challenger ? » change de deuxième
     // ligne pendant la dissolution. Le français a besoin de SA clé, sinon applyLanguage
     // retombe sur le texte écrit dans le HTML — celui qui promet une pétition.
-    'chexp.p2.dissous':"<b>Un compte (courriel) est requis</b> — une demande par personne, aucune demande anonyme. L'Assemblée est dissoute : ces projets sont morts au feuilleton. Les demandes restent enregistrées et comptées — elles diront, à la rentrée du 17 novembre, ce que les gens voulaient voir expliqué.",
-    'filter.statuts':"Statuts", 'filter.etapes':"Étapes",
-    'ph.searchDeputes':"Nom, circonscription ou région…",
-    'ph.searchVotes':"Mot-clé : sujet, numéro de projet de loi…",
     'btn.follow':"+ Suivre",'btn.following':"✓ Suivi",
     'btn.viewSummary':"+ Voir le résumé",'btn.hideSummary':"− Masquer le résumé",
-    'btn.viewFull':"Voir la fiche officielle sur assembly.ab.ca →",
-    'footer.left':"Site non officiel — données publiques de l'Assemblée législative de l’Alberta ·",
+    'btn.viewFull':"Voir la fiche officielle sur web2.gov.mb.ca →",
+    'footer.left':"Site non officiel — données publiques de l'Assemblée législative du Manitoba ·",
     'footer.right':"Une réalisation de",
     'footer.source':"Code source",
   },
   en: {
+    // 225 lignes retirées le 4 déc. 2026 : des clés anglaises que plus aucune page n'appelle.
+    // C'était le texte de DossierQuébec — l'Assemblée nationale, les 125 député·e·s, le
+    // Carrefour Lobby Québec, les promesses des partis québécois — plus les pages retirées
+    // (Ministres, Votes, Député·e·s, Motions). 42 ko qui partaient dans chaque page sans
+    // jamais s'afficher. Tout est dans git : `git show HEAD~1 -- commun/dq.js`.
     'nav.close':"Close",'nav.villes':"Cities",'nav.rtv':"Represent your city",
-    'signales.avis':"<b>No online petitions in Alberta.</b> The Assembly only accepts paper petitions, tabled by an MLA. Flagging a bill here has no official value: it is a citizen counter that shows what worries people, and points you to how to act. Quebec’s <a href=\"https://www.assnat.qc.ca/fr/exprimez-votre-opinion/petition/index.html\" target=\"_blank\" rel=\"noopener\">National Assembly</a> has accepted online petitions since 2009, the <a href=\"https://www.ourcommons.ca/procedure/procedure-and-practice-3/ch_22_4-e.html\" target=\"_blank\" rel=\"noopener\">House of Commons</a> since 2015.",
-    'signales.agir':"To act officially:",'signales.depute':"write to your MLA",'quoideneuf.fil':"The last 2 weeks, newest first. Click a motion to see its official source.",'nav.apercu':"Overview",'nav.ministres':"Ministers",'nav.projets':"Bills",
+    'signales.agir':"To act officially:",'signales.depute':"find your MLA on the Assembly's site ↗",'quoideneuf.fil':"The last 2 weeks, newest first. Click a motion to see its official source.",'nav.apercu':"Overview",'nav.ministres':"Ministers",'nav.projets':"Bills",
     'nav.votes':"Votes",'nav.archives':"Archives",'nav.quoideneuf':"What's new",'nav.compte':"Account & about",'nav.trouve':"Find your MLA",
     'nav.lexique':"Glossary",'nav.personnes':"Who's involved",'nav.petitions':"Petitions",'nav.apropos':"Where this data comes from",
-    'stat.ministres':"Ministers",'stat.projets':"Bills",'stat.votes':"Votes recorded",
+    'stat.projets':"Bills",'stat.lois':"Became law",'stat.sessions':"Sessions covered",
     'h.composition':"Composition of the Assembly",
     'h.billsrecent':"Recently active bills",
-    'h.ministres':"Ministers and MLAs",
-    'h.ministres2':"The ministers",
-    'min.merged.sub':"The Cabinet, then all 125 MNAs from every party — one search box for both",
-    'min.sub2b':" members of the Executive Council in office (assembly.ab.ca)",
-    'min.legende43':"Attendance and bills sponsored: the current legislature only. “n/a” and 0 for anyone who has not yet voted or sponsored a bill in it.",
-    'min.restTitle':"The rest of the Assembly",
-    'min.restNote':"Every party",
-    'h.comparateur':"Comparator",
-    'h.finances':"Public finances",
-    'fin.sub':"Pick a person: what they earn, what is allocated to them, what they reported spending — never a ranking",
-    'comp.sub':"Two ministers, the same facts, side by side — never a ranking",
-    'h.projets':"Bills",
-    'h.votes':"Vote registry",
     'h.compte':"Account",
-    'h.trouve':"Find your MLA",
     'h.quoideneuf':"What's new",
     'h.quoideneuf.sub':"The latest motions in the Assembly",
     'h.lexique':"Parliamentary glossary",
@@ -248,43 +228,24 @@ const translations = {
     'h.personnes':"Who's involved around the Assembly",
     'h.petitions':"Petitions to the Legislative Assembly",
     'h.apropos':"Where this data comes from, and how to go further",
-    'ph.searchMinistres':"Name, riding, party…",
     'ph.searchBills':"Number, title or keyword…",
     // Refonte brutaliste — heroes de vues et bandes explicatives
     'hero.l1':"Who sits,",
     'hero.l2':"who legislates,",
     'hero.l3':"who votes what.",
-    'hero.manifesto':"Alberta's Legislative Assembly, reorganized <b>by person</b> and translated into <b>plain language</b> — <b>no judgment, no verdict</b>. Independent citizen site, real public data.",   // N.-B. : passages surlignés comme en français
+    'hero.manifesto':"The bills of Manitoba's Legislative Assembly, <b>in both official languages</b> and explained in <b>plain language</b> — <b>no judgment, no verdict</b>. Independent citizen site, real public data.",   // N.-B. : passages surlignés comme en français
     'hero.cta':"Explore →",
-    'hero.cta2':"The members",
     'projhero.l1':"Bills,",
     'projhero.l2':"translated plainly.",
-    'projhero.sub':"Every bill with its real stage and the date of each reading. The full text is always one click away on assembly.ab.ca.",
-    'votehero.l1':"Who voted",
-    'votehero.l2':"for, against, absent.",
-    'votehero.sub':"The recorded-division registry, as is. We don't interpret — we show. An absence can be an official mission, an illness, a scheduling conflict.",
-    'minhero.l1':"Executive Council",
-    'minhero.l2':"& the whole Assembly.",
-    'minhero.sub':"The members of the Executive Council, then the MLAs from every party (<b>the MLAs are further down</b>) — <b>one search for both.</b>",
+    'projhero.sub':"Every bill with its official title in both languages and the Assembly's explanatory note. The full text is always one click away on web2.gov.mb.ca.",
+    'minhero.sub':"The members of the Cabinet, then the MLAs from every party (<b>the MLAs are further down</b>) — <b>one search for both.</b>",
     'lexhero.l1':"The jargon,",
     'lexhero.l2':"decoded.",
     'lexhero.sub':"“First reading”, “Committee of the Whole”, “Royal Assent”… The Assembly has its own vocabulary. Here, every term is explained like you'd explain it to a friend.",
     'legend.label':"A bill's path:",
     'legend.link':"What are these stages? → Glossary",
-    'chexp.h':"✋ What is “challenging”?",
-    'chexp.p1':"One click on “Ask for an explanation” = a citizen request for the bill's sponsor to explain it in plain language, and for us to keep an eye on it together.",
-    'chexp.p2':"<b>An account (email) is required</b> — one request per person, no anonymous requests.",
-    'chexp.p3':"In Alberta, these requests lead to nothing official: the Assembly has no online petitions, unlike Quebec or the House of Commons. For now, it is a simple way to see which laws trouble people. Some day, an elected member may find a use for it.",
     // Pendant la dissolution : même geste, promesse différente. Aucune Assemblée ne peut
     // recevoir une pétition avant la rentrée — on dit donc ce qui arrive vraiment aux demandes.
-    'chexp.p2.dissous':"<b>An account (email) is required</b> — one request per person, no anonymous requests. The Assembly is dissolved: these bills died on the order paper. Requests are still recorded and counted — when it returns on 17 November, they will show what people wanted explained.",
-    'lire.h':"How to read a vote",
-    'lire.1.h':"Recorded division",
-    'lire.1.p':"Each MLA stands and their choice is recorded in the Votes and Proceedings of the Legislative Assembly. It's the only kind of vote that can be attributed to a person.",
-    'lire.2.h':"Passed ≠ law",
-    'lire.2.p':"A winning vote moves the bill one stage forward. It only becomes law after assent by the Lieutenant-Governor.",
-    'lire.3.h':"Party line",
-    'lire.3.p':"Most votes follow the party's instruction. Free votes are rare — and that's where the nominal detail gets interesting.",
     'suggest.h':"Missing a word?",
     'suggest.p':"If a term tripped you up while reading a bill or a vote, it tripped others too. Suggest it on the Facebook page — it will be added with a plain-language definition.",
     'suggest.cta':"✉ Suggest a term",
@@ -293,233 +254,107 @@ const translations = {
     'mission.eyebrow':"Our mission",
     'mission.st1':"The official site is the most reliable source. This one just makes it ",
     'mission.st2':"easier to follow.",
-    'filter.statuts':"Statuses", 'filter.etapes':"Stages",
-    'ph.searchDeputes':"Name, riding, or region…",
-    'ph.searchVotes':"Keyword: subject, bill number…",
     'btn.follow':"+ Follow",'btn.following':"✓ Following",
     'btn.viewSummary':"+ View summary",'btn.hideSummary':"− Hide summary",
-    'btn.viewFull':"See the official page on assembly.ab.ca →",
-    'footer.left':"Unofficial site — public data from Alberta's Legislative Assembly ·",
+    'btn.viewFull':"See the official page on web2.gov.mb.ca →",
+    'footer.left':"Unofficial site — public data from Manitoba's Legislative Assembly ·",
     'footer.right':"A project by",
     'footer.source':"Source code",
 
     // Ministers
-    'min.sub1':"Fréchette Cabinet, sworn in April 21, 2026 — ",
-    'min.sub2':" members confirmed out of 29 announced",
-    'min.incomplete.b':"Up to date.",
-    'min.incomplete.pre':"These ",
-    'min.incomplete.post':" ministers come directly from the official Council of Ministers page on quebec.ca, scraped live — not a hand-maintained list.",
     // Bills
-    'proj.sub':"43rd Legislature — real status as of June 12, 2026 (adjournment)",
     // Votes
-    'votes.sub':"The current legislature — counts and names read in the official Votes and Proceedings",
-    'votes.info.b':"On the \u201cwho voted what\u201d detail",
-    'votes.info.text':"— the Legislative Assembly keeps no register of votes: each MLA's name is only written in its daily Votes and Proceedings, during a recorded division. The by-member breakdown above comes from those Journals, not an estimate. A vote where even one name can't be matched to the list of MLAs is not published. The party shown is each MLA's current party.",
     // Find your MNA
-    'trouve.sub':"125 ridings — full list, real National Assembly data",
-    'trouve.info':"These entries come directly from the official list of sitting MLAs at Alberta's Legislative Assembly. Some seats may change between updates (resignation, by-election) — this list is a snapshot taken at the last update, not an automatically updated feed.",
     // What's new / calendar
-    'cal.status':"● Legislative Assembly of Alberta",
-    'cal.title':"Sitting calendar",
+    'cal.status':"● Legislative Assembly of Manitoba",
     // Dissolution de la 43e législature (2026-08-27) — à retirer le 17 nov. 2026.
     'diss.h':"📅 New bills arrive on November 17",
     'diss.p1':"The new Assembly sits from <b>November 17, 2026</b>. The first bills of the 44th legislature will appear here as soon as they are introduced.",
-    'diss.p2':"Direct consequence: <b>every bill that had not been assented to died with it.</b> They will have to start over before the new Assembly, convened on <b>November 17, 2026</b>. What remains here is the full record of the 43rd legislature: the laws that passed, how each member voted, and the bills that did not make it.",
-    'diss.p3':"<em>We can't wait for these bills to come in either, la la!</em>",
-    'diss.cta':"What the parties are promising →",
-    'prom.l1':"What they promise,",
-    'prom.l2':"what they'll do with it.",
-    'prom.sub':"The parties' commitments for the October 5, 2026 election, each with its source. <b>No verdict is issued here</b> — as the new Assembly legislates, each promise will be placed next to what was actually done.",
-    'h.promesses':"Election promises",
-    'prom.lex':"The parties' commitments for the October 5, 2026 election, each with its source — and, as the new Assembly legislates, what was actually done about them. No verdict: the promise and the action, side by side.",
-    'prom.lex.cta':"See the promises →",
-    'prom.byparty':"By party",
-    'prom.bytheme':"By topic",
-    'prom.method':"Our method:",
-    'prom.m1':"Exact quote",
-    'prom.m2':"Source linked",
-    'prom.m3':"No judgment",
-    'prom.caq':"Only one source is accepted here: the <b>party's own official documents</b>, quoted word for word. <b>Every concrete commitment found there</b>, and the <b>Coalition avenir Québec</b> does not appear at all — its website asks automated tools like ours not to read it, and we honour that request rather than work around it.",
-    'prom.meth.h':"Where these promises come from",
-    'prom.meth.1':"<b>From the parties themselves.</b> Every quote is taken from a document the party published — an electoral platform or a campaign announcement — and reproduced word for word. A quote that cannot be found verbatim in the source is rejected automatically. The “See the source” link on each card leads to the original.",
-    'prom.meth.2':"<b>Everything concrete each party has published.</b> Commitments are picked out automatically: amounts, targets, deadlines, things created or abolished. Nothing here ranks them by importance. A commitment stated with nothing concrete may be missing. The number of cards varies from party to party: it reflects how much text each one has published.",
-    'prom.meth.3':"<b>The period covered is not the same for everyone.</b> Québec solidaire, the Liberal Party and the Conservative Party publish a full platform, read in its entirety. The Parti Québécois does not: its commitments are read from its campaign announcements since the August 27 dissolution.",
-    'prom.meth.4':"<b>The Coalition avenir Québec is absent.</b> It has published commitments on its website, but that site asks automated tools not to read it. We do not work around that request. It will be added as soon as a readable source exists.",
-    'prom.meth.5':"<b>Nothing is taken from the news media.</b> A commitment announced at a press conference but never published by the party does not appear here. Quebec news organizations have opted their content out of AI use, and our permission requests remain unanswered.",
-    'prom.meth.fin':"In short: an absence from this list says nothing about what a party thinks. For the full list, follow the link to the source.",
-    'prom.ail.h':"Comparison tools from news outlets",
-    'prom.ail.p':"Several newsrooms have built their own promise comparison tools, with resources we do not have. <b>We do not reproduce their content</b>: these outlets have opted their material out of AI use, and our permission requests remain unanswered. We respect that choice. But a link is not a reproduction — so here they are, because they will be useful to you.",
-    'prom.next.h':"And after October 5?",
-    'prom.next.p':"The new Assembly sits from <b>November 17, 2026</b>. From then on, every bill introduced will be placed next to the promise it matches — and the absence of a bill on a commitment will be just as visible. That is the follow-up nobody does past election week.",
-    'dissp.h':"⚠️ These bills never became law",
-    'dissp.p':"The Assembly was dissolved on <b>August 27, 2026</b>. Any bill that had not been <b>assented to</b> therefore <b>died on the Order Paper</b> — that is the Assembly's official term. On the cards we say it plainly: <b>“dead on arrival”</b> if the bill never got past introduction, <b>“died along the way”</b> if it got further. Either way, it must start over before the new Assembly (November 17, 2026). Bills marked “Assented to” did become law.",
-    'cal.p1':"The Assembly doesn't sit year-round. Its Standing Orders set two working periods: a spring period starting the 2nd Tuesday of February (16 weeks, plus 2 intensive weeks), and a fall period starting the 3rd Tuesday of September (10 weeks, plus 2 intensive weeks). Outside these periods the Assembly is adjourned — barring a special sitting called by the Premier.",
-    'cal.p2':"This page outlines the main working periods, not the daily schedule. For a day-by-day view of upcoming sittings and committees, the Assembly's official calendar remains the reference.",
     // Lexicon
     'lex.1.t':"Bill", 'lex.1.d':"The text a member or the government submits to the Assembly to become a law. It only becomes a real law once passed and then assented to.",
     'lex.2.t':"Second reading", 'lex.2.d':"The first big step: the Assembly debates the general idea of the bill and votes on whether it accepts it, before studying the details clause by clause.",
-    'lex.3.t':"Committee stage", 'lex.3.d':"The step where the bill is gone over clause by clause, most often in Committee of the Whole (the entire Assembly sitting as a committee), sometimes by a standing committee. Amendments can be proposed there.",
+    'lex.3.t':"Committee stage", 'lex.3.d':"The step where the bill is gone over clause by clause, in Committee of the Whole (the entire Assembly sitting as a committee) or in a standing committee. Amendments can be proposed there.",
     'lex.4.t':"Third reading", 'lex.4.d':"The Assembly's final vote on the bill as a whole, once the committee stage is over.",
-    'lex.5.t':"Royal Assent", 'lex.5.d':"The very last step: the Lieutenant-Governor gives official assent, and the bill formally becomes a law of Alberta.",
+    'lex.5.t':"Royal Assent", 'lex.5.d':"The very last step: the Lieutenant-Governor gives official assent, and the bill formally becomes a law of Manitoba.",
     'lex.6.t':"Committee", 'lex.6.d':"A smaller group of MLAs who study a subject or a bill in depth, may hear from experts and citizens, then report back to the full Assembly.",
     'lex.14.t':"Brief (to a committee)", 'lex.14.d':"A document that an organization, a business or a citizen submits to an Assembly committee to say what they think of a bill or a subject under study: what they support, what should change, what worries them. Some are invited to present it in person to the MLAs.",
     'lex.15.t':"Brief or lobbying?", 'lex.15.d':"Both try to influence a decision, but not in the same way. A <b>brief</b> is a public position, within a committee's official process: you know who is speaking and on what subject. <b>Lobbying</b> happens in private: meetings, calls or emails with a minister, a minister's office or public servants. The law only requires that it be entered in the province's lobbyists' registry, which says who is lobbying, for whom and on what subject, never what was said.",
-    'lex.7.t':"Recorded vote", 'lex.7.d':"A vote where each MLA's name and choice (for or against) are written in the Assembly's Votes and Proceedings — as opposed to a voice vote, where only the result is noted. In Alberta, many bills pass by voice vote, with no recorded division.",
+    'lex.7.t':"Recorded vote", 'lex.7.d':"A vote where each MLA's name and choice (for or against) are written in the Assembly's Votes and Proceedings — as opposed to a voice vote, where only the result is noted. This site does not show them: Manitoba publishes its Votes and Proceedings only on www.gov.mb.ca, which its robots.txt closes to us.",
     'lex.8.t':"Votes and Proceedings", 'lex.8.d':"The official, summarized record of each sitting: decisions, votes, documents tabled. It is there, and only there, that names are written down during a recorded division.",
     'lex.9.t':"Hansard", 'lex.9.d':"The complete, word-for-word transcript of everything said in the House — unlike the Votes and Proceedings, which only summarize the decisions.",
     'lex.10.t':"House leader", 'lex.10.d':"The MLA responsible for organizing their group's proceedings at the Assembly — a bit like the conductor of the calendar and debates for their party.",
     'lex.11.t':"Whip", 'lex.11.d':"The MLA in charge of making sure members of their parliamentary group are present for votes and follow the party line.",
     'lex.12.t':"Associate Minister / Minister Responsible for", 'lex.12.d':"A minister who isn't the main head of a department, but who officially holds responsibility for a specific file within or alongside it.",
-    'lex.13.t':"Attendance (%)", 'lex.13.d':"The figure shown under each MLA: out of the recorded divisions written in the legislature's Votes and Proceedings, the share in which this person appears as for or against — meaning they were present to vote, whichever way they voted. The count starts with the legislature's first recorded division, or at the member's first vote for someone elected later (by-election). The Assembly publishes no official attendance; this is an indicator of presence, not an official measure. A voice vote leaves no names: it is not part of the count.",
+    'lex.13.t':"Attendance (%)", 'lex.13.d':"An attendance rate is worked out from the recorded divisions written in the Votes and Proceedings: the share in which a person appears as for or against. <b>This site does not show one</b>: Manitoba publishes its Votes and Proceedings only on www.gov.mb.ca, which its robots.txt closes to us. The Assembly itself publishes no official attendance figure.",
     // Who's involved
-    'pers.sub':"The public roles we hadn't covered yet — real names, real current functions",
-    'pers.g1':"Inside the Assembly",
-    'pers.g2':"The Crown's representative",
-    'pers.g3':"Independent watchdogs — appointed by the Assembly, not the government",
-    'pers.1.role':"Speaker of the Legislative Assembly", 'pers.1.desc':"Elected by his colleagues on May 13, 2025, the 15th Speaker of the Assembly. He presides over its debates and keeps order. MLA for Calgary-Hays (United Conservative Party), but the Speaker's role requires neutrality.",
-    'pers.2.role':"Lieutenant Governor of Alberta", 'pers.2.desc':"19th holder of the office, in office since August 26, 2020. She represents the King in Alberta, and she gives the Royal Assent noted on each bill page of this site.",
-    'pers.2.badge':"Ceremonial + assent to laws",
-    'pers.3.role':"Auditor General of Alberta", 'pers.3.desc':"Independently examines government spending and management. 12th Auditor General, in office since April 29, 2026.",
-    'pers.4.role':"Ombudsman and Public Interest Commissioner", 'pers.4.desc':"As Ombudsman, he investigates matters of administration, not the political decisions of elected officials. As Commissioner, he investigates wrongdoing in the public service and complaints of reprisal. Appointed for five years to both roles.",
-    'pers.5.role':"Chief Electoral Officer", 'pers.5.desc':"Heads Elections Alberta: general elections, by-elections, referendums, and the political finance laws. In office since November 2024.",
-    'pers.6.role':"Ethics Commissioner", 'pers.6.desc':"Administers the conflict-of-interest law for MLAs and keeps the Lobbyist Registry. Five-year term that began May 26, 2024.",
-    'pers.7.role':"Information and Privacy Commissioner", 'pers.7.desc':"Protects and promotes Albertans' rights of access to information and privacy. In office since August 1, 2022.",
-    'pers.8.role':"Child and Youth Advocate", 'pers.8.desc':"Advocates, individually and system-wide, for children and youth who receive certain government services. In office since April 1, 2022.",
-    'pers.badge.designee':"Appointed officer",
-    'pers.info':"These people hold official public functions and are appointed through a legally defined process — that's what makes the information above public. That doesn't mean everything about them becomes public: I stick to their official function here, as with the rest of the site.",
+    'pers.sub':"The public roles around the Assembly — not yet taken from a permitted source",
     'h.lobby':"The lobbyist registry",
     'lobby.sub':"Who's paid to influence public decisions — and how to look it up",
-    'pers.source':"Official source →",
-    'lobby.body':"Lobbyists covered by the Act, paid to communicate with <b>public office holders</b> (ministers, MLAs, senior officials…) to influence a decision must register in <b>Alberta's Lobbyist Registry</b>, kept by the <b>Office of the Ethics Commissioner</b>, an independent office. Lobbyists declare who they work for and on what subjects.",
-    'lobby.note':"Why this site does not reproduce the registry: it can only be consulted through the official search tool. Rather than make a copy that would be neither reliable nor up to date, we link directly to the official public tools.",
-    'lobby.link1':"Search the registry ↗",
-    'lobby.link2':"Registry home ↗",
-    'lobby.link3':"Ethics Commissioner ↗",
     // Petitions
-    'pet.sub':"In Alberta, on paper only",
-    'pet.info':"Each petition above is reproduced as-is from the National Assembly's official list, with a link to the official page where you can find and sign it. The signature count shown is the one recorded at the last update — for the exact, current count, or to sign, use the \u201cFind and sign on assnat.qc.ca\u201d link on each card.",
+    'pet.sub':"In Manitoba, on paper only",
     // Where this data comes from
     'apropos.sources.h':"Public sources used here",
-    'apropos.sources.p':"<b style=\"color:var(--ink)\">Bills</b> — assembly.ab.ca, the Assembly Dashboard for each session of the legislature, in English only: stages, dates of each reading.<br><b style=\"color:var(--ink)\">Bill details</b> (type, sponsor, official text) — assembly.ab.ca, same dashboard; the official text is the bill PDF as introduced.<br><b style=\"color:var(--ink)\">Bill summaries</b> — generated by artificial intelligence (Claude API) from the official text as introduced (Alberta publishes its bills in English only); the French summary is written directly from that English text. Each summary is labelled as such on the site.<br><b style=\"color:var(--ink)\">Recorded divisions</b> — the Assembly's daily Votes and Proceedings (PDF, assembly.ab.ca), the only place where names are recorded.<br><b style=\"color:var(--ink)\">Executive Council</b> — assembly.ab.ca, current roles listed on each MLA's page.<br><b style=\"color:var(--ink)\">MLAs</b> — assembly.ab.ca, official list of sitting members, and each member's page for the constituency email.<br><b style=\"color:var(--ink)\">Attendance (%)</b> — calculated from the recorded divisions above (see the definition in the glossary); no outside source.",
-    'apropos.missing.h':"What's missing for a real production site",
-    'apropos.missing.p':"1. <b style=\"color:var(--ink)\">A backend that queries these sources automatically</b> (e.g. a scheduled task that re-reads the vote registry and the bill feed every day) and writes them to a real database.<br>2. <b style=\"color:var(--ink)\">Hosting</b> for this backend and database (e.g. Vercel + Supabase/Postgres, or a classic Node server).<br>3. <b style=\"color:var(--ink)\">The by-MNA vote detail</b>, to be extracted from the official registry — the single biggest missing piece for fully answering \u201cwho voted for what.\u201d<br>4. <b style=\"color:var(--ink)\">An attendance proxy</b>: the Assembly doesn't publish attendance as such; the best public indicator is an MNA's participation rate in recorded votes (the method used by media outlets such as Radio-Canada and The Canadian Press).",
-    'apropos.claude.p':"I can write this backend and help you deploy it when you're ready — this is exactly the kind of project where <b style=\"color:var(--ink)\">Claude Code</b> is especially useful, because it can work directly inside a repository, run sync scripts, and iterate on deployment with you.",
+    'apropos.sources.p':"<b style=\"color:var(--ink)\">Bills</b> — web2.gov.mb.ca, the bill index for each session of the legislature, read in both languages (index.php and index.fr.php): number, official French and English titles, category, sponsor, and the chapter number once a bill becomes law.<br><b style=\"color:var(--ink)\">Official text</b> — web2.gov.mb.ca, the bill's page in each language, and the PDF of the bill as introduced when the Assembly publishes it. Both titles are official: Manitoba legislates in French and English.<br><b style=\"color:var(--ink)\">Bill summaries</b> — the explanatory note written by the Assembly's drafters and published with the text of the bill itself, in French and English. It is not an AI summary: it is the Assembly's own text, and every summary says where it comes from.<br><b style=\"color:var(--ink)\">Assent date</b> — web2.gov.mb.ca, the statute's page in Manitoba's statutes.<br><b style=\"color:var(--ink)\">A bill's status</b> — DEDUCED, not read: a chapter number means assented; a session that ended without one means the bill did not pass; a bill from the current session is shown as under review. The dated stage (first reading, committee, third reading) is not shown, because we do not read it.<br><b style=\"color:var(--ink)\">What this site does not have</b> — recorded votes, MLAs, the Cabinet, motions and attendance rates. Manitoba publishes those only on www.gov.mb.ca, which disallows the whole site to us by name in its robots.txt: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others. So we do not read it, and the site does not claim to have them. For that data, go to the source: <a href=\"https://www.gov.mb.ca/legislature/\" target=\"_blank\" rel=\"noopener\">www.gov.mb.ca/legislature</a>.",
     // Overview page
     'apercu.composition.sub':"Seats by party",
     'apercu.recent.sub':"Click a bill to see its stage, the votes and its plain-language summary.",
     'maj.h':"Site updates",
-    'sujet.apercu':"Alberta's Legislative Assembly in plain language",
-    'sujet.ministres':"Alberta ministers and MLAs",
-    'sujet.projets':"Alberta bills",
-    'sujet.votes':"Recorded divisions at the Legislative Assembly",
-    'sujet.promesses':"2026 election promises",
+    'sujet.apercu':"Manitoba's Legislative Assembly in plain language",
+    'sujet.projets':"Manitoba bills",
     'sujet.lexique':"Legislative Assembly glossary",
     'fil.accueil':"Home",
-    'fil.rtv':"Represent your city",
     'fil.ministres':"Ministers and MLAs",   // N.-B.
     'fil.projets':"Bills",
-    'fil.votes':"Votes",
-    'fil.promesses':"Promises",
-    'fil.lexique':"Glossary",
     'fil.bd':"Site updates",
     'nav.mondossier':"My file",
     'sujet.mondossier':"My file",
-    'fil.mondossier':"My file",
     'mdvilles.h':"Your city projects",
-    'mdvilles.sub':"The projects you follow, all cities combined. Click a project to see its decisions, most recent first. To add one, pick it further down, or click “Project: …” on a decision in a city section.",
     'mdr.titre':"What you follow, in one place",
 'mdr.gratuit':"<b>Free: 3 follows in all.</b>",   // N.-B. : sans abonnement
 'mdr.bande':"<b>An idea, an error?</b> Every message is read.",
 'mdr.ecrire':"Write to us",'mdr.offrir.h':"Give a subscription",
-'mdhero.l1':"Your bills,",
-    'mdhero.l2':"the members you follow.",
-    'mdhero.sub':"What you follow at the National Assembly and in the cities, with one account. <b><a class=\"md-lien\" href=\"#villes\">Your city projects</a> are further down.</b>",
-    'lp.titre':"How to read vote attendance",
-    'lp.lien':"Full definition → Glossary",
-    'lp.formule':"<b>88%</b>: out of 100 recorded divisions held since their first vote of the legislature, the person voted in 88 — yea or nay, whichever way.",
-    'lp.debut':"The count starts at each person's first vote: someone elected mid-term is not counted absent from votes held before they arrived.",
-    'lp.pres':"<b>—</b>: the Speaker of the Assembly*. To stay neutral, the Speaker only votes to break a tie: a low rate would not mean an absence.",
-    'lp.aster2':"** The site rereads the recorded divisions written in the Assembly's Votes and Proceedings and recalculates each person's rate, then the median, the colours and the numbers above. A vote shows up here once its Votes and Proceedings are published.",
-    'lp.aster':"* The Speaker of the Assembly is not the same as the Premier: the Speaker runs the debates and stays neutral, while the Premier heads the government and votes like the other members. <a href=\"/lexique#role-presidence\">See the Assembly's presidency in the Glossary →</a>",
-    'lp.nd':"<b>n/a</b>: no recorded vote for this person.",
-    'lp.officiel':"This is not an official measure: the Assembly does not publish attendance, and a missed vote does not tell why.",
     'promo.sur':"Free account",
-    'mdavenir.html':"<div class=\"md-carte-tete\"><h2>Coming soon</h2><span class=\"md-etiquette\">Soon</span></div><p>All the text on the site will stay free: bills and their summaries, ministers and MNAs, votes, promises. Extra tools are coming soon, for subscribers:</p><ul class=\"ab-outils\"><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Custom alerts</b> — an email when a bill touches a keyword you care about, when a member introduces a bill or votes, or when a bill moves to a new stage.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Custom RSS feeds</b> — the feed of all the news, and a feed per keyword, per MNA or per ministry, in your RSS reader.</div></li><li><span class=\"ab-etat ab-bientot\">Soon</span><div><b>Consultation deadlines</b> — for groups and lobbies: the deadline to file a brief with a parliamentary committee, with a reminder before it closes.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Topic watch</b> — every week, everything that moved in your field: bills, votes, consultations.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Who filed a brief on what</b> — the groups that spoke up on each bill in committee.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Data export</b> — votes, attendance and bills as Excel or CSV files, ready to analyze.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Follow a company or an organization</b> — its briefs filed in committee at the National Assembly, in one place, and an alert for each new brief.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>No ad badges</b> — on DossierAlberta, the « ☕ Support us » buttons on bills disappear.</div></li><li><span class=\"ab-etat ab-bientot\">Soon</span><div><b>Monthly recap, subscriber edition</b> — the Québec City and Montréal council recap, with the “Where the money goes” section.</div></li></ul><p><a class=\"md-lien\" href=\"/abonnement\">See the optional subscription and the status of each tool →</a></p>",
     'promo.h':"Follow the bills that matter to you",
     'promo.p':"No password: a link arrives by email. Up to 3 bills followed in My file.",
-    'apercu.voirtout':"See all →",'apercu.source':'Official source: <a href="https://www.assembly.ab.ca/" target="_blank" rel="noopener">assembly.ab.ca</a>',
+    'apercu.voirtout':"See all →",'apercu.source':'Official source: <a href="https://www.gov.mb.ca/legislature/" target="_blank" rel="noopener">web2.gov.mb.ca</a>',
     'commandite.villes':"Lethbridge, Red Deer, Medicine Hat… still without coverage",
     'commandite.sur':"Sponsorship",'commandite.h':"Sponsor your city",'commandite.p':"Open the follow-up of your city's council: agendas, votes and resolutions in plain language. A local sponsorship funds a city's coverage.",'commandite.cta':"Sponsor →",
-    'promo.diss':"The bills of the 43rd legislature died when the Assembly was dissolved on August 27: following will resume with the first bills of the new legislature, convened on November 17, 2026.",
-    'promo.compte.h':"Your account",
     'promo.mesdossiers':"My file →",
     'footer.villes':"Cities:",
-    'maj.sub':"What changed on DossierAlberta, newest first",
+    'maj.sub':"What changed on DossierManitoba, newest first",
     'bd.intro1':"Hi! My name is",
-    'bd.intro3':"I'm 45, and dossieralberta.ca is your first step into democracy!",
+    'bd.intro3':"I'm 45, and dossiermanitoba.ca is your first step into democracy!",
     'bd.mot1':"If we want people to understand politics, it has to be brought down to their level.",
     'bd.mot2':"When I first tried to take an interest in it, on top of not knowing the jargon, bills came as two lines… and fifty PDFs. Most people would simply walk away.",
-    'bd.mot3':"So I had an idea: use artificial intelligence first to read through all of it, then to put it in plain words. That's how DossierQuébec was born — and now DossierAlberta.",
+    'bd.mot3':"So I had an idea: use artificial intelligence first to read through all of it, then to put it in plain words. That's how DossierQuébec was born — and now DossierManitoba.",
     'bd.mot4':"Alongside the AI recap, I've given people a lexicon that explains the basics of political jargon. Plain-language law exists — think of this as its equivalent for politics!",
-    'h.petitionsrecent':"Petitions open right now",
-    'apercu.petitions.sub':"Click the \u201cPetitions\u201d tab for the full list",
     'quicknav.label':"Jump to:",
     'footer.regles':"The rules",
-    'footer.abonnement':"Subscription",
-    'fil.abonnement':"Subscription",
-    'sujet.abonnement':"The optional subscription",
-    'abhero.l1':"The content stays free,",
-    'abhero.l2':"the tools are extra.",
-    'abhero.sub':"All the text on the site is free and will stay free. The subscription is optional: it gives extra tools. <b>Cancel anytime, prices in Canadian dollars.</b>",
-    'abgratuit.html':"<div class=\"md-carte-tete\"><h2>What stays free, for everyone</h2><span class=\"md-etiquette\">Free</span></div><p>Bills and their summaries, ministers and MNAs, votes, promises, the glossary, city decisions, and the features already on those pages. Following too: 3 follows per account, bills, members and city projects, subscriber or not.</p>",
-    'aboutils.html':"<div class=\"md-carte-tete\"><h2>What the subscription gives</h2></div><p>The planned tools, each with its status. A tool marked “Soon” does not exist yet: subscribers get it at no extra cost as soon as it is released, at the same price for as long as the subscription stays active. Tools on city decisions await the cities’ approval: until then they stay free or upcoming.</p><ul class=\"ab-outils\"><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Custom alerts</b> — an email when a bill touches a keyword you care about, when a member introduces a bill or votes, or when a bill moves to a new stage.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>RSS feeds</b> — the feed of all the news, plus custom feeds per keyword, per MNA or per ministry.</div></li><li><span class=\"ab-etat ab-bientot\">Soon</span><div><b>Consultation deadlines</b> — the deadline to file a brief with a parliamentary committee, with a reminder before it closes.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Topic watch</b> — every week, everything that moved in your field: bills, votes, consultations.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Who filed a brief on what</b> — the groups that spoke up on each bill in committee.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Data export</b> — the Assembly's votes, attendance and bills as Excel or CSV files.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>Follow a company or an organization</b> — its briefs filed in committee at the National Assembly, in one place, and an alert for each new brief.</div></li><li><span class=\"ab-etat ab-bientot ab-selon\">Depends on subscriptions</span><div><b>Money details</b> — the amounts in each Ville de Québec item, read from the official documents. Stopped on October 22, 2026 for lack of funds: it will come back if subscriptions allow it.</div></li><li><span class=\"ab-etat ab-dispo\">Available</span><div><b>No ad badges</b> — on DossierAlberta, the « ☕ Support us » buttons on bills disappear.</div></li><li><span class=\"ab-etat ab-bientot\">Soon</span><div><b>Monthly recap, subscriber edition</b> — the Québec City and Montréal council recap, with the “Where the money goes” section.</div></li></ul>",
-    'abforfaits.html':"<div class=\"md-carte-tete\"><h2>The plans</h2></div><ul class=\"ab-forfaits\"><li class=\"ab-forfait\" data-forfait=\"mensuel\" role=\"button\" tabindex=\"0\" onclick=\"abChoisirForfait(this.dataset.forfait)\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();abChoisirForfait(this.dataset.forfait)}\"><b class=\"ab-montant\">$9.99</b><span>a month</span></li><li class=\"ab-forfait\" data-forfait=\"trimestriel\" role=\"button\" tabindex=\"0\" onclick=\"abChoisirForfait(this.dataset.forfait)\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();abChoisirForfait(this.dataset.forfait)}\"><b class=\"ab-montant\">$26.99</b><span>every 3 months</span></li><li class=\"ab-forfait\" data-forfait=\"annuel\" role=\"button\" tabindex=\"0\" onclick=\"abChoisirForfait(this.dataset.forfait)\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();abChoisirForfait(this.dataset.forfait)}\"><b class=\"ab-montant\">$99</b><span>a year — two months free</span></li></ul><p class=\"md-note\">Prices in Canadian dollars, with no taxes added: the amount shown is the amount paid. Card payment on Stripe's secure page: DossierAlberta never sees your card. Cancel anytime, from this page or My file, in two clicks: the subscription stays active until the end of the paid period, then stops with no further charge.</p>",
-    'abcadeau.html':"<div class=\"md-carte-tete\"><h2>Give 1 month, 3 months or 1 year</h2><span class=\"md-etiquette\">Gift</span></div><p>A fixed length: you pay once, with no renewal. The code arrives in your email and in My file: give it to anyone you like.</p><ul class=\"ab-forfaits\"><li class=\"ab-forfait ab-cadeau\" data-duree=\"mensuel\" role=\"button\" tabindex=\"0\" onclick=\"abOffrir(this.dataset.duree, this)\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();abOffrir(this.dataset.duree, this)}\"><b class=\"ab-montant\">$9.99</b><span>1 month</span></li><li class=\"ab-forfait ab-cadeau\" data-duree=\"trimestriel\" role=\"button\" tabindex=\"0\" onclick=\"abOffrir(this.dataset.duree, this)\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();abOffrir(this.dataset.duree, this)}\"><b class=\"ab-montant\">$26.99</b><span>3 months</span></li><li class=\"ab-forfait ab-cadeau\" data-duree=\"annuel\" role=\"button\" tabindex=\"0\" onclick=\"abOffrir(this.dataset.duree, this)\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();abOffrir(this.dataset.duree, this)}\"><b class=\"ab-montant\">$99</b><span>1 year</span></li></ul><p class=\"md-note\">You need to be signed in to give. Card payment on Stripe's secure page, with no taxes added.</p>",
-    'mdcadeau.html':"<span class=\"md-cadeau-titre\">One time</span><span class=\"md-cadeau-puces\"><button type=\"button\" class=\"md-cadeau-puce ab-cadeau\" data-duree=\"mensuel\" onclick=\"abOffrir(this.dataset.duree, this)\">1 month · $9.99</button> <button type=\"button\" class=\"md-cadeau-puce ab-cadeau\" data-duree=\"trimestriel\" onclick=\"abOffrir(this.dataset.duree, this)\">3 months · $26.99</button> <button type=\"button\" class=\"md-cadeau-puce ab-cadeau\" data-duree=\"annuel\" onclick=\"abOffrir(this.dataset.duree, this)\">1 year · $99</button> <input type=\"number\" class=\"md-cadeau-qte\" min=\"1\" max=\"100\" step=\"1\" inputmode=\"numeric\" placeholder=\"×1\" aria-label=\"How many codes\" title=\"How many codes (up to 100)\"></span><span class=\"md-note\">One-time payment. The code arrives by email.</span>",
-    'aboffert.html':"<div class=\"md-carte-tete\"><h2>Give a subscription</h2><span class=\"md-etiquette\">Recurring</span></div><p>You pay every month, every 3 months or every year for someone else, until you cancel. The code arrives in your email and in My file: the person pastes it in the “Enter your code here” box. Their access follows your payments and stops if you cancel.</p><ul class=\"ab-forfaits\"><li class=\"ab-forfait ab-offert\" data-forfait=\"mensuel\" role=\"button\" tabindex=\"0\" onclick=\"abOffrirAbonnement(this.dataset.forfait, this)\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();abOffrirAbonnement(this.dataset.forfait, this)}\"><b class=\"ab-montant\">$9.99</b><span>per month</span></li><li class=\"ab-forfait ab-offert\" data-forfait=\"trimestriel\" role=\"button\" tabindex=\"0\" onclick=\"abOffrirAbonnement(this.dataset.forfait, this)\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();abOffrirAbonnement(this.dataset.forfait, this)}\"><b class=\"ab-montant\">$26.99</b><span>every 3 months</span></li><li class=\"ab-forfait ab-offert\" data-forfait=\"annuel\" role=\"button\" tabindex=\"0\" onclick=\"abOffrirAbonnement(this.dataset.forfait, this)\" onkeydown=\"if(event.key==='Enter'||event.key===' '){event.preventDefault();abOffrirAbonnement(this.dataset.forfait, this)}\"><b class=\"ab-montant\">$99</b><span>per year</span></li></ul><p class=\"md-note\">The first period starts with your payment, even if the code has not been used yet. You cancel at any time in My file, at no cost. You need to be signed in to give.</p>",
-    'mdoffert.html':"<span class=\"md-cadeau-titre\">Recurring</span><span class=\"md-cadeau-puces\"><button type=\"button\" class=\"md-cadeau-puce ab-offert\" data-forfait=\"mensuel\" onclick=\"abOffrirAbonnement(this.dataset.forfait, this)\">$9.99/month</button> <button type=\"button\" class=\"md-cadeau-puce ab-offert\" data-forfait=\"trimestriel\" onclick=\"abOffrirAbonnement(this.dataset.forfait, this)\">$26.99/3 months</button> <button type=\"button\" class=\"md-cadeau-puce ab-offert\" data-forfait=\"annuel\" onclick=\"abOffrirAbonnement(this.dataset.forfait, this)\">$99/year</button> <input type=\"number\" class=\"md-cadeau-qte\" min=\"1\" max=\"100\" step=\"1\" inputmode=\"numeric\" placeholder=\"×1\" aria-label=\"How many codes\" title=\"How many codes (up to 100)\"></span><span class=\"md-note\">Until you cancel: “Manage” and “Cancel” buttons in My file, under Your account. The code arrives by email.</span>",
-    'abcode.html':"<div class=\"md-carte-tete\"><h2>Have a code?</h2></div><p>Paste it here. The subscription opens on your account for the length given; if you already have time left, it is added. A gift subscription code keeps you subscribed as long as the person giving it keeps paying.</p>",
-    'abcode.ph':"Enter your code here",
-    'abcode.btn':"Use the code",
-    'fil.regles':"The rules",
-    'fil.archives':"Archives",
     'sujet.archives':"Legislative Assembly archives",   // N.-B.
     'archhero.l1':"The archives,",
     'archhero.l2':"legislature by legislature.",
     'archhero.sub':"Bills and recorded votes of past legislatures, as they stood at the last sitting. <b>Nothing changes afterwards.</b>",
-    'arch.prom.h':"2026 election promises",
-    'arch.prom.p':"The parties' commitments for the 5 October 2026 election, each with its official source.",
-    'arch.min.h':"Former ministers of the Legault and Fréchette governments",
-    'arch.min.p':"One profile per minister of the 43rd Legislature (2022-2026): roles, bills sponsored and vote attendance.",
-    'projets.tousvotes':"All recorded votes, motions included →",
-    'sujet.regles':"DossierAlberta's sourcing rules",
+    'sujet.regles':"DossierManitoba's sourcing rules",
     'regleshero.l1':"The rules,",
     'regleshero.l2':"in black and white.",
     'regleshero.sub':"The site only publishes what an institution or a party has itself published, as is, with a link to the original. <b>And it says clearly what is missing.</b>",
     'regles.1.h':"No invented data",
     'regles.1.p':"This is rule number one. If a piece of information is missing, the field stays empty or the site says so. We do not guess and we do not fill in.",
     'regles.2.h':"Primary sources only",
-    'regles.2.p':"We quote the institution itself, never someone talking about it: Alberta's <b>Legislative Assembly</b> (assembly.ab.ca) for bills, their stages, the recorded divisions written in its Votes and Proceedings, the MLAs and the Executive Council.",
+    'regles.2.p':"We quote the institution itself, never someone talking about it: Manitoba's <b>Legislative Assembly</b> (web2.gov.mb.ca) for bills, their official texts in both languages, the explanatory notes written by its drafters, and enacted statutes.",
     'regles.3.h':"No news media",
     'regles.3.p':"Nothing is taken from the media. Everything comes from documents published by the institutions themselves.",
     'regles.4.h':"We respect a website's refusal",
-    'regles.4.p':"If a website asks automated tools not to read it, we do not read it, even when it would be technically possible. We also keep a slow pace: ten seconds between two reads on assembly.ab.ca, even though the site asks for nothing. We never work around a CAPTCHA or an anti-bot protection. When access is blocked, we write to the organization to ask for permission.",
-    'regles.5.h':"Promises are quoted word for word",
-    'regles.5.p':"Every promise is an exact quote from the party's document. A quote that cannot be found as is in the source is rejected automatically, and so is a quote cut off mid-word. Every card carries a “See the source” link to the original document. This safeguard exists because, in the very first batch, two promises out of four were wrong.",
-    'regles.6.h':"The same rule for every party",
-    'regles.6.p':"We publish every concrete commitment each party has put on its website, with no cap and no ranking by importance. The number of cards varies from party to party: it reflects what each one has published, not a choice made by the site.",
-    'regles.7.h':"No verdict",
-    'regles.7.p':"The site never says “promise kept” or “promise broken”. It places the promise and the action side by side, each with its source. You are the judge.",
+    'regles.4.p':"If a website asks automated tools not to read it, we do not read it, even when it would be technically possible. That is the case here: the Assembly's main site (www.gov.mb.ca) disallows the whole site to us by name in its robots.txt — it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others. <b>So we never read it</b> — we stay on web2.gov.mb.ca, where the Assembly publishes bills, and we simply link to the rest. That is what explains the gaps the site points out. We also keep a slow pace, five seconds between two reads, even though web2.gov.mb.ca asks for none. We never bypass a CAPTCHA or a bot protection.",
     'regles.8.h':"The official text always prevails",
-    'regles.8.p':"Plain-language summaries are made from the official text, and the full text is always one click away. If anything differs, the original document is the one that counts. The site is independent and has no official status.",
+    'regles.8.p':"Plain-language summaries are the explanatory note the Assembly's drafters publish with the text of the bill, and the full text is always one click away. If anything differs, the original document is the one that counts. The site is independent and has no official status.",
     'regles.9.h':"We explain what is missing",
     'regles.9.p':"When a source is absent or incomplete, the page says so and says why. An absence must never be read as silence from the party or the city.",
     // N.-B. : la page des bénévoles (23 nov. 2026).
-    'fil.benevoles':"Volunteers",
-    'sujet.benevoles':"DossierAlberta's volunteers",
+    'sujet.benevoles':"DossierManitoba's volunteers",
     'benevoleshero.l1':"Volunteers,",
     'benevoleshero.l2':"pick up a pen.",
-    'benevoleshero.sub':"Many bill summaries are still written by AI. The goal is to replace them, one bill at a time, with summaries <b>written and reviewed by people.</b>",
+    'benevoleshero.sub':"The summaries shown are the Assembly's official explanatory note, written by its drafters — accurate, but not always clear. The goal is to add, one bill at a time, summaries <b>written and reviewed by people.</b>",
     'benevoles.1.h':"Pick a bill",
     'benevoles.1.p':"Choose a bill you care about from the <a href=\"/en/projets-de-loi\">list of bills</a> and read its official text.",
     'benevoles.2.h':"Propose your summary",
@@ -532,10 +367,9 @@ const translations = {
     // N.-B. : la bande des projets les plus consultés (3 déc. 2026).
     'signales.vues':"The bill pages visited most over the last 30 days. Visits are counted without cookies and nothing about you is kept. This is not an official measure. Until there are enough visits, the most recently active bills complete the list, marked “Recent”.",
     'regles.suite':"These rules apply everywhere on the site. Follow what changes in the <a href=\"/sources\">site updates</a>. All the content on the site is free.",   // N.-B. : sans abonnement
-    'fil.introuvable':"Page not found",
     'sujet.introuvable':"Page not found",
     'p404.bande.h':"⚠️ Error 404 — this address leads nowhere",
-    'p404.bande.p':"The page you asked for doesn't exist on DossierAlberta, or its address has changed. No big deal: <b>the real bills are one click away.</b>",
+    'p404.bande.p':"The page you asked for doesn't exist on DossierManitoba, or its address has changed. No big deal: <b>the real bills are one click away.</b>",
     'p404.l1':"This page was dead",
     'p404.l2':"on arrival.",
     'p404.sub':"Like many bills: introduced with the best intentions, never passed. <b>Or the address has a typo, which happens even to legislative drafters.</b>",
@@ -549,33 +383,17 @@ const translations = {
     'p404.e2':"Second reading",
     'p404.e3':"Committee stage",
     'p404.e4':"Royal Assent",
-    'p404.blague':"This vote is a joke: it never took place, and there are not 404 MLAs. On this site, it is the only invented data. <a href=\"/votes\">The real votes are here.</a>",
+    'p404.blague':"This vote is a joke: it never took place, and there are not 404 MLAs. On this site, it is the only invented data. <a href=\"/projets-de-loi\">The real bills are here.</a>",
     'p404.lien1':"The ones that actually exist, in plain language.",
-    'p404.lien2':"Who voted for what, MLA by MLA.",
-    'p404.lien3':"What the parties promised, word for word.",
+    'p404.lien2':"The Assembly's vocabulary, explained simply.",
     'p404.accueil':"Home",
     'p404.lien4':"Let's start over, no hard feelings.",
-    'footer.rss':"RSS feed",
-    'footer.flaticon':"Icons: Flaticon",
-    'quicknav.mission':"Our mission",
-    'quicknav.composition':"Composition",
-    'quicknav.projets':"Bills",
-    'quicknav.quoideneuf':"What's new",
-    'quicknav.petitions':"Petitions",
-    'footer.etmoi':"and me",
     'bd.back':"← Back to overview",
     'quicknav.personnes':"Who's involved",
     'quicknav.lobby':"Lobbyist registry",
     'quicknav.lexiqueitem':"Glossary",
     'quicknav.apropos':"Where this data comes from",
-    'quicknav.ministres':"Cabinet",
-    'quicknav.deputes':"Rest of the Assembly",
-    'quicknav.comparateur':"Ministers comparator",
-    'snooze.label':"😴 Collapse",
-    'mission.h':"Our mission — why this isn't just a copy of the National Assembly's website",
-    'mission.intro':"<b>This is an independent citizen-run site built with real public data from the Assemblée nationale du Québec and Données Québec.</b>",
-    'mission.p':"The National Assembly's official site is the most reliable source that exists, and this site never tries to replace it — only to make it easier to follow for someone who doesn't have time to dig through parliamentary procedure menus.",
-    'mission.assnat.tag':"What assembly.ab.ca does",
+    'mission.assnat.tag':"What web2.gov.mb.ca does",
     'mission.assnat.1':"Organizes everything by official document",
     'mission.assnat.2':"The complete, legally authoritative source for everything",
     'mission.assnat.3':"Neutral — never compares or summarizes",
@@ -583,66 +401,8 @@ const translations = {
     'mission.site.1':"Organizes everything by person: one profile, all their files",
     'mission.site.2':"Translates the jargon into plain language (see the Glossary)",
     'mission.site.3':"Lets you follow what affects you, with no judgment or verdict",
-    'intro.compact.text':"Independent citizen-run site · Our mission",
-    'intro.show':"😴 Show",
-    'intro.hide':"😴 Collapse",
     // Roadmap statuses
-    'rm.status.now':"Already there", 'rm.status.later':"To do", 'rm.status.next':"Next step",
-    'rm.status.dropped':"Idea explored, dropped for now", 'rm.status.caution':"To do — extra caution",
-    'rm.status.verified':"To do — verifiable approach only", 'rm.status.laterlabel':"Later",
     // Roadmap items
-    'rm.1.h':"Follow ministers, no account needed",
-    'rm.1.p':"The \u201cFollow\u201d button (Cabinet tab) already works: your choice is saved in your browser. Current limit: it won't follow you if you switch devices or clear your browsing data.",
-    'rm.2.h':"Priority issues — visitor voting",
-    'rm.2.p':"Removed from the site for now, kept here as an idea to revisit later.",
-    'rm.2.r1':"<b style=\"color:var(--ink)\">The idea:</b> a tab where visitors propose an issue that affects them (e.g. \u201cprisons no longer do their rehabilitation job\u201d) and vote for the ones that should take priority — a sentiment barometer, not an official poll.",
-    'rm.2.r2':"<b style=\"color:var(--ink)\">What already worked in an earlier version:</b> votes were genuinely shared across all site visitors, in real time.",
-    'rm.2.r3':"<b style=\"color:var(--ink)\">Its honest limit:</b> without a user account, nothing stops someone from re-voting by switching browsers — so not representative of a real popular vote.",
-    'rm.2.r4':"<b style=\"color:var(--ink)\">Worth remembering:</b> the National Assembly already has its own official e-petition system, which obliges a minister to respond publicly — a channel with real weight, unlike this barometer.",
-    'rm.2.link':"See the real petition system on assnat.qc.ca →",
-    'rm.3.h':"User accounts (email or Google)",
-    'rm.3.p':"Done: magic-link (email) sign-in via Supabase Auth — no password to manage. Followed ministers and MNAs now sync across devices for signed-in visitors (a `follows` table, protected by security rules — each person only sees their own follows). Signed-out visitors keep local, browser-only follows, as before.",
-    'rm.4.h':"Voluntary donations to support the project",
-    'rm.4.p':"Decision already made: no advertising on this site, a “support the project” model with a voluntary donation (Stripe). <b style=\"color:var(--ink)\">Underway:</b> a sole proprietorship registration has been submitted to the Quebec business registrar (waiting on the business number, usually 24-72 business hours after payment). Once received: opening a Stripe account, then a simple Stripe payment link (“Customers choose what to pay”, open amount) — no server needed for this step, just a button pointing to that link. No automatic recurring donation for now (needs a different setup, worth revisiting later if useful). Below the 30,000 dollars/year threshold, no GST/QST registration is required.",
-    'rm.5.h':"Ministers' career history",
-    'rm.5.p':"Discussed, then deliberately dropped: LinkedIn (and official bios) already cover this for most ministers, and piecing together all 27 career paths by hand, one by one, from scattered press releases and articles doesn't seem like a good effort-to-value tradeoff compared to the site's other priorities (vote registry, user accounts). Kept here for the record, not as an active task.",
-    'rm.6.h':"Side-by-side comparison of two ministers",
-    'rm.6.p':"Done, in the Cabinet tab: pick two ministers from the dropdowns, their files show up in columns — portfolio, party, riding, real attendance, bills sponsored. What used to block this (vote participation) is now resolved. No “previous positions” row: that item was deliberately dropped higher up this list (LinkedIn and official bios already cover it), so no invented data to fill that cell.",
-    'rm.6.r1':"<b style=\"color:var(--ink)\">What this is not:</b> not a ranking (“best/worst minister”) — just the same facts, twice, side by side. Same spirit as the rest of the site: verifiable facts, not judgment.",
-    'rm.7.h':"Detailed calendar of upcoming sittings, day by day",
-    'rm.7.p':"Currently, the What's New tab only shows the general rules of the parliamentary calendar (when the Assembly generally sits), not a precise schedule of upcoming sittings and committees. Same technical wall as the vote registry: the official calendar page loads its content via JavaScript.",
-    'rm.8.h':"Automatic alerts (email)",
-    'rm.8.p':"Done: a weekly email digest. Follow a bill (“Follow” button) or ask for an explanation on it, and you'll get a summary when it changes stage — one email a week, never one per change, to avoid fatigue. Sent by a scheduled cloud job (Vercel) that re-reads Données Québec each week and only writes to the people concerned. You only get what you follow; stop anytime by unfollowing.",
-    'rm.9.h':"Search expanded to bills' full text",
-    'rm.9.p':"The current keyword search looks through titles and the AI summaries generated from the full text (see the item above), but not the full text itself. A very specific word that only appears in the bill's actual text (not in the summary) won't surface anything yet. Indexing the full text for search is a separate project from the summary itself.",
-    'rm.10.h':"Minister rating system (report card by issue)",
-    'rm.10.p':"Discussed, then deliberately dropped: it would shift the site from \u201cI report verifiable facts\u201d to \u201cI pass judgment on real people,\u201d without a solid methodology behind it. Kept here for the record, not as an active task.",
-    'rm.11.h':"Campaign promises vs. government actions — for all parties",
-    'rm.11.p':"Proof of concept below. Non-negotiable rule if this gets generalized: never a \u201ckept / broken\u201d verdict written by me — only the promise and the action, each sourced, placed side by side so the reader can judge for themselves. This has to cover the platform of <b style=\"color:var(--ink)\">every party represented in the Assembly</b> (CAQ, PLQ, PQ, QS, PCQ), not just the one in power — otherwise the site would look like it's only scrutinizing one party, which would be unfair and would hurt the credibility of the whole site.",
-    'rm.11.r1':"No verdict from me here — just the promise as reported, and the government action as reported, each with its source. It's up to you to judge whether one answers the other.",
-    'rm.11.t1':"Reported promise", 'rm.11.t2':"Reported government action",
-    'rm.11.t3':"During the CAQ leadership race, Christine Fréchette promised to reopen the Québec Experience Program (PEQ) for two years, with a grandfather clause for immigrants already in Québec when it closed. <a href=\"https://www.lapresse.ca/actualites/politique/2026-04-21/nouveau-conseil-des-ministres/christine-frechette-promet-un-souffle-nouveau-a-son-gouvernement.php\" target=\"_blank\" rel=\"noopener\" onclick=\"event.stopPropagation()\">Source →</a>",
-    'rm.11.t4':"On April 21, 2026, responsibility for implementing this PEQ reopening was given to François Bonnardel, appointed Minister of Immigration. <a href=\"https://www.lapresse.ca/actualites/politique/2026-04-21/nouveau-conseil-des-ministres/christine-frechette-promet-un-souffle-nouveau-a-son-gouvernement.php\" target=\"_blank\" rel=\"noopener\" onclick=\"event.stopPropagation()\">Source →</a>",
-    'rm.11.r2':"Objective status: responsibility assigned. No concrete bill or order-in-council found yet confirming implementation — to be checked as future sessions unfold.",
-    'rm.12.h':"By-MNA vote detail (who voted what)",
-    'rm.12.p':"Done: all 735 recorded votes from the 3 sessions of the 43rd Legislature, with each MNA's name and party for every vote (Yea/Nay/Abstention) — on top of the totals already shown before. Scraped directly from the official registry's detail pages (one per vote), not an estimate. Open “View names by MNA” on any vote in the Votes tab for a real example.",
-    'rm.12.r1':"<b style=\"color:var(--ink)\">Matching to bills:</b> 64 of the 735 votes are automatically linked to the right bill in the Bills tab, always verifying the title — even when only one candidate exists for a given number (a real collision was found and fixed: the different 2023 Bill 10 had first been wrongly linked to the 2026 Bill 10 simply because the old one had been excluded from tracking). The rest are procedural motions with no associated bill, or bills already fully enacted and therefore outside this site's tracked “current business” scope.",
-    'rm.12.r2':"<b style=\"color:var(--ink)\">Useful detail:</b> the party shown next to each name is the one on record at the time of the vote, not the MNA's current party — useful for spotting floor crossings since.",
-    'rm.13.h':"AI summaries based on the full bill text",
-    'rm.13.p':"Done for all 120 active bills: a short 3-to-7-bullet summary, written by the Claude API from the actual full text (PDF) as introduced, not just the title. Real cost: about $4 USD for the whole set. Open any summary in the Bills tab for a real example.",
-    'rm.13.r1':"<b style=\"color:var(--ink)\">What it covers:</b> the concrete changes that affect people (numbers, obligations, bans, new bodies), in plain language, never a value judgment.",
-    'rm.13.r2':"<b style=\"color:var(--ink)\">Its honest limit:</b> the summary covers the text as introduced, not necessarily the final version after committee amendments — that's stated directly on every summary. For 2 bills out of 120, the retrieved PDF was just a procedural document with nothing to summarize; the site says so instead of inventing content.",
-    'rm.13.r3':"<b style=\"color:var(--ink)\">Related next step:</b> index this full text for keyword search (see the item above), and eventually summarize the final version rather than the one as introduced, time permitting.",
-    'rm.14.h':"Public contact badges (email)",
-    'rm.14.p':"Done for the 27 ministers and 125 MNAs: the official email (assnat.qc.ca) is shown directly next to the party badge, in the Ministers tab. Scraped in a single fetch of the index page (the table already listed everyone's email). Social media (LinkedIn, Facebook, Instagram) is deliberately left out: those accounts aren't listed anywhere official, and finding them by name search would risk mixing up people with the same name or landing on a fake account — no reliable way to verify the match yet.",
-    'rm.15.h':"Lobbyist registry — who declares wanting to influence whom, on what subject",
-    'rm.15.p':"Québec has a real official registry (Carrefour Lobby Québec) where every lobbyist must publicly declare who they represent, which department or agency they're approaching, and on what subject. <b style=\"color:var(--ink)\">Why it's not done:</b> checked — it's not just a page that loads its content via JavaScript (that alone would be workable, see the vote registry). The search form is protected by reCAPTCHA (Google), a deliberate anti-automation measure, not just a technical wall. Bypassing a reCAPTCHA to scrape at scale wouldn't be an honest practice, whatever the tool — so this is dropped for now, not a matter of time or technical effort. <b style=\"color:var(--ink)\">Step taken:</b> confirmed no dataset yet exists on Données Québec for this registry (0 search results); an open-data publication request has been drafted for Données Québec (pilote@donneesquebec.ca), to be sent by the person behind this project rather than through any automated mechanism.",
-    'rm.16.h':"Synced follows across devices",
-    'rm.16.p':"Once accounts are in place, \u201cFollow a minister\u201d and votes will be saved to your account instead of your browser — fixing both current limits at once.",
-    'rm.18.h':"Ask for an explanation on a bill (+ possible petition)",
-    'rm.18.p':"Done: in the Bills tab, any signed-in person can ask for an explanation on an active bill — never one already enacted, always verified against real data (never a made-up number). One request per person per bill, thanks to user accounts (prevents stuffing). <b style=\"color:var(--ink)\">Anti-troll limit:</b> a maximum of 10 requests per account per month, enforced by a server-side security rule (can't be bypassed from the browser) — stops one account from flooding the system by flagging every bill at once. The real count is only visible to designated admin accounts — not public for now. <b style=\"color:var(--ink)\">Real limit of the official system:</b> a petition to the National Assembly must be tabled by an MNA, who can refuse to present it — so what comes next (finding an MNA willing to sponsor it, a Facebook post, tabling the petition) stays a manual process, not automated. <b style=\"color:var(--ink)\">Watch closely:</b> same risk as the minister rating system dropped above — the numbers are shown raw, without interpretation, never as a judgment, to stay true to the ‘never a verdict on real people’ rule.",
-    'rm.17.h':"English version of the site",
-    'rm.17.p':"Done: the \u201cEnglish\u201d button (top of the site) translates the whole interface, plus the detailed content — bills, ministers, votes, glossary, petitions, roadmap. The official titles for Bills 1, 7, and 13 come from the real English pages on assnat.qc.ca; the other titles and summaries are my own translation, not yet checked word-for-word against the official site.",
   }
 };
 // La langue du site. Elle ne vit plus seulement en mémoire (Martin, 24 sept. 2026 : « EN et
@@ -791,9 +551,18 @@ function traduireTextesFixes(){
 // Rien n'est écrit à la main : sans projet chargé, le surtitre reste caché.
 function poserSessionAffiche(){
   const e = document.getElementById('heroSession');
-  if(!e || typeof bills === 'undefined' || !bills.length) return;
-  const leg = Math.max(...bills.map(b => Number(b.legislature) || 0));
-  const ses = Math.max(...bills.filter(b => Number(b.legislature) === leg).map(b => Number(b.introSession) || 0));
+  if(!e) return;
+  // La législature et la session viennent de stats, où le robot les a mises telles que l'index de
+  // l'Assemblée les donne. Avant, elles étaient déduites des projets chargés sur la page : sur
+  // l'accueil, qui n'en charge que quatre, tous de la 3e session, le site annonçait « 3e session
+  // en cours » pendant que la 4e siégeait. Les projets ne servent plus que de repli.
+  let leg = Number(stats && stats.legislature) || 0;
+  let ses = Number(stats && stats.sessionEnCours) || 0;
+  if(!leg || !ses){
+    if(typeof bills === 'undefined' || !bills.length) return;
+    leg = Math.max(...bills.map(b => Number(b.legislature) || 0));
+    ses = Math.max(...bills.filter(b => Number(b.legislature) === leg).map(b => Number(b.introSession) || 0));
+  }
   if(!leg || !ses) return;
   const ordFr = (n) => n === 1 ? '1<sup>re</sup>' : n + '<sup>e</sup>';
   const ordEn = (n) => n + ({1:'st', 2:'nd', 3:'rd'}[(n % 100 >= 11 && n % 100 <= 13) ? 0 : n % 10] || 'th');
@@ -810,15 +579,15 @@ function poserSessionAffiche(){
     if(typeof renderTicker === 'function') renderTicker();
   }
   // N.-B. (maquette) : dans le bandeau de l'accueil, la prochaine séance lue au calendrier de
-  // assembly.ab.ca (scrapers/calendrier.js). Une date passée ne s'affiche pas : le bandeau garde la session.
+  // web2.gov.mb.ca (scrapers/calendrier.js). Une date passée ne s'affiche pas : le bandeau garde la session.
   const etat = document.querySelector('.nb-etat .status');
   const s = stats && stats.prochaineSeance;
   if(etat && s && !ASSEMBLY.dissolved && s.date >= new Date().toLocaleDateString('en-CA')){
     const [a, m, j] = s.date.split('-').map(Number);
     const jour = new Date(a, m - 1, j).toLocaleDateString(currentLang === 'en' ? 'en-CA' : 'fr-CA', { day:'numeric', month:'long', year:'numeric' });
     etat.innerHTML = currentLang === 'en'
-      ? '<b>Next sitting: ' + jour + '.</b> New bills appear here as soon as they are tabled in Edmonton.'
-      : '<b>Prochaine séance le ' + jour + '.</b> Les nouveaux projets de loi apparaîtront ici dès leur dépôt à Edmonton.';
+      ? '<b>Next sitting: ' + jour + '.</b> New bills appear here as soon as they are tabled in Winnipeg.'
+      : '<b>Prochaine séance le ' + jour + '.</b> Les nouveaux projets de loi apparaîtront ici dès leur dépôt à Winnipeg.';
   }
 }
 function applyLanguage(){
@@ -861,7 +630,7 @@ function applyLanguage(){
   poserSessionAffiche();
   // N.-B. : « + Représentez votre ville » ouvre le formulaire de DossierQuébec dans la langue de la page.
   const rtv = document.getElementById('lienRtv');
-  // Depuis le 9 novembre 2026, DossierAlberta a SA page : la pastille et le pied de page
+  // Depuis le 9 novembre 2026, DossierManitoba a SA page : la pastille et le pied de page
   // n'envoient plus sur dossierquebec.ca, qui montrait une liste de villes québécoises.
   for(const a of [rtv, ...document.querySelectorAll('.lienRtv')]) if(a) a.href = (currentLang === 'en' ? '/en' : '') + '/represente-ta-ville';
   // L'infobulle de la bascule de thème suit la langue elle aussi.
@@ -935,7 +704,7 @@ function applyAssemblyState(){
 
 /* ALBERTA : LA BASCULE DE LANGUE EN DRAPEAUX (reprise du N.-B., Martin, 3 déc. 2026).
    Une seule case, celle de l'AUTRE langue : FR porte le drapeau franco-albertain, EN le drapeau
-   de l’Alberta. Les deux images viennent des fichiers officiels d'alberta.ca (Alberta emblems),
+   du Manitoba. Les deux images viennent des fichiers officiels de manitoba.ca (Manitoba emblems),
    réduites sans retouche. applyLanguage appelle cette fonction avant que le reste du fichier soit lu. */
 function poserBasculeLangue(b){
   const ab = '<img class="lg-drapeau" src="/commun/drapeau-ab.png" alt="" width="28" height="14">';
@@ -963,20 +732,18 @@ document.getElementById('langToggle')?.addEventListener('click', ()=>{
 // Couleurs des partis — au plus proche des vraies identités visuelles, tout en
 // restant distinguables (CAQ cyan clair, PCQ bleu royal, PQ bleu foncé : trois
 // bleus séparés par la clarté, comme dans la vraie vie politique québécoise).
-const partyColors = { UCP:'#1B3F8B', NPD:'#E8701A', PTP:'#2E7D6B', IND:'#8B8578' };   // Alberta (3 déc. 2026) : couleurs PROVISOIRES (UCP bleu, NPD orange, PTP vert-bleu), à confirmer par Martin
+// Vide au Manitoba : aucune donnée du site ne porte de parti (les projets de loi n'en
+// contiennent pas, et la liste des député·e·s n'est pas lisible par un robot). Des sigles
+// écrits ici seraient des sigles inventés — ceux qui s'y trouvaient étaient ceux de l'Alberta.
+const partyColors = {};   // Manitoba (3 déc. 2026) : couleurs PROVISOIRES (UCP bleu, NPD orange, PTP vert-bleu), à confirmer par Martin
 // Refonte : badges de parti à fond PLEIN — couleur de texte lisible par parti
 // (noir sur cyan/orange clairs, blanc sur les foncés).
-const partyTextColors = { UCP:'#fff', NPD:'#fff', PTP:'#fff', IND:'#fff' };
+const partyTextColors = {};
 function partyText(p){ return partyTextColors[p] || '#fff'; }
 
 // N.-B. : les groupes de l'Assemblée législative. Le nombre de sièges n'est écrit nulle part : il se
-// compte sur la liste des député·e·s (deputesRaw), lue à chaque rafraîchissement sur assembly.ab.ca.
-const seats = [
-  {party:'UCP', label:'Parti conservateur uni (gouvernement)', labelEn:'United Conservative Party (government)'},
-  {party:'NPD', label:'Nouveau Parti démocratique (opposition officielle)', labelEn:'New Democratic Party (official opposition)'},
-  {party:'PTP', label:'Parti tory progressiste', labelEn:'Progressive Tory Party'},
-  {party:'IND', label:'Indépendant·e·s', labelEn:'Independents'},
-].map((s) => Object.defineProperty(s, 'n', {
+// compte sur la liste des député·e·s (deputesRaw), lue à chaque rafraîchissement sur web2.gov.mb.ca.
+const seats = [].map((s) => Object.defineProperty(s, 'n', {
   get(){ return (typeof deputesRaw !== 'undefined' ? deputesRaw : []).filter((d) => d[3] === s.party).length; },
   enumerable: true,
 }));
@@ -1016,9 +783,10 @@ function displayStep(step){
 // Remplacée ici par un vrai stockage local (localStorage), avec la même interface
 // (.get(key) -> {value} | null, .set(key, value)) pour ne pas toucher aux appels
 // existants plus bas. Préfixe pour éviter les collisions avec d'autres clés.
-// N.-B. (11 nov. 2026) : préfixe « dossiernb: ». L'ancienne clé « dossierquebec: » (héritée de la
-// copie) est encore lue puis recopiée sous la nouvelle, pour ne pas effacer les suivis déjà faits.
-const PREFIXE_STOCKAGE = 'dossiernb:', ANCIEN_PREFIXE = 'dossierquebec:';
+// Manitoba (4 déc. 2026) : préfixe « dossiermb: ». Il était resté à « dossiernb: », celui du
+// Nouveau-Brunswick, en passant par l'Alberta. Le localStorage est propre à chaque domaine :
+// dossiermanitoba.ca n'a jamais rien écrit sous l'ancien préfixe, personne ne perd un suivi.
+const PREFIXE_STOCKAGE = 'dossiermb:', ANCIEN_PREFIXE = 'dossiernb:';
 window.storage = {
   async get(key){
     let value = localStorage.getItem(PREFIXE_STOCKAGE + key);
@@ -1083,7 +851,7 @@ let followedBills = {};
 async function loadFollowedBills(){
   followedBills = {};
   if(!currentUser) return;
-  const { data, error } = await supabaseClient.from('ab_dossiers_suivis')
+  const { data, error } = await supabaseClient.from('mb_dossiers_suivis')
     .select('dossier_id').eq('user_id', currentUser.id).eq('ville', 'assemblee');
   if(error){ console.error('loadFollowedBills:', error); return; }
   for(const row of (data || [])){
@@ -1100,8 +868,8 @@ async function toggleFollowBill(billId, btnId){
   if(btn) btn.disabled = true;
   const cle = { user_id: currentUser.id, ville: 'assemblee', dossier_id: 'pl:' + billId };
   const { error } = followedBills[billId]
-    ? await supabaseClient.from('ab_dossiers_suivis').delete().eq('user_id', cle.user_id).eq('ville', cle.ville).eq('dossier_id', cle.dossier_id)
-    : await supabaseClient.from('ab_dossiers_suivis').upsert(
+    ? await supabaseClient.from('mb_dossiers_suivis').delete().eq('user_id', cle.user_id).eq('ville', cle.ville).eq('dossier_id', cle.dossier_id)
+    : await supabaseClient.from('mb_dossiers_suivis').upsert(
         { ...cle, numero: 'PL ' + b.num, objet: String(b.title || '').slice(0, 600) },
         { onConflict: 'user_id,ville,dossier_id', ignoreDuplicates: true });
   if(error){
@@ -1410,7 +1178,7 @@ const slugElu = (n) => String(n || '').normalize('NFD').replace(/[̀-ͯ]/g, '').
 // Un clic copie le résumé et le lien, sans menu (Martin, 22 oct. 2026) ; ✓ le confirme.
 function ouvrirPartageElu(bouton, nom){
   const isEn = currentLang === 'en';
-  const lien = `https://dossieralberta.ca/ministres?elu=${slugElu(nom)}${isEn ? '&lang=en' : ''}`;
+  const lien = `https://dossiermanitoba.ca/ministres?elu=${slugElu(nom)}${isEn ? '&lang=en' : ''}`;
   const texte = `${resumeElu(nom, isEn)} ${lien}`;
   const fait = () => {
     const avant = bouton.innerHTML;
@@ -1551,12 +1319,12 @@ async function upsertFollow(personType, personKey, isFollowed){
   try{
     let error;
     if(isFollowed){
-      ({ error } = await supabaseClient.from('ab_follows').upsert(
+      ({ error } = await supabaseClient.from('mb_follows').upsert(
         { user_id: currentUser.id, person_type: personType, person_key: personKey },
         { onConflict: 'user_id,person_type,person_key' }
       ));
     } else {
-      ({ error } = await supabaseClient.from('ab_follows').delete()
+      ({ error } = await supabaseClient.from('mb_follows').delete()
         .eq('user_id', currentUser.id).eq('person_type', personType).eq('person_key', personKey));
     }
     if(error) console.error('Supabase follow sync error:', error);
@@ -1565,7 +1333,7 @@ async function upsertFollow(personType, personKey, isFollowed){
 
 async function loadFollowsFromSupabase(){
   if(!currentUser) return;
-  const { data, error } = await supabaseClient.from('ab_follows')
+  const { data, error } = await supabaseClient.from('mb_follows')
     .select('person_type, person_key').eq('user_id', currentUser.id);
   if(error){ console.error(error); return; }
   followed = {};
@@ -1583,7 +1351,7 @@ let myFlaggedBills = {};
 async function loadMyFlagsFromSupabase(){
   myFlaggedBills = {};
   if(!currentUser) return;
-  const { data, error } = await supabaseClient.from('ab_bill_flags')
+  const { data, error } = await supabaseClient.from('mb_bill_flags')
     .select('bill_id').eq('user_id', currentUser.id);
   if(error){ console.error('loadMyFlagsFromSupabase failed:', error); return; }
   for(const row of (data || [])) myFlaggedBills[row.bill_id] = true;
@@ -1611,7 +1379,7 @@ async function requestExplanation(billId, btnId){
   }
   const uid = fresh.user.id;
 
-  const { error } = await supabaseClient.from('ab_bill_flags').insert({ user_id: uid, bill_id: billId });
+  const { error } = await supabaseClient.from('mb_bill_flags').insert({ user_id: uid, bill_id: billId });
   if(error && error.code !== '23505'){
     console.error('requestExplanation insert error:', error);
     if(btn) btn.disabled = false;
@@ -1621,7 +1389,7 @@ async function requestExplanation(billId, btnId){
     let atLimit = false;
     try{
       const since = new Date(Date.now() - 30*864e5).toISOString();
-      const { count } = await supabaseClient.from('ab_bill_flags')
+      const { count } = await supabaseClient.from('mb_bill_flags')
         .select('*', { count: 'exact', head: true }).gte('created_at', since);
       atLimit = (typeof count === 'number' && count >= 10);
     }catch(e){}
@@ -1654,7 +1422,7 @@ async function removeExplanation(billId, btnId){
   const isEn = currentLang === 'en';
   const btn = document.getElementById(btnId);
   if(btn) btn.disabled = true;
-  const { error } = await supabaseClient.from('ab_bill_flags')
+  const { error } = await supabaseClient.from('mb_bill_flags')
     .delete().eq('user_id', currentUser.id).eq('bill_id', billId);
   if(error){
     console.error('removeExplanation delete error:', error);
@@ -1789,9 +1557,9 @@ async function mdQuota(){
   const plafond = MD_PLAFOND;
   if(!currentUser) return { total: 0, sur: null, parties: null };
   const [d, m, o] = await Promise.all([
-    supabaseClient.from('ab_dossiers_suivis').select('ville'),
-    supabaseClient.from('ab_alertes_mots_cles').select('portee'),
-    supabaseClient.from('ab_organismes_suivis').select('id'),
+    supabaseClient.from('mb_dossiers_suivis').select('ville'),
+    supabaseClient.from('mb_alertes_mots_cles').select('portee'),
+    supabaseClient.from('mb_organismes_suivis').select('id'),
   ]);
   // (Les organismes non plus, depuis le 21 oct. 2026 : septième outil de l'abonnement, plafond à part,
   // scripts/supabase-organismes-retour.sql. On les lit encore pour le détail.)
@@ -1864,7 +1632,7 @@ async function mdRefonte(isEn, quota){
     debut.innerHTML = `<h2 class="mdr-h2">${isEn ? 'Getting started' : 'Pour commencer'}</h2>
       <div class="mdr-cartes">
         ${carte(1, isEn ? 'A bill' : 'Un projet de loi', isEn ? 'An alert at every stage' : 'Une alerte à chaque étape', [['/projets-de-loi', isEn ? 'Choose a bill →' : 'Choisir un projet →']])}
-        ${carte(2, isEn ? 'A member' : 'Un·e élu·e', isEn ? 'Their votes and bills' : 'Ses votes et ses projets', [['/ministres', isEn ? 'Find my MLA →' : 'Trouver mon député →']])}
+        ${''/* La carte « Un·e élu·e » est retirée le 4 déc. 2026 : /ministres n'existe plus au Manitoba. */}
         ${''/* N.-B. (Martin) : pas de carte « Un projet de ville » (Québec ou Montréal) */}
       </div>`;
   }
@@ -1878,7 +1646,7 @@ async function mdRefonte(isEn, quota){
     ['mdOrganismes', 'organisme', isEn ? 'Follow an organization' : 'Suivre un organisme', isEn ? 'Its briefs filed' : 'Ses mémoires déposés'],
     ['mdConsultations', 'consult', isEn ? 'Consultations' : 'Consultations', isEn ? 'Who filed what' : 'Qui a déposé quoi'],
     ['mdFlux', 'rss', isEn ? 'RSS feeds' : 'Flux RSS', isEn ? 'In your reader' : 'Dans votre lecteur'],
-    ['mdExport', 'excel', isEn ? 'Excel export' : 'Export Excel', isEn ? 'Votes and attendance' : 'Votes et présences'],
+    ['mdExport', 'excel', isEn ? 'Excel export' : 'Export Excel', isEn ? 'The bills' : 'Les projets de loi'],
   ];
   document.getElementById('mdPlus').innerHTML = `<div class="mdr-plus-tete"><h2 class="mdr-h2">${isEn ? 'Going further · subscribers' : 'Pour aller plus loin · abonné·e·s'}</h2>
       <span><a class="md-lien" href="/abonnement${L}#code">${isEn ? 'Received a code?' : 'Vous avez reçu un code ?'}</a> · <a class="md-lien" href="/abonnement${L}">${isEn ? 'See the subscription →' : 'Voir l’abonnement →'}</a></span></div>
@@ -1932,7 +1700,7 @@ async function mdOrganismes(isEn){
   }
   let suivis = [], d = null;
   try{
-    const { data, error } = await supabaseClient.from('ab_organismes_suivis').select('id, nom').eq('portee', 'assemblee').order('created_at');
+    const { data, error } = await supabaseClient.from('mb_organismes_suivis').select('id, nom').eq('portee', 'assemblee').order('created_at');
     if(error) throw error;
     suivis = data || [];
     d = await organismesServeur(suivis.map((x) => 'c=' + encodeURIComponent(x.nom)).join('&'));
@@ -1990,7 +1758,7 @@ async function mdSuivreOrganisme(i){
   const o = _mdOrgResultats[i];
   const note = document.getElementById('mdOrgNote');
   if(!o || !currentUser) return;
-  const { error } = await supabaseClient.from('ab_organismes_suivis').insert({ user_id: currentUser.id, nom: o.cle, portee: 'assemblee' });
+  const { error } = await supabaseClient.from('mb_organismes_suivis').insert({ user_id: currentUser.id, nom: o.cle, portee: 'assemblee' });
   if(error){
     note.textContent = /duplicate|23505/.test(error.message + error.code) ? (isEn ? 'Already followed.' : 'Déjà suivi.')
       : /limite de \d+ organismes/.test(error.message) ? (isEn ? `All ${MD_ORG_MAX} are used.` : `Vos ${MD_ORG_MAX} organismes sont utilisés.`)
@@ -2002,7 +1770,7 @@ async function mdSuivreOrganisme(i){
 }
 async function mdRetirerOrganisme(id){
   const isEn = currentLang === 'en';
-  const { error } = await supabaseClient.from('ab_organismes_suivis').delete().eq('id', id);
+  const { error } = await supabaseClient.from('mb_organismes_suivis').delete().eq('id', id);
   if(error){ const n = document.getElementById('mdOrgNote'); if(n) n.textContent = isEn ? 'Could not remove it. Try again.' : 'Impossible de le retirer. Réessayez.'; return; }
   mdOrganismes(isEn);
 }
@@ -2025,7 +1793,7 @@ async function mdConsultations(isEn){
   }
   let d = null;
   try{
-    const { data } = await supabaseClient.from('ab_dossiers_suivis').select('dossier_id').eq('ville', 'assemblee');
+    const { data } = await supabaseClient.from('mb_dossiers_suivis').select('dossier_id').eq('ville', 'assemblee');
     const ids = (data || []).map((x) => /^pl:(\d+)$/.exec(x.dossier_id)?.[1]).filter(Boolean);
     d = await consultationsServeur(ids);
   }catch(e){}
@@ -2065,7 +1833,7 @@ async function mdPreoccupations(isEn){
   // manque ou tombe, on retombe sur le tableau publié chaque matin (data/preoccupations.json).
   if(!_preoc){
     try{
-      const { data, error } = await supabaseClient.rpc('ab_preoccupations_tableau');
+      const { data, error } = await supabaseClient.rpc('mb_preoccupations_tableau');
       if(error || !data) throw error || new Error('vide');
       const sujets = (data.sujets || []).map((s) => ({ fr: s.sujet, en: s.sujet, n: s.n }));
       _preoc = { recus: data.recus || 0, mentions: sujets.reduce((t, s) => t + s.n, 0), sujets, direct: true };
@@ -2109,7 +1877,7 @@ async function mdEnvoyerPreoccupation(){
     return;
   }
   btn.disabled = true;
-  const { error } = await supabaseClient.from('ab_preoccupations').insert({ texte: texte.slice(0, 2000) });
+  const { error } = await supabaseClient.from('mb_preoccupations').insert({ texte: texte.slice(0, 2000) });
   btn.disabled = false;
   if(error){
     console.error('preoccupations:', error);
@@ -2138,7 +1906,7 @@ async function renderAdminPreoccupations(){
   if(!zone) return;
   if(!(await checkIsAdmin())){ zone.innerHTML = ''; return; }
   const isEn = currentLang === 'en';
-  const { data, error } = await supabaseClient.from('ab_preoccupations').select('id, texte, statut, sujet, created_at').order('created_at', { ascending: false }).limit(200);
+  const { data, error } = await supabaseClient.from('mb_preoccupations').select('id, texte, statut, sujet, created_at').order('created_at', { ascending: false }).limit(200);
   if(error){ console.error('renderAdminPreoccupations:', error); zone.innerHTML = `<div class="account-note">${isEn ? 'Messages could not be read.' : 'Les messages n’ont pas pu être lus.'}</div>`; return; }
   // Les sujets : ceux déjà donnés à un message, plus ceux du tableau publié. Le sujet EST son libellé
   // (« Coût du logement ») : Martin les crée et les range lui-même, sans IA (18 oct. 2026).
@@ -2160,7 +1928,7 @@ async function renderAdminPreoccupations(){
     ${lignes ? `<div class="admin-preoc-defile"><table class="admin-preoc"><thead><tr><th>${isEn ? 'Date' : 'Date'}</th><th>Message</th><th>${isEn ? 'Status' : 'Statut'}</th><th>${isEn ? 'Approved' : 'Approuvé'}</th><th>${isEn ? 'Topic' : 'Sujet'}</th></tr></thead><tbody>${lignes}</tbody></table></div>` : `<p class="account-note">${isEn ? 'No message yet.' : 'Aucun message pour l’instant.'}</p>`}`;
 }
 async function adminPreocSpam(id, spam){
-  const { error } = await supabaseClient.from('ab_preoccupations').update(spam ? { statut: 'spam', sujet: null } : { statut: 'nouveau', sujet: null }).eq('id', id);
+  const { error } = await supabaseClient.from('mb_preoccupations').update(spam ? { statut: 'spam', sujet: null } : { statut: 'nouveau', sujet: null }).eq('id', id);
   if(error){ console.error('adminPreocSpam:', error); alert(currentLang === 'en' ? 'Not saved.' : 'Pas enregistré.'); }
   renderAdminPreoccupations();
 }
@@ -2170,13 +1938,13 @@ async function adminPreocSujet(id, sujet, menu){
     if(libelle.length < 2){ if(menu) renderAdminPreoccupations(); return; }
     sujet = libelle;
   }
-  const { error } = await supabaseClient.from('ab_preoccupations').update(sujet ? { sujet } : { statut: 'nouveau', sujet: null }).eq('id', id);
+  const { error } = await supabaseClient.from('mb_preoccupations').update(sujet ? { sujet } : { statut: 'nouveau', sujet: null }).eq('id', id);
   if(error){ console.error('adminPreocSujet:', error); alert(currentLang === 'en' ? 'Not saved.' : 'Pas enregistré.'); }
   renderAdminPreoccupations();
 }
 async function adminPreocApprouver(id, aUnSujet){
   if(!aUnSujet){ alert(currentLang === 'en' ? 'Pick a topic first, in the menu next to Spam.' : 'Choisissez d’abord un sujet, dans le menu à côté de Spam.'); return; }
-  const { error } = await supabaseClient.from('ab_preoccupations').update({ statut: 'classe' }).eq('id', id);
+  const { error } = await supabaseClient.from('mb_preoccupations').update({ statut: 'classe' }).eq('id', id);
   if(error){ console.error('adminPreocApprouver:', error); alert(currentLang === 'en' ? 'Not saved.' : 'Pas enregistré.'); }
   renderAdminPreoccupations();
 }
@@ -2210,15 +1978,15 @@ async function mdExport(isEn){
       abonne = r.ok && (await r.json()).abonne === true;
     }catch(e){}
   }
+  // Les trois fichiers de votes (« Votes nominaux », « Qui a voté quoi », « Présences ») sont
+  // retirés le 4 déc. 2026 : DossierManitoba n'a aucun vote nominal. L'Assemblée ne publie ses
+  // procès-verbaux que sur www.gov.mb.ca, qu'on ne lit pas. Reste le fichier des projets de loi.
   const jeux = [
-    ['votes', isEn ? 'Recorded votes' : 'Votes nominaux', isEn ? 'one line per vote: date, subject, totals' : 'une ligne par vote : date, sujet, totaux'],
-    ['votes-deputes', isEn ? 'Who voted what' : 'Qui a voté quoi', isEn ? 'one line per member and per vote, linked by the « vote » column' : 'une ligne par député·e et par vote, reliée par la colonne « vote »'],
-    ['presences', isEn ? 'Attendance' : 'Présences', isEn ? 'per member, at votes' : 'par député·e, aux votes'],
     ['projets', isEn ? 'Bills' : 'Projets de loi', isEn ? 'number, title, status, dates' : 'numéro, titre, statut, dates'],
   ];
   zone.innerHTML = `<div class="md-carte">
     <div class="md-carte-tete"><h2>${isEn ? 'Data export' : 'Export des données'}</h2><span class="md-etiquette">${isEn ? 'Subscribers' : 'Abonné·e·s'}</span></div>
-    <p>${isEn ? 'National Assembly data as CSV files, ready for Excel or Google Sheets. Source: Assemblée nationale du Québec.' : 'Les données de l’Assemblée nationale en fichiers CSV, prêts pour Excel ou Google Sheets. Source : Assemblée nationale du Québec.'}</p>
+    <p>${isEn ? 'The bills of the Legislative Assembly of Manitoba as a CSV file, ready for Excel or Google Sheets. Source: web2.gov.mb.ca, the Assembly’s bills index.' : 'Les projets de loi de l’Assemblée législative du Manitoba en fichier CSV, prêt pour Excel ou Google Sheets. Source : web2.gov.mb.ca, l’index des projets de loi de l’Assemblée.'}</p>
     ${abonne ? `<p class="md-ligne"><label class="md-note" for="mdExportMois">${isEn ? 'Month covered:' : 'Mois couvert :'}</label> <select id="mdExportMois">${mdMoisPermis().map((m) => `<option value="${m}"${m === (moisExport() || mdMoisPermis()[0]) ? ' selected' : ''}>${mdNomMois(m, isEn)}</option>`).join('')}</select></p><p class="md-note">${isEn ? 'One month per file: pick the month, then the file. Bills: those introduced or that moved during the month.' : 'Un mois par fichier : choisissez le mois, puis le fichier. Projets de loi : ceux présentés ou qui ont bougé pendant le mois.'}</p>` : ''}
     ${abonne
       ? `<div class="md-export-boutons">${jeux.map(([j, t, d]) => `<button class="account-btn" onclick="mdTelecharger('${j}', this)">${t}</button><span class="md-note">${d}</span>`).join('')}</div>`
@@ -2239,7 +2007,7 @@ async function mdTelecharger(jeu, bouton){
     const blob = await r.blob();
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = (r.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/)?.[1] || `dossierquebec-${jeu}.csv`;
+    a.download = (r.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/)?.[1] || `dossiermanitoba-${jeu}.csv`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   }catch(e){
@@ -2383,8 +2151,8 @@ async function mdAlertes(isEn){
     return;
   }
   const [m, p] = await Promise.all([
-    supabaseClient.from('ab_alertes_mots_cles').select('id, mot').eq('portee', 'assemblee').order('created_at'),
-    supabaseClient.from('ab_alertes_preferences').select('actif').maybeSingle(),
+    supabaseClient.from('mb_alertes_mots_cles').select('id, mot').eq('portee', 'assemblee').order('created_at'),
+    supabaseClient.from('mb_alertes_preferences').select('actif').maybeSingle(),
   ]);
   const mots = m.data ?? [];
   const actif = p.data?.actif !== false;
@@ -2424,7 +2192,7 @@ async function mdAjouterMot(){
   const note = document.getElementById('mdMotNote');
   const mot = (champ?.value || '').trim().replace(/\s+/g, ' ');
   if(mot.length < 2 || mot.length > 60){ note.textContent = isEn ? 'Between 2 and 60 characters.' : 'Entre 2 et 60 caractères.'; return; }
-  const { error } = await supabaseClient.from('ab_alertes_mots_cles').insert({ user_id: currentUser.id, mot, portee: 'assemblee' });
+  const { error } = await supabaseClient.from('mb_alertes_mots_cles').insert({ user_id: currentUser.id, mot, portee: 'assemblee' });
   if(error){
     note.textContent = /duplicate|23505/.test(error.message + error.code) ? (isEn ? 'This keyword is already in your list.' : 'Ce mot-clé est déjà dans votre liste.')
       : /limite de \d+ mots/.test(error.message) ? (isEn ? `All ${MD_MOTS_MAX} keywords are used.` : `Vos ${MD_MOTS_MAX} mots-clés sont utilisés.`)
@@ -2436,13 +2204,13 @@ async function mdAjouterMot(){
 }
 async function mdRetirerMot(id){
   const isEn = currentLang === 'en';
-  const { error } = await supabaseClient.from('ab_alertes_mots_cles').delete().eq('id', id);
+  const { error } = await supabaseClient.from('mb_alertes_mots_cles').delete().eq('id', id);
   if(error){ const n = document.getElementById('mdMotNote'); if(n) n.textContent = isEn ? 'Could not remove it. Try again.' : 'Impossible de le retirer. Réessayez.'; return; }
   mdAlertes(isEn);
 }
 async function mdAlertesActif(actif){
   const isEn = currentLang === 'en';
-  const { error } = await supabaseClient.from('ab_alertes_preferences').upsert({ user_id: currentUser.id, actif, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+  const { error } = await supabaseClient.from('mb_alertes_preferences').upsert({ user_id: currentUser.id, actif, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
   if(error){ const n = document.getElementById('mdMotNote'); if(n) n.textContent = isEn ? 'The change was not saved. Try again.' : 'Le changement n’a pas été enregistré. Réessayez.'; return; }
   mdAlertes(isEn);
 }
@@ -2506,7 +2274,7 @@ async function mdVeille(isEn){
     zone.innerHTML = `<div class="md-carte">${tete}<p class="md-note">${isEn ? 'Reserved for subscribers.' : 'Réservé aux abonné·e·s.'} <a class="md-lien" href="/abonnement">${isEn ? 'See the subscription' : 'Voir l’abonnement'}</a></p></div>`;
     return;
   }
-  const { data, error } = await supabaseClient.from('ab_alertes_preferences').select('veille_themes').maybeSingle();
+  const { data, error } = await supabaseClient.from('mb_alertes_preferences').select('veille_themes').maybeSingle();
   if(error){
     zone.innerHTML = `<div class="md-carte">${tete}<p class="md-note">${isEn ? 'Topic watch is not available yet. Come back soon.' : 'La veille par thème n’est pas encore ouverte. Revenez bientôt.'}</p></div>`;
     return;
@@ -2526,7 +2294,7 @@ async function mdVeilleChoix(){
   const isEn = currentLang === 'en';
   const note = document.getElementById('mdVeilleNote');
   const themes = [...document.querySelectorAll('#mdVeille input[type="checkbox"]:checked')].map((c) => c.value);
-  const { error } = await supabaseClient.from('ab_alertes_preferences').upsert({ user_id: currentUser.id, veille_themes: themes, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+  const { error } = await supabaseClient.from('mb_alertes_preferences').upsert({ user_id: currentUser.id, veille_themes: themes, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
   if(error){
     if(note) note.textContent = /abonn/.test(error.message) ? (isEn ? 'Reserved for subscribers.' : 'Réservé aux abonné·e·s.') : (isEn ? 'The change was not saved. Try again.' : 'Le changement n’a pas été enregistré. Réessayez.');
     return;
@@ -2895,15 +2663,15 @@ window.abUtiliserCode = abUtiliserCode;
 function abMessageCode(code, quoi, isEn){
   const lien = `${location.origin}/abonnement?code=${encodeURIComponent(code.replace(/-/g, ''))}${isEn ? '&lang=en' : ''}#code`;
   return {
-    sujet: isEn ? 'A DossierAlberta subscription for you' : 'Un abonnement à DossierAlberta pour vous',  // N.-B.
+    sujet: isEn ? 'A DossierManitoba subscription for you' : 'Un abonnement à DossierManitoba pour vous',  // N.-B.
     corps: isEn
-      ? `I am giving you ${quoi} of DossierAlberta: bills, votes and MLAs of the Legislative Assembly of Alberta, with the subscriber tools.
+      ? `I am giving you ${quoi} of DossierManitoba: bills of the Legislative Assembly of Manitoba, with the subscriber tools.
 
 Click to activate it (the code is already filled in):
 ${lien}
 
 Code: ${code}`
-      : `Je vous offre ${quoi} à DossierAlberta : projets de loi, votes et élu·e·s de l'Assemblée législative de l’Alberta, avec les outils des abonné·e·s.
+      : `Je vous offre ${quoi} à DossierManitoba : projets de loi de l'Assemblée législative du Manitoba, avec les outils des abonné·e·s.
 
 Cliquez pour l’activer (le code est déjà inscrit) :
 ${lien}
@@ -3029,7 +2797,7 @@ function mdElus(isEn){
       <h2>${isEn ? 'Members you follow' : 'Élus suivis'}</h2>
       <span class="md-etiquette">${ministres.length + deps.length}</span>
     </div>
-    ${lignes ? `<ul class="md-liste">${lignes}</ul>` : `<p>${isEn ? 'No minister or MLA followed yet.' : 'Aucun ministre ni député suivi.'} <a class="md-lien" href="/ministres">${isEn ? 'Follow someone from the Ministers and MLAs page' : 'Suivez quelqu’un depuis la page Ministres et député·e·s'}</a></p>`}
+    ${lignes ? `<ul class="md-liste">${lignes}</ul>` : `<p>${isEn ? 'Following members is not available on DossierManitoba: the Assembly publishes its list of MLAs only on a site we do not read.' : 'Suivre un·e élu·e n’est pas possible sur DossierManitoba : l’Assemblée ne publie sa liste de député·e·s que sur un site qu’on ne lit pas.'}</p>`}
   </div>`;
 }
 
@@ -3160,10 +2928,10 @@ async function renderAdminFlagCounts(){
   // des « #27053 ». Admins seulement, donc jamais payé par un visiteur ordinaire.
   await chargerChallenges();
 
-  const { data, error } = await supabaseClient.from('ab_bill_flags').select('bill_id');
+  const { data, error } = await supabaseClient.from('mb_bill_flags').select('bill_id');
   if(error){ console.error('renderAdminFlagCounts failed:', error); container.innerHTML = ''; return; }
   // État de campagne (seuil courant + escalade en attente) — table bill_campaign.
-  const { data: campData } = await supabaseClient.from('ab_bill_campaign').select('bill_id, threshold, escalation_pending');
+  const { data: campData } = await supabaseClient.from('mb_bill_campaign').select('bill_id, threshold, escalation_pending');
   const camp = {}; for(const r of (campData || [])) camp[r.bill_id] = r;
 
   const isEn = currentLang === 'en';
@@ -3197,11 +2965,11 @@ async function renderAdminFlagCounts(){
 // escalation_pending → le prochain digest aux 2 semaines annonce « le parrain a
 // répondu mais insuffisant, on continue jusqu'à X ». Mutation via la RLS admin.
 async function adminResend(billId){
-  const { data } = await supabaseClient.from('ab_bill_campaign').select('threshold').eq('bill_id', billId).maybeSingle();
+  const { data } = await supabaseClient.from('mb_bill_campaign').select('threshold').eq('bill_id', billId).maybeSingle();
   const cur = data ? data.threshold : PETITION_TIERS[0];
   const next = PETITION_TIERS.find(t => t > cur) ?? cur;
   if(next === cur && !confirm('Seuil déjà au maximum. Renvoyer quand même un courriel d\'escalade au prochain digest ?')) return;
-  const { error } = await supabaseClient.from('ab_bill_campaign').upsert(
+  const { error } = await supabaseClient.from('mb_bill_campaign').upsert(
     { bill_id: billId, threshold: next, escalation_pending: true, updated_at: new Date().toISOString() },
     { onConflict: 'bill_id' }
   );
@@ -3213,7 +2981,7 @@ async function adminResend(billId){
 // Reset (bouton admin) : efface la campagne de ce projet — repart à zéro.
 async function adminReset(billId){
   if(!confirm('Réinitialiser la campagne de ce projet (repart à zéro) ?')) return;
-  const { error } = await supabaseClient.from('ab_bill_campaign').delete().eq('bill_id', billId);
+  const { error } = await supabaseClient.from('mb_bill_campaign').delete().eq('bill_id', billId);
   if(error){ alert('Erreur : ' + error.message); return; }
   renderAdminFlagCounts();
 }
@@ -3229,7 +2997,6 @@ const themeColors = {
   'Santé':'#E23A3A', 'Logement':'#0E4FC1', 'Transport':'#1E9E5A',
   'Finances publiques':'#FFD24D', 'Éducation':'#FF7B33', 'Environnement':'#12429B',
   'Économie':'#7C5CD6', 'Famille':'#D4537E', 'Culture':'#00A5CF',
-  'Immigration':'#B45309', 'Énergie':'#0891B2', 'Justice':'#6B7280', 'Agriculture':'#84A31E', 'Aînés':'#7C3AED', 'Fiscalité':'#A16207', 'Infrastructures':'#475569',
 };
 const themeFallback = ['#8B5CF6','#0891B2','#C2410C','#4D7C0F','#BE185D','#0F766E'];
 function themeColor(t){
@@ -3398,7 +3165,7 @@ function renderPromises(){
 
 /* ---------------- RENDER ---------------- */
 const mailIconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>';
-const deputesDirectoryUrl = 'https://www.assembly.ab.ca/members/members-of-the-legislative-assembly';   // N.-B. : les courriels sont masqués sur assembly.ab.ca, la fiche reste le chemin
+const deputesDirectoryUrl = 'https://www.web2.gov.mb.ca/members/members-of-the-legislative-assembly';   // N.-B. : les courriels sont masqués sur web2.gov.mb.ca, la fiche reste le chemin
 
 
 
@@ -3409,7 +3176,10 @@ function findDeputeEmail(name){
 }
 
 let partyFilter = '';
-const partyOrder = ['UCP','NPD','PTP','IND'];   // Alberta
+// Aucune donnée du Manitoba ne porte de parti : les projets de loi n'en contiennent pas et la
+// liste des député·e·s n'est pas lisible par un robot. La liste reste vide tant qu'il n'y a
+// rien à classer — y écrire des sigles serait les inventer.
+const partyOrder = [];
 
 function renderPartyFilters(){
   const el = document.getElementById('partyFilters');
@@ -3662,12 +3432,12 @@ function renderNews(){
   `).join('') + (hasMore ? `<button class="bill-more" style="margin-top:14px; border:none; cursor:pointer;" onclick="loadMoreNews()">${moreBtn}</button>` : `<div class="no-results">${noMore}</div>`);
 }
 
-// « Quoi de neuf » montre les motions, une ligne courte chacune (Alberta : texte officiel en anglais).
+// « Quoi de neuf » montre les motions, une ligne courte chacune (Manitoba : texte officiel en anglais).
 // Un clic ouvre le texte, qui l'a proposée et le procès-verbal (PDF) d'où vient la motion.
 function detailMotion(m, isEn){
   const url = isEn ? m.sourceEn : m.sourceFr;
   if(!url) return '';
-  // Alberta : la source est le procès-verbal du jour (Votes and Proceedings, AAAAMMJJ_…_vp.pdf), en anglais seulement.
+  // Manitoba : la source est le procès-verbal du jour (Votes and Proceedings, AAAAMMJJ_…_vp.pdf), en anglais seulement.
   const d = url.match(/\/(\d{4})(\d{2})(\d{2})_\d{4}_\d{2}_vp\.pdf$/i);
   const quand = d ? new Date(Number(d[1]), Number(d[2]) - 1, Number(d[3])).toLocaleDateString(isEn ? 'en-CA' : 'fr-CA', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
   const lien = isEn ? `Votes and Proceedings${quand ? ` of ${quand}` : ''} (PDF)` : `Procès-verbal${quand ? ` du ${quand.replace(/^1 /, '1er ')}` : ''} (PDF, en anglais)`;
@@ -3735,8 +3505,8 @@ function renderPetitions(targetId){
     // N.-B. : il n'existe pas de pétition en ligne. L'Assemblée n'accepte que les pétitions sur papier,
     // signées à la main et déposées par un·e député·e ; ses procès-verbaux n'en donnent que le numéro et l'objet.
     const emptyMsg = isEn
-      ? "There are no online petitions in Alberta. The Legislative Assembly only accepts paper petitions, signed by hand and tabled by an MLA. No button, here or elsewhere, has official value: the way in is through your MLA."
-      : "Il n'y a pas de pétition en ligne en Alberta. L'Assemblée législative n'accepte que les pétitions sur papier, signées à la main et déposées par un·e député·e. Aucun bouton, ici ou ailleurs, n'a de valeur officielle : le chemin passe par votre député·e.";
+      ? "There are no online petitions in Manitoba. The Legislative Assembly only accepts paper petitions, signed by hand and tabled by an MLA. No button, here or elsewhere, has official value: the way in is through your MLA."
+      : "Il n'y a pas de pétition en ligne au Manitoba. L'Assemblée législative n'accepte que les pétitions sur papier, signées à la main et déposées par un·e député·e. Aucun bouton, ici ou ailleurs, n'a de valeur officielle : le chemin passe par votre député·e.";
     const emptyLinkText = isEn ? "Find your MLA →" : "Trouver votre député·e →";
     const emptyUrl = isEn ? "/ministres?lang=en" : "/ministres";
     el.innerHTML = `<div class="no-results">${emptyMsg}</div>
@@ -3843,7 +3613,7 @@ function renderDeputes(filter){
       ${g.members.map(d => {
         const email = findDeputeEmail(d.name);
         const mailHref = email ? 'mailto:'+email : deputesDirectoryUrl;
-        const mailText = email ? email : (isEn ? 'Contact details on assembly.ab.ca' : 'Coordonnées sur assembly.ab.ca');
+        const mailText = email ? email : (isEn ? 'Contact details on web2.gov.mb.ca' : 'Coordonnées sur web2.gov.mb.ca');
         const followKey = d.name + '|' + d.riding;
         const isFollowed = !!followedDeputes[followKey];
         const att = attendanceForAssnatId(d.assnatId);
@@ -3874,8 +3644,10 @@ function renderDeputes(filter){
 // réunie dans un seul type de carte puisque le classement mélange les deux
 // groupes plutôt que de garder la priorité "Conseil des ministres" en premier.
 // Chefs de l'opposition qui ont leur fiche /deputes/<slug> (data/site/chefsOpposition.json, scripts/build-chefs-opposition.js).
-// N.-B. : la cheffe de l'opposition officielle et le chef du tiers parti (fiches de assembly.ab.ca, 7 nov. 2026).
-const CHEFS_OPPOSITION = ['Naheed K. Nenshi', 'Pete Guthrie'];   // Alberta : le chef de l’opposition officielle (rôle « Leader of the Official Opposition » sur sa fiche)
+// N.-B. : la cheffe de l'opposition officielle et le chef du tiers parti (fiches de web2.gov.mb.ca, 7 nov. 2026).
+// Vide : les noms qui s'y trouvaient étaient ceux de l'opposition ALBERTAINE. Ce site n'a pas
+// la liste des député·e·s du Manitoba, donc personne à y inscrire sans l'inventer.
+const CHEFS_OPPOSITION = [];   // Manitoba : le chef de l’opposition officielle (rôle « Leader of the Official Opposition » sur sa fiche)
 // Même slug que scripts/build-minister-pages.js (slugMinistre).
 function slugMinistre(nom){ return String(nom).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
 function personCard(p){
@@ -3892,7 +3664,7 @@ function personCard(p){
   const party = isMin ? p.m.party : p.d.party;
   const email = findDeputeEmail(name);
   const mailHref = email ? 'mailto:'+email : deputesDirectoryUrl;
-  const mailTitle = email ? email : (isEn ? 'Contact details on assembly.ab.ca' : 'Coordonnées sur assembly.ab.ca');
+  const mailTitle = email ? email : (isEn ? 'Contact details on web2.gov.mb.ca' : 'Coordonnées sur web2.gov.mb.ca');
   const followKey = isMin ? name : (p.d.name + '|' + p.d.riding);
   const isFollowed = isMin ? !!followed[name] : !!followedDeputes[followKey];
   const followOnclick = isMin
@@ -3905,8 +3677,8 @@ function personCard(p){
   const attTitle = presidingNote
     ? (isEn ? 'The Assembly\'s President and Vice-Presidents referee the debates (nothing to do with the Premier). To stay neutral, they vote little or not at all — so a low or absent vote count does not mean they were absent.' : 'La présidence et les vice-présidences de l\'Assemblée arbitrent les débats (rien à voir avec la ou le premier ministre). Par neutralité, elles votent peu ou pas du tout — un faible taux ou une absence de vote ne veut donc pas dire qu\'elles étaient absentes.')
     : isEn
-    ? 'Share of the recorded divisions of the 31st Legislature in which this MLA appears (for or against), counted from the start of the legislature, or from their by-election — an indicator of presence; the Assembly publishes no attendance.'
-    : "Part des votes par appel nominal de la 31e législature où cette personne apparaît (pour ou contre), comptée depuis le début de la législature, ou depuis son élection partielle — un indicateur de présence ; l'Assemblée ne publie pas d'assiduité.";
+    ? 'Share of the recorded divisions of the 43rd Legislature in which this MLA appears (for or against), counted from the start of the legislature, or from their by-election — an indicator of presence; the Assembly publishes no attendance.'
+    : "Part des votes par appel nominal de la 43e législature où cette personne apparaît (pour ou contre), comptée depuis le début de la législature, ou depuis son élection partielle — un indicateur de présence ; l'Assemblée ne publie pas d'assiduité.";
   // Carte au format de la maquette (Ministres.dc.html) : badge parti + Suivre
   // en tête, nom 800 uppercase, portefeuille bleu, puis les faits en rangées
   // étiquette/valeur (circonscription, présence, PL parrainés) et le courriel.
@@ -3932,7 +3704,7 @@ function personCard(p){
         <div class="m-row"><span class="m-label">${labels.riding}</span><span class="m-val">${riding}</span></div>
         ${dep?.mandats ? `<div class="m-row"><span class="m-label">${isEn ? 'Term' : 'Mandat'}</span><span class="m-val">${isEn ? ordinalLeg(dep.mandats, true) : (dep.mandats === 1 ? '1er' : dep.mandats + 'e')}</span></div>` : ''}
         <div title="${presidingNote ? attTitle : (isEn ? 'Attendance: share of recorded votes taken part in. PL: bills sponsored.' : 'Présence : part des votes nominaux où la personne a voté. PL : projets de loi parrainés.')}">${pastillesLegislatures(name, dep, p.att, presidingShort, isEn)}</div>
-        <a class="m-mail" href="${mailHref}" ${email ? '' : 'target="_blank" rel="noopener"'} onclick="event.stopPropagation()" title="${mailTitle}">✉ ${email ? email : (isEn ? 'Contact details on assembly.ab.ca' : 'Coordonnées sur assembly.ab.ca')}</a>
+        <a class="m-mail" href="${mailHref}" ${email ? '' : 'target="_blank" rel="noopener"'} onclick="event.stopPropagation()" title="${mailTitle}">✉ ${email ? email : (isEn ? 'Contact details on web2.gov.mb.ca' : 'Coordonnées sur web2.gov.mb.ca')}</a>
       </div>
     </div>
   `;
@@ -4178,7 +3950,7 @@ const ASSEMBLY = {
   // N.-B. (7 nov. 2026) : l'Assemblée législative siège ; aucune élection en cours. Les champs
   // d'élection de DossierQuébec restent, vides, pour que les fonctions qui les lisent ne changent pas.
   dissolved: false,
-  challenge: false,    // Martin, 3 déc. 2026 : challenge retiré (sans pétition en ligne au N.-B., il ne menait à rien). Bouton, badge et bande jaune disparaissent ; les 3 demandes restent dans ab_bill_flags
+  challenge: false,    // Martin, 3 déc. 2026 : challenge retiré (sans pétition en ligne au N.-B., il ne menait à rien). Bouton, badge et bande jaune disparaissent ; les 3 demandes restent dans mb_bill_flags
   filtreChallenge: false,   // … mais pas de filtre « 🔥 Challengés » (l'accueil garde ses « projets signalés », maquette)
   abonnement: false,   // Martin, 7 nov. 2026 (soir) : abonnement éteint au N.-B. pour l'instant
   cafe: false,         // … et les pastilles « ☕ Appuyez-nous » aussi
@@ -4186,13 +3958,15 @@ const ASSEMBLY = {
   electionOn: null,
   // Le premier dépôt de la 61e législature, lu dans data/bills.json (session 1) : un projet
   // actif depuis cette date appartient à la législature en cours (loiVivante).
-  newLegislatureOn: '2024-11-20',
+  // La plus ancienne date de sanction de la 43e législature, lue dans
+  // data/bills.json (scrapers/bills.js ne garde que la législature la plus récente).
+  newLegislatureOn: '2023-12-07',
   resultat: '',
   resultatEn: '',
   gagnant: '',
   gagnantNote: '',
   gagnantNoteEn: '',
-  ordrePartis: ['UCP', 'NPD', 'PTP'],
+  ordrePartis: [],
   sieges: {},
 };
 // Phase déduite de la DATE LOCALE du visiteur, pour que le site ne dise pas
@@ -4229,6 +4003,7 @@ function statusLabel(s, step){
   // On distingue selon l'étape atteinte, sinon le libellé contredirait les chips
   // d'étapes affichées juste en dessous : 95 des 102 projets n'ont jamais dépassé
   // la présentation, 7 s'étaient rendus à l'adoption du principe.
+  if(s === 'formel') return isEn ? 'Formal bill' : 'Projet de forme';
   if(legislatureFinie() && s !== 'sanctionne'){
     // Appel sans étape (chips de filtre, qui portent sur un statut, pas un projet).
     if(step === undefined || step === null){
@@ -4239,11 +4014,14 @@ function statusLabel(s, step){
       : (isEn ? 'Died along the way' : 'Tombé en cours de route');
   }
   if(isEn){
-    return s==='sanctionne' ? 'Assented to' : s==='laisse_de_cote' ? 'Did not pass' : 'Under review';
+    return s==='sanctionne' ? 'Assented to' : s==='laisse_de_cote' ? 'Did not pass'
+      : s==='formel' ? 'Formal bill' : 'Under review';
   }
-  return s==='sanctionne' ? 'Sanctionnée' : s==='laisse_de_cote' ? 'N’a pas abouti' : 'À l\'étude';
+  return s==='sanctionne' ? 'Sanctionnée' : s==='laisse_de_cote' ? 'N’a pas abouti'
+    : s==='formel' ? 'Projet de forme' : 'À l\'étude';
 }
 function statusClass(s){
+  if(s === 'formel') return 'status-glace';
   if(legislatureFinie() && s !== 'sanctionne') return 'status-mort';
   return s==='sanctionne' ? 'status-sanctionne' : s==='laisse_de_cote' ? 'status-glace' : 'status-encours';
 }
@@ -4297,11 +4075,19 @@ function billCard(b, ctx){
   const pourLabel = isEn ? 'yeas' : 'pour';
   const contreLabel = isEn ? 'nays' : 'contre';
   const abstLabel = isEn ? 'abstentions' : 'abstention';
-  const srcNote = isEn ? "Summary written from the official title and public documents — not an excerpt of the bill's text." : "Résumé rédigé à partir du titre officiel et des documents publics — pas un extrait du texte de loi.";
+  // Un résumé qui n'est pas de l'IA dit d'où il vient. La note explicative de l'Assemblée
+  // porte son propre libellé (summarySource) ; sans libellé, on reste sur la phrase générale.
+  const srcPropre = isEn ? b.summarySourceEn : b.summarySource;
+  const srcNote = srcPropre
+    ? (isEn ? `Source: ${srcPropre}.` : `Source : ${srcPropre}.`)
+    : (isEn ? "Summary written from the official title and public documents — not an excerpt of the bill's text." : "Résumé rédigé à partir du titre officiel et des documents publics — pas un extrait du texte de loi.");
   const lastActivityLabel = isEn ? 'Last activity' : 'Dernière activité';
   const lastActivityValue = b.lastActivity ? b.lastActivity : (isEn ? 'not confirmed' : 'non confirmée');
+  // « Suivi depuis le … » : l'index des projets de loi du Manitoba ne donne pas de date de dépôt
+  // pour la session en cours. La carte affichait « Suivi depuis le inconnu ». Sans date, la mention
+  // disparaît au lieu d'avouer un trou.
   const presentedOnLabel = isEn ? 'Tracked since' : 'Suivi depuis le';
-  const presentedOnValue = b.presentedOn || (isEn ? 'unknown' : 'inconnu');
+  const mentionDepot = b.presentedOn ? ` · ${presentedOnLabel} ${b.presentedOn}` : '';
   const noSponsorLabel = isEn ? 'Not specified' : 'Non précisé';
   const party = sponsorParty(b.sponsor);
   const partyBadge = party ? `<span class="depute-party" style="background:${partyColors[party]}; color:${partyText(party)}">${party}</span>` : '';
@@ -4393,7 +4179,7 @@ function billCard(b, ctx){
         <span class="num">${billLabel}</span>
         <div class="bill-head-main">
           <h3>${title}</h3>
-          <div class="meta">${sponsorLabel} : ${b.sponsor || noSponsorLabel} · ${presentedOnLabel} ${presentedOnValue}</div>
+          <div class="meta">${sponsorLabel} : ${b.sponsor || noSponsorLabel}${mentionDepot}</div>
         </div>
         <div class="bill-head-right">
           ${hotBadge}
@@ -4474,7 +4260,7 @@ async function remplirResume(el){
   let texte = m ? m[el.dataset.bill] : null;
   if(!texte && isEn) texte = (await chargerResumes('fr'))?.[el.dataset.bill] || null;
   corps.innerHTML = texte
-    || `<p><em>${isEn ? 'No plain-language summary for this bill yet: the official text, on assembly.ab.ca, is the reference.' : 'Pas encore de résumé en langage clair pour ce projet : le texte officiel, sur assembly.ab.ca, fait foi.'}</em></p>`;   // N.-B. : les résumés viendront plus tard (guide, étape 8)
+    || `<p><em>${isEn ? 'No plain-language summary for this bill yet: the official text, on web2.gov.mb.ca, is the reference.' : 'Pas encore de résumé en langage clair pour ce projet : le texte officiel, sur web2.gov.mb.ca, fait foi.'}</em></p>`;   // N.-B. : les résumés viendront plus tard (guide, étape 8)
   if(texte) el.dataset.rempli = '1';
   remplirMemoires(corps);
   remplirVotesProjet(corps);
@@ -4633,7 +4419,7 @@ function toggleBillVotes(id){
 let billsStatusFilter = '';
 let billsStepFilter = null;
 let billsSortDir = 'desc';
-const billsStatusOrder = ['sanctionne','encours','laisse_de_cote'];
+const billsStatusOrder = ['sanctionne','encours','laisse_de_cote','formel'];
 
 function renderStatusFilters(){
   if(!document.getElementById('statusFilters')) return;   // vue absente de cette page
@@ -4948,7 +4734,7 @@ function ligneProjetAccueil(b, ouvert){
   return `<details class="nb-ligne"${ouvert ? ' open' : ''}>
     <summary><span class="nb-ligne-num">${isEn ? 'No.' : 'N°'} ${esc(String(b.num))}</span><span class="nb-ligne-titre">${esc(isEn ? (b.titleEn || b.title) : b.title)}</span><span class="nb-ligne-etape nb-ligne-${genre}">${etiquette}</span><svg class="nb-ligne-fleche" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary>
     <div class="nb-ligne-corps">
-      <div><div class="nb-ligne-sur">${isEn ? 'Plain language' : 'En clair'}</div><p>${resume ? esc(resume) : (isEn ? 'No plain-language summary yet: the official text, on assembly.ab.ca, is the reference.' : 'Pas encore de résumé en langage clair : le texte officiel, sur assembly.ab.ca, fait foi.')}</p></div>
+      <div><div class="nb-ligne-sur">${isEn ? 'Plain language' : 'En clair'}</div><p>${resume ? esc(resume) : (isEn ? 'No plain-language summary yet: the official text, on web2.gov.mb.ca, is the reference.' : 'Pas encore de résumé en langage clair : le texte officiel, sur web2.gov.mb.ca, fait foi.')}</p></div>
       <div class="nb-ligne-meta">${b.presentedOn ? `<div>${isEn ? 'Introduced' : 'Dépôt'} · ${jour(b.presentedOn)}</div>` : ''}${v ? `<div>${isEn ? 'Last vote' : 'Dernier vote'} · <b>${v.pour} ${isEn ? 'yea' : 'pour'} · ${v.contre} ${isEn ? 'nay' : 'contre'}</b></div>` : ''}<a href="${fiche}">${isEn ? 'Open the bill →' : 'Ouvrir la fiche →'}</a></div>
     </div>
   </details>`;
@@ -4980,14 +4766,14 @@ const nextChallengeTier = cnt => CHALLENGE_TIERS.find(t => cnt < t) ?? null;
 let challengedCache = null;
 
 // N.-B. (Martin, 3 déc. 2026) : la bande de l'accueil classe les projets les plus consultés des
-// 30 derniers jours (ab_plus_consultes, scripts/supabase-ab-vues-projets.sql). Tant qu'il y a
+// 30 derniers jours (mb_plus_consultes, scripts/supabase-mb-vues-projets.sql). Tant qu'il y a
 // moins de PLUS_CONSULTES_MIN projets comptés, elle garde les projets signalés.
 const PLUS_CONSULTES_MIN = 3;
 let plusConsultesCache = null;
 async function chargerPlusConsultes(){
   if(plusConsultesCache !== null) return plusConsultesCache;
   try{
-    const { data, error } = await supabaseClient.rpc('ab_plus_consultes', { p_jours: 30, p_limite: 10 });
+    const { data, error } = await supabaseClient.rpc('mb_plus_consultes', { p_jours: 30, p_limite: 10 });
     plusConsultesCache = (!error && Array.isArray(data)) ? data : [];
   }catch(e){ plusConsultesCache = []; }
   if(plusConsultesCache.some(c => !bills.some(b => b.id === Number(c.bill_id)))){
@@ -5036,7 +4822,7 @@ async function chargerChallenges(){
   if(challengedCache !== null) return challengedCache;
   if(!ASSEMBLY.challenge) return (challengedCache = []);   // N.-B. : aucun compteur à charger
   try{
-    const { data, error } = await supabaseClient.rpc('ab_flag_counts');
+    const { data, error } = await supabaseClient.rpc('mb_flag_counts');
     challengedCache = (!error && Array.isArray(data)) ? data : [];
   }catch(e){ challengedCache = []; }
   if(challengedCache.some(c => !bills.some(b => b.id === Number(c.bill_id)))){
@@ -5062,7 +4848,7 @@ function shareChallenge(billId, count, platform, evt){
   const num = b ? b.num : '';
   const title = b ? (isEn ? (b.titleEn || b.title) : b.title) : '';
   const n = Number(count).toLocaleString(isEn ? 'en-CA' : 'fr-CA');
-  const url = 'https://dossieralberta.ca/' + paramLangue(true);
+  const url = 'https://dossiermanitoba.ca/' + paramLangue(true);
   const text = Number(count) < 1
     ? (isEn ? `Bill no. ${num} — ${title}, explained in plain language:` : `Le projet de loi n° ${num} — ${title}, expliqué en clair :`)
     : isEn
@@ -5126,7 +4912,7 @@ function boiteAbonnement(isEn){
     <div class="bill-abo-ligne"><input type="email" required autocomplete="email" placeholder="${isEn ? 'Your email' : 'Votre courriel'}" aria-label="${isEn ? 'Your email' : 'Votre courriel'}">
     <button type="submit" class="bill-abo-btn">${isEn ? 'Get the link' : 'Recevoir le lien'}</button></div>
     <p class="bill-abo-note" aria-live="polite">${isEn ? 'Free. No password: a link arrives by email.' : 'Gratuit. Pas de mot de passe : un lien arrive par courriel.'}</p></form>
-  ` + (ASSEMBLY.abonnement === false ? '' : `<a class="bill-more bill-abo-devenir" href="/abonnement${isEn ? '?lang=en' : ''}" onclick="event.stopPropagation()">${isEn ? 'Become DossierAlberta' : 'Devenez DossierAlberta'} →</a>`);   // N.-B. : nom du site
+  ` + (ASSEMBLY.abonnement === false ? '' : `<a class="bill-more bill-abo-devenir" href="/abonnement${isEn ? '?lang=en' : ''}" onclick="event.stopPropagation()">${isEn ? 'Become DossierManitoba' : 'Devenez DossierManitoba'} →</a>`);   // N.-B. : nom du site
 }
 async function billEnvoyerLien(form){
   const isEn = currentLang === 'en';
@@ -5155,7 +4941,7 @@ function shareBill(billId, platform, evt){
   if(!b) return;
   const title = isEn ? (b.titleEn || b.title) : b.title;
   // L'adresse de la page du projet (scripts/build-bill-pages.js) : c'est elle que Google indexe.
-  const url = (b.legislature && b.introSession ? `https://dossieralberta.ca/projets-de-loi/${b.num}-${b.legislature}-${b.introSession}` : `https://dossieralberta.ca/projets-de-loi?pl=${encodeURIComponent(b.num)}`) + paramLangue(false);
+  const url = (b.legislature && b.introSession ? `https://dossiermanitoba.ca/projets-de-loi/${b.num}-${b.legislature}-${b.introSession}` : `https://dossiermanitoba.ca/projets-de-loi?pl=${encodeURIComponent(b.num)}`) + paramLangue(false);
   const text = isEn
     ? `Bill no. ${b.num} — ${title}`
     : `Projet de loi n° ${b.num} — ${title}`;
@@ -5642,7 +5428,7 @@ function renderVotes(keyword){
           <div class="vc-ncols"></div>
           <div class="vc-foot">
             <span class="vc-foot-note">${isEn ? 'An abstention is not a « no » vote — mission, illness, scheduling.' : 'Une abstention n\'est pas un vote « non » — mission, maladie, horaire.'}</span>
-            <a class="bill-more" href="${v.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${isEn ? 'Votes and Proceedings → assembly.ab.ca' : 'Le procès-verbal → assembly.ab.ca'}</a>
+            <a class="bill-more" href="${v.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${isEn ? 'Votes and Proceedings → web2.gov.mb.ca' : 'Le procès-verbal → web2.gov.mb.ca'}</a>
           </div>
         </div>
       </div>
@@ -5794,28 +5580,23 @@ async function rtvEnvoyer(f){
   }
 }
 
-const VIEW_SLUGS = { apercu:'/', ministres:'/ministres', ministre:'/ministres', projets:'/projets-de-loi', votes:'/votes', archives:'/archives', ancien:'/archives', lexique:'/lexique', represente:'/represente-ta-ville', promesses:'/promesses', bd:'/sources', mondossier:'/mon-dossier', regles:'/regles', benevoles:'/benevoles', abonnement:'/abonnement' };
-const SLUG_VIEWS = { '':'apercu', 'ministres':'ministres', 'ministres/':'ministre', 'projets-de-loi':'projets', 'votes':'votes', 'archives':'archives', 'archives/':'ancien', 'deputes/':'ministre', 'lexique':'lexique', 'represente-ta-ville':'represente', 'promesses':'promesses', 'sources':'bd', 'mon-dossier':'mondossier', 'regles':'regles', 'benevoles':'benevoles', 'abonnement':'abonnement' };
+const VIEW_SLUGS = { apercu:'/', projets:'/projets-de-loi', archives:'/archives', ancien:'/archives', lexique:'/lexique', represente:'/represente-ta-ville', promesses:'/promesses', bd:'/sources', mondossier:'/mon-dossier', regles:'/regles', benevoles:'/benevoles', abonnement:'/abonnement' };
+const SLUG_VIEWS = { '':'apercu', 'projets-de-loi':'projets', 'archives':'archives', 'archives/':'ancien', 'lexique':'lexique', 'represente-ta-ville':'represente', 'promesses':'promesses', 'sources':'bd', 'mon-dossier':'mondossier', 'regles':'regles', 'benevoles':'benevoles', 'abonnement':'abonnement' };
 // Titres ANGLAIS seulement : le français vient du <title> de la page (voir syncTitle).
 const PAGE_META = {
-  bd:        { en:"Site updates — DossierAlberta" },
-  apercu:    { en:"Alberta's Legislative Assembly in plain language — DossierAlberta" },
-  ministres: { en:"Alberta's Executive Council and MLAs — DossierAlberta" },
-  // Page d'un ministre (/ministres/nicolas-marceau, scripts/build-minister-pages.js) : son titre anglais est dans la page.
-  ministre:  { get en(){ return document.getElementById('view-ministre')?.dataset.titreEn || 'Alberta minister — DossierAlberta'; } },
-  // Anciens ministres (/archives/43/ministres…, scripts/build-anciens-ministres.js) : titre anglais dans la page.
-  ancien:    { get en(){ return document.getElementById('view-ancien')?.dataset.titreEn || 'Former minister — DossierAlberta'; } },
-  projets:   { en:"Alberta bills — DossierAlberta" },
-  votes:     { en:"Recorded divisions in Alberta — DossierAlberta" },
-  lexique:   { en:"Legislative Assembly glossary — DossierAlberta" },
-  represente:{ en:"Represent your city — DossierAlberta" },
-  archives:  { en:"Legislative Assembly archives — DossierAlberta" },   // N.-B.
-  promesses: { en:"2026 Quebec election promises — DossierQuébec" },
-  mondossier:{ en:"My file — DossierAlberta" },
-  introuvable:{ en:"Page not found (404) — DossierAlberta" },
-  regles:    { en:"DossierAlberta's sourcing rules — DossierAlberta" },
-  benevoles: { en:"Volunteers: bill summaries — DossierAlberta" },   // N.-B.
-  abonnement:{ en:"The optional subscription — DossierAlberta" },
+  bd:        { en:"Site updates — DossierManitoba" },
+  apercu:    { en:"Manitoba's Legislative Assembly in plain language — DossierManitoba" },
+  projets:   { en:"Manitoba bills — DossierManitoba" },
+  lexique:   { en:"Legislative Assembly glossary — DossierManitoba" },
+  represente:{ en:"Represent your city — DossierManitoba" },
+  archives:  { en:"Legislative Assembly archives — DossierManitoba" },   // N.-B.
+  // La page existe, ses données sont vides : rien n'a été relevé pour le Manitoba.
+  promesses: { en:"Election promises — DossierManitoba" },
+  mondossier:{ en:"My file — DossierManitoba" },
+  introuvable:{ en:"Page not found (404) — DossierManitoba" },
+  regles:    { en:"DossierManitoba's sourcing rules — DossierManitoba" },
+  benevoles: { en:"Volunteers: bill summaries — DossierManitoba" },   // N.-B.
+  abonnement:{ en:"The optional subscription — DossierManitoba" },
 };
 function viewFromPath(){
   // La page 404 est servie à N'IMPORTE quelle adresse inconnue : c'est sa présence qui la désigne,
@@ -5824,10 +5605,8 @@ function viewFromPath(){
   const seg = cheminFr().replace(/^\/+|\/+$/g, '').replace(/\.html$/, '');
   // Une page de projet de loi (/projets-de-loi/3-43-3, scripts/build-bill-pages.js) est la vue Projets.
   if(seg.startsWith('projets-de-loi/')) return 'projets';
-  if(seg.startsWith('ministres/')) return SLUG_VIEWS['ministres/'];
   if(seg.startsWith('archives/')) return SLUG_VIEWS['archives/'];
   // Fiche d'un chef de l'opposition (/deputes/charles-milliard) : même vue que celle d'un ministre.
-  if(seg.startsWith('deputes/')) return SLUG_VIEWS['deputes/'];
   return SLUG_VIEWS[seg] || 'apercu';
 }
 const _titreFr = document.title;
@@ -6086,13 +5865,10 @@ function retirerPrerendus(jeux){
    21 septembre 2026, rédigées à partir de ses commits ; chacune garde les siens dans `commits`,
    pour qu'on puisse toujours remonter à ce qui a vraiment été fait. Rien n'y entre qui ne soit
    en ligne. */
+// Les cinq volets de ville (Québec, Montréal, Lévis, Longueuil, Laval) sont retirés le
+// 4 déc. 2026 : aucune ville du Manitoba n'est couverte, et ce sont des villes du Québec.
 const JOURNAL_VOLETS = {
-  assemblee: ['Assemblée nationale', 'National Assembly'],
-  quebec:    ['Ville de Québec', 'Québec City'],
-  montreal:  ['Montréal', 'Montréal'],
-  levis:     ['Lévis', 'Lévis'],
-  longueuil: ['Longueuil', 'Longueuil'],
-  laval:     ['Laval', 'Laval'],
+  assemblee: ['Assemblée législative du Manitoba', 'Legislative Assembly of Manitoba'],
   compte:    ['Compte', 'Account'],
   site:      ['Tout le site', 'Whole site'],
 };
@@ -6153,10 +5929,14 @@ function renderTicker(){
   // Les compteurs viennent de stats, que chaque page charge. Compter les jeux eux-mêmes
   // donnait 0 partout depuis le découpage : /votes n'a pas les projets, /sources n'a rien.
   // Sans stats (fichier perdu), on se tait plutôt que d'afficher un faux zéro.
+  // Les trois compteurs étaient ceux de DQ : votes nominatifs, projets suivis, ministres au
+  // Conseil. stats ne porte plus ni votes ni ministres : la bande affichait « undefined votes
+  // nominatifs enregistrés » et « undefined ministres au Conseil ». Ce sont maintenant les trois
+  // chiffres de l'affiche, les mêmes que les visiteurs voient juste en dessous.
   if(stats){
-    parts.push(`${stats.votes} ${isEn ? 'recorded divisions' : 'votes nominatifs enregistrés'}`);
-    parts.push(`${stats.projets} ${isEn ? 'bills tracked' : 'projets de loi suivis'}`);
-    parts.push(`${stats.ministres} ${isEn ? 'ministers in Cabinet' : 'ministres au Conseil'}`);
+    parts.push(`${stats.projets} ${isEn ? 'bills' : 'projets de loi'}`);
+    parts.push(`${stats.lois} ${isEn ? 'became law' : 'devenus loi'}`);
+    parts.push(`${stats.sessions} ${isEn ? 'sessions covered' : 'sessions couvertes'}`);
   }
   parts.push(isEn ? 'Independent citizen site · real public data' : 'Site citoyen indépendant · vraies données publiques');
   const line = parts.map(p => `● ${p}`).join('   ') + '   ';
@@ -6298,14 +6078,14 @@ document.addEventListener('click', (e) => {
 
 // Compteur de suivis à côté de chaque bouton « Suivre » (Martin, 4 nov. 2026) : combien de personnes
 // suivent cet·te élu·e, toutes clés confondues (ministre, Nom|Circonscription). Fonction Supabase
-// public.ab_suivis() (security definer, seulement des totaux par nom). Rien d'affiché sous 1.
+// public.mb_suivis() (security definer, seulement des totaux par nom). Rien d'affiché sous 1.
 let _nbSuivis = null, _nbSuivisDemande = null;
 function nbSuivisCharger(){
   if(_nbSuivisDemande) return _nbSuivisDemande;
   _nbSuivisDemande = (async () => {
     try{
       if(typeof supabaseClient === 'undefined' || !supabaseClient?.rpc) return null;
-      const { data, error } = await supabaseClient.rpc('ab_suivis_elus');
+      const { data, error } = await supabaseClient.rpc('mb_suivis_elus');
       if(error || !Array.isArray(data)) return null;
       _nbSuivis = new Map(data.map((r) => [norm(r.nom), Number(r.nb) || 0]));
       return _nbSuivis;
@@ -6327,7 +6107,7 @@ function nbSuivisDecorer(){
     const texte = ` (${n < 1000 ? n : n < 100000 ? `${Math.floor(n / 1000)}k+` : '100k+'})`;
     if(!pastille){ pastille = document.createElement('span'); pastille.className = 'nb-suivis'; b.append(pastille); }
     if(pastille.textContent !== texte) pastille.textContent = texte;
-    b.title = isEn ? `${n} ${n > 1 ? 'people follow' : 'person follows'} ${nom} on DossierAlberta` : `${n} personne${n > 1 ? 's suivent' : ' suit'} ${nom} sur DossierAlberta`;
+    b.title = isEn ? `${n} ${n > 1 ? 'people follow' : 'person follows'} ${nom} on DossierManitoba` : `${n} personne${n > 1 ? 's suivent' : ' suit'} ${nom} sur DossierManitoba`;
   });
 }
 (() => {
@@ -6358,5 +6138,5 @@ function nbSuivisDecorer(){
   if(navigator.webdriver || /bot|crawl|spider|slurp|preview|headless|lighthouse/i.test(navigator.userAgent)) return;
   const id = Number(m[2]) * 100000 + Number(m[3]) * 1000 + Number(m[1]);
   try{ if(sessionStorage.getItem('nb:vue:' + id)) return; sessionStorage.setItem('nb:vue:' + id, '1'); }catch(e){}
-  try{ supabaseClient.rpc('ab_compter_vue', { p_bill: id }).then(() => {}, () => {}); }catch(e){}
+  try{ supabaseClient.rpc('mb_compter_vue', { p_bill: id }).then(() => {}, () => {}); }catch(e){}
 })();

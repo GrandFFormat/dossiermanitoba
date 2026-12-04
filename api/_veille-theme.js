@@ -265,12 +265,12 @@ export function courrielVeille(sections, userId, { depuis, jusqua, essai = false
     ${s.note ? `<p style="margin:8px 0 0;font-size:14px">${echapper(s.note)}</p>` : ''}
   </div>`;
   const html = `<div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;color:#16191D;line-height:1.5">
-    <p style="margin:0;font-size:13px;color:#5B6570">DossierQuébec · Veille par thème</p>
-    <h1 style="margin:4px 0 0;font-size:22px">La semaine à l'Assemblée nationale</h1>
+    <p style="margin:0;font-size:13px;color:#5B6570">DossierManitoba · Veille par thème</p>
+    <h1 style="margin:4px 0 0;font-size:22px">La semaine à l'Assemblée législative du Manitoba</h1>
     <p style="margin:6px 0 0;font-size:14px;color:#5B6570">${essai ? 'Courriel d\'essai : les éléments les plus récents de chaque thème, pas seulement ceux de la semaine.' : `Du ${echapper(dateFr(depuis))} au ${echapper(dateFr(jusqua))}.`}</p>
     ${sections.map(cadre).join('')}
     <p style="margin:22px 0 0"><a href="${site()}/mon-dossier" style="display:inline-block;padding:9px 16px;background:#0B8A4B;color:#fff;border-radius:6px;text-decoration:none;font-weight:bold">Choisir mes thèmes</a></p>
-    <p style="margin:22px 0 0;font-size:12px;color:#5B6570">Un projet de loi entre dans un thème par le ministère qui le présente ou, pour les autres, par les mots de son titre ; un projet sans thème clair n'est classé nulle part. Les votes, les consultations et les mémoires suivent leur projet de loi. Les données viennent de l'Assemblée nationale (ses données ouvertes et son site). DossierQuébec est un site citoyen indépendant, sans lien avec l'Assemblée nationale.<br>
+    <p style="margin:22px 0 0;font-size:12px;color:#5B6570">Un projet de loi entre dans un thème par le ministère qui le présente ou, pour les autres, par les mots de son titre ; un projet sans thème clair n'est classé nulle part. Les votes, les consultations et les mémoires suivent leur projet de loi. Les données viennent de l'Assemblée législative du Manitoba (ses données ouvertes et son site). DossierManitoba est un site citoyen indépendant, sans lien avec l'Assemblée législative du Manitoba.<br>
     Vous recevez ce courriel parce que vous avez choisi ces thèmes avec votre abonnement. <a href="${echapper(desabonnement)}" style="color:#5B6570">Ne plus recevoir la veille par thème</a></p>
   </div>`;
   return { sujet, html, desabonnement, total };
@@ -316,9 +316,9 @@ export async function envoyerVeille({ apercu = false, essai = null, plafond = In
   // échouer le passage du matin (les alertes et l'infolettre partent quand même).
   let colonneAbsente = null;
   const [preferences, etats] = await Promise.all([
-    toutLire(`/rest/v1/ab_alertes_preferences?select=user_id,veille_themes&user_id=in.(${liste})&veille_themes=neq.{}`, 'user_id')
+    toutLire(`/rest/v1/mb_alertes_preferences?select=user_id,veille_themes&user_id=in.(${liste})&veille_themes=neq.{}`, 'user_id')
       .catch((e) => { colonneAbsente = e.message; return []; }),
-    toutLire(`/rest/v1/ab_alertes_etat?select=user_id,etat&user_id=in.(${liste})&ville=eq.${ASSEMBLEE}&projet=eq.${CLE_ETAT}`, 'user_id'),
+    toutLire(`/rest/v1/mb_alertes_etat?select=user_id,etat&user_id=in.(${liste})&ville=eq.${ASSEMBLEE}&projet=eq.${CLE_ETAT}`, 'user_id'),
   ]);
   if (colonneAbsente) return { ...rapport, raison: `thèmes illisibles (scripts/supabase-veille.sql exécuté ?) : ${colonneAbsente}` };
   const etatDe = new Map(etats.map((e) => [e.user_id, e.etat]));
@@ -381,7 +381,7 @@ export async function envoyerVeille({ apercu = false, essai = null, plafond = In
       // Seulement après un envoi réussi, ou s'il n'y avait rien à dire. Les clés gardées : celles de
       // la fenêtre (les plus vieilles en sortent d'elles-mêmes la semaine suivante).
       if (!essai) {
-        await supabase('/rest/v1/ab_alertes_etat?on_conflict=user_id,ville,projet', {
+        await supabase('/rest/v1/mb_alertes_etat?on_conflict=user_id,ville,projet', {
           methode: 'POST',
           corps: [{ user_id: p.uid, ville: ASSEMBLEE, projet: CLE_ETAT, etat: { semaine, jusqua: aujourdhui, vus: v.aMemoriser }, mis_a_jour: new Date().toISOString() }],
           entetes: { Prefer: 'resolution=merge-duplicates,return=minimal' },

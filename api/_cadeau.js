@@ -38,7 +38,7 @@ export const codeAffiche = (code) => String(code ?? '').replace(/(.{4})(?=.)/g, 
 export const codeNettoye = (brut) => String(brut ?? '').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 40);
 
 const duree = (mois, en) => (en ? (mois === 1 ? '1 month' : mois === 12 ? '1 year' : `${mois} months`) : (mois === 1 ? '1 mois' : mois === 12 ? '1 an' : `${mois} mois`));
-export const nomProduit = (forfait, en) => (en ? `DossierQuébec gift subscription (${duree(DUREES[forfait].mois, true)})` : `Abonnement DossierQuébec à offrir (${duree(DUREES[forfait].mois, false)})`);
+export const nomProduit = (forfait, en) => (en ? `DossierManitoba gift subscription (${duree(DUREES[forfait].mois, true)})` : `Abonnement DossierManitoba à offrir (${duree(DUREES[forfait].mois, false)})`);
 
 // La carte à transférer : la personne qui reçoit clique, la case du code est déjà remplie.
 export function carteATransferer({ code, texteFr, texteEn, en }) {
@@ -46,9 +46,9 @@ export function carteATransferer({ code, texteFr, texteEn, en }) {
   const c = echapper(codeAffiche(code));
   return `<p style="font-size:13px;color:#5B6570;margin:22px 0 6px">${en ? 'Forward this email: the box below is for the person you are giving it to.' : 'Transférez ce courriel : la boîte ci-dessous est pour la personne à qui vous l’offrez.'}</p>
   <a href="${lien}" style="display:block;text-decoration:none;color:#131313;background:#FFD24D;border:3px solid #131313;padding:18px 20px;font-family:Arial,sans-serif">
-    <span style="display:block;font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1px">🎁 DossierQuébec</span>
+    <span style="display:block;font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1px">🎁 DossierManitoba</span>
     <span style="display:block;font-size:19px;font-weight:bold;margin:6px 0">${en ? texteEn : texteFr}</span>
-    <span style="display:block;font-size:14px">${en ? 'Bills, votes and MNAs of the National Assembly, with the subscriber tools.' : 'Projets de loi, votes et élus de l’Assemblée nationale, avec les outils des abonné·e·s.'}</span>
+    <span style="display:block;font-size:14px">${en ? 'Bills of the Legislative Assembly of Manitoba, with the subscriber tools.' : 'Projets de loi de l’Assemblée législative du Manitoba, avec les outils des abonné·e·s.'}</span>
     <span style="display:inline-block;margin-top:12px;background:#131313;color:#FFD24D;padding:9px 16px;font-weight:bold">${en ? 'Activate my subscription →' : 'Activer mon abonnement →'}</span>
     <span style="display:block;font-size:12px;margin-top:10px">${en ? 'Code' : 'Code'} : <b style="font-family:monospace;letter-spacing:1px">${c}</b></span>
   </a>`;
@@ -57,11 +57,11 @@ export function carteATransferer({ code, texteFr, texteEn, en }) {
 // ---------- plusieurs codes achetés d'un coup : un seul courriel ----------
 export function courrielCadeaux({ codes, mois, langue }) {
   const en = langue === 'en';
-  const sujet = en ? `Your ${codes.length} DossierQuébec gift codes` : `Vos ${codes.length} codes cadeaux DossierQuébec`;
-  const cartes = codes.map((code) => carteATransferer({ code, en, texteFr: `On vous offre ${duree(mois, false)} d’abonnement à DossierQuébec`, texteEn: `You have been given ${duree(mois, true)} of DossierQuébec` })
+  const sujet = en ? `Your ${codes.length} DossierManitoba gift codes` : `Vos ${codes.length} codes cadeaux DossierManitoba`;
+  const cartes = codes.map((code) => carteATransferer({ code, en, texteFr: `On vous offre ${duree(mois, false)} d’abonnement à DossierManitoba`, texteEn: `You have been given ${duree(mois, true)} of DossierManitoba` })
     .replace(/^<p[^>]*>[\s\S]*?<\/p>\s*/,'<div style="height:14px"></div>')).join('');
   const html = `<div style="font-family:Arial,sans-serif;max-width:560px;color:#16191D;line-height:1.55">
-  <p>${en ? `Here are your ${codes.length} DossierQuébec gift codes (${duree(mois, true)} each). Each box works once: send each one to a different person. The ✉ and ⧉ buttons in My file prepare the message for you.` : `Voici vos ${codes.length} codes cadeaux DossierQuébec (${duree(mois, false)} chacun). Chaque boîte sert une seule fois : envoyez-les chacune à une personne différente. Les boutons ✉ et ⧉ de Mon dossier préparent le message pour vous.`}</p>
+  <p>${en ? `Here are your ${codes.length} DossierManitoba gift codes (${duree(mois, true)} each). Each box works once: send each one to a different person. The ✉ and ⧉ buttons in My file prepare the message for you.` : `Voici vos ${codes.length} codes cadeaux DossierManitoba (${duree(mois, false)} chacun). Chaque boîte sert une seule fois : envoyez-les chacune à une personne différente. Les boutons ✉ et ⧉ de Mon dossier préparent le message pour vous.`}</p>
   ${cartes}
 </div>`;
   return { sujet, html };
@@ -72,21 +72,21 @@ export function courrielCadeau({ code, mois, langue }) {
   const en = langue === 'en';
   const c = echapper(codeAffiche(code));
   const lien = `${site()}/abonnement`;
-  const sujet = en ? 'Your DossierQuébec gift code' : 'Votre code cadeau DossierQuébec';
+  const sujet = en ? 'Your DossierManitoba gift code' : 'Votre code cadeau DossierManitoba';
   const html = en
     ? `<div style="font-family:Arial,sans-serif;max-width:560px;color:#16191D;line-height:1.55">
-  <p>Here is your DossierQuébec gift code (${duree(mois, true)}):</p>
+  <p>Here is your DossierManitoba gift code (${duree(mois, true)}):</p>
   <p style="font-family:monospace;font-size:24px;font-weight:bold;letter-spacing:2px">${c}</p>
-  <p>Give it to anyone you like. It is used on <a href="${lien}">dossierquebec.ca/abonnement</a>, in the “Enter your code here” box.</p>
+  <p>Give it to anyone you like. It is used on <a href="${lien}">dossiermanitoba.ca/abonnement</a>, in the “Enter your code here” box.</p>
   <p style="font-size:13px;color:#5B6570">The code works once. You also find it in My file.</p>
-  ${carteATransferer({ code, en: true, texteEn: `You have been given ${duree(mois, true)} of DossierQuébec` })}
+  ${carteATransferer({ code, en: true, texteEn: `You have been given ${duree(mois, true)} of DossierManitoba` })}
 </div>`
     : `<div style="font-family:Arial,sans-serif;max-width:560px;color:#16191D;line-height:1.55">
-  <p>Voici votre code cadeau DossierQuébec (${duree(mois, false)}) :</p>
+  <p>Voici votre code cadeau DossierManitoba (${duree(mois, false)}) :</p>
   <p style="font-family:monospace;font-size:24px;font-weight:bold;letter-spacing:2px">${c}</p>
-  <p>Donnez-le à qui vous voulez. Il s’utilise sur <a href="${lien}">dossierquebec.ca/abonnement</a>, dans la case « Mettez votre code ici ».</p>
+  <p>Donnez-le à qui vous voulez. Il s’utilise sur <a href="${lien}">dossiermanitoba.ca/abonnement</a>, dans la case « Mettez votre code ici ».</p>
   <p style="font-size:13px;color:#5B6570">Le code sert une seule fois. Vous le retrouvez aussi dans Mon dossier.</p>
-  ${carteATransferer({ code, en: false, texteFr: `On vous offre ${duree(mois, false)} d’abonnement à DossierQuébec` })}
+  ${carteATransferer({ code, en: false, texteFr: `On vous offre ${duree(mois, false)} d’abonnement à DossierManitoba` })}
 </div>`;
   return { sujet, html };
 }

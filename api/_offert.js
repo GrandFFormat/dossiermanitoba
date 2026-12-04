@@ -46,10 +46,10 @@ export function courrielOffert({ code, codes, forfait, langue }) {
   const lien = `${site()}/abonnement`;
   const plusieurs = codes.length > 1;
   const sujet = plusieurs
-    ? (en ? `Your ${codes.length} DossierQuébec subscription codes to give` : `Vos ${codes.length} codes d’abonnement offert DossierQuébec`)
-    : (en ? 'Your DossierQuébec subscription code to give' : 'Votre code d’abonnement offert DossierQuébec');
+    ? (en ? `Your ${codes.length} DossierManitoba subscription codes to give` : `Vos ${codes.length} codes d’abonnement offert DossierManitoba`)
+    : (en ? 'Your DossierManitoba subscription code to give' : 'Votre code d’abonnement offert DossierManitoba');
   if (plusieurs) {
-    const cartes = codes.map((c2) => carteATransferer({ code: c2, en, texteFr: 'On vous offre un abonnement à DossierQuébec', texteEn: 'You have been given a DossierQuébec subscription' })
+    const cartes = codes.map((c2) => carteATransferer({ code: c2, en, texteFr: 'On vous offre un abonnement à DossierManitoba', texteEn: 'You have been given a DossierManitoba subscription' })
       .replace(/^<p[^>]*>[\s\S]*?<\/p>\s*/, '<div style="height:14px"></div>')).join('');
     return { sujet, html: `<div style="font-family:Arial,sans-serif;max-width:560px;color:#16191D;line-height:1.55">
   <p>${en
@@ -62,16 +62,16 @@ export function courrielOffert({ code, codes, forfait, langue }) {
     ? `<div style="font-family:Arial,sans-serif;max-width:560px;color:#16191D;line-height:1.55">
   <p>Here is the code of the subscription you are giving (renewed ${rythme(forfait, true)}):</p>
   <p style="font-family:monospace;font-size:24px;font-weight:bold;letter-spacing:2px">${c}</p>
-  <p>Give this code to the person you are subscribing. They paste it on <a href="${lien}">dossierquebec.ca/abonnement</a>, in the “Enter your code here” box. You pay until you cancel.</p>
+  <p>Give this code to the person you are subscribing. They paste it on <a href="${lien}">dossiermanitoba.ca/abonnement</a>, in the “Enter your code here” box. You pay until you cancel.</p>
   <p style="font-size:13px;color:#5B6570">The first period started with your payment. You find the code, and the button to cancel, in My file.</p>
-  ${carteATransferer({ code, en: true, texteEn: 'You have been given a DossierQuébec subscription' })}
+  ${carteATransferer({ code, en: true, texteEn: 'You have been given a DossierManitoba subscription' })}
 </div>`
     : `<div style="font-family:Arial,sans-serif;max-width:560px;color:#16191D;line-height:1.55">
   <p>Voici le code de l’abonnement que vous offrez (renouvelé ${rythme(forfait, false)}) :</p>
   <p style="font-family:monospace;font-size:24px;font-weight:bold;letter-spacing:2px">${c}</p>
-  <p>Donnez ce code à la personne que vous abonnez. Elle le colle sur <a href="${lien}">dossierquebec.ca/abonnement</a>, dans la case « Mettez votre code ici ». Vous payez tant que vous n’annulez pas.</p>
+  <p>Donnez ce code à la personne que vous abonnez. Elle le colle sur <a href="${lien}">dossiermanitoba.ca/abonnement</a>, dans la case « Mettez votre code ici ». Vous payez tant que vous n’annulez pas.</p>
   <p style="font-size:13px;color:#5B6570">La première période a commencé avec votre paiement. Vous retrouvez le code et le bouton pour annuler dans Mon dossier.</p>
-  ${carteATransferer({ code, en: false, texteFr: 'On vous offre un abonnement à DossierQuébec' })}
+  ${carteATransferer({ code, en: false, texteFr: 'On vous offre un abonnement à DossierManitoba' })}
 </div>`;
   return { sujet, html };
 }

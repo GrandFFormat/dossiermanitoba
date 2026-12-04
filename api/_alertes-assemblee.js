@@ -295,11 +295,11 @@ export function courriel(sections, userId, essai = false) {
   const desabonnement = `${site()}/api/unsubscribe?u=${userId}&s=${signature(userId)}`;
   const monDossier = `${site()}/mon-dossier`;
   const debut = `<div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;color:#16191D;line-height:1.5">
-    <p style="margin:0;font-size:13px;color:#5B6570">DossierQuébec · Alertes sur mesure</p>
-    <h1 style="margin:4px 0 0;font-size:22px">Du nouveau à l'Assemblée nationale</h1>
+    <p style="margin:0;font-size:13px;color:#5B6570">DossierManitoba · Alertes sur mesure</p>
+    <h1 style="margin:4px 0 0;font-size:22px">Du nouveau à l'Assemblée législative du Manitoba</h1>
     ${essai ? '<p style="margin:8px 0 0;padding:8px 10px;background:#FFF6D6;border-radius:6px;font-size:13px">Courriel d\'essai : il reprend les éléments les plus récents de chaque suivi, pas seulement les nouveautés.</p>' : ''}`;
   const fin = `<p style="margin:22px 0 0"><a href="${monDossier}" style="display:inline-block;padding:9px 16px;background:#0B8A4B;color:#fff;border-radius:6px;text-decoration:none;font-weight:bold">Voir Mon dossier</a></p>
-    <p style="margin:22px 0 0;font-size:12px;color:#5B6570">Les titres, les étapes et les votes viennent des données de l'Assemblée nationale (ses données ouvertes et son site), relues chaque matin. DossierQuébec est un site citoyen indépendant, sans lien avec l'Assemblée nationale.<br>
+    <p style="margin:22px 0 0;font-size:12px;color:#5B6570">Les titres, les étapes et les votes viennent des données de l'Assemblée législative du Manitoba (ses données ouvertes et son site), relues chaque matin. DossierManitoba est un site citoyen indépendant, sans lien avec l'Assemblée législative du Manitoba.<br>
     Vous recevez ce courriel parce que vous suivez ces projets de loi, mots-clés, élus ou organismes avec votre abonnement. <a href="${echapper(desabonnement)}" style="color:#5B6570">Ne plus recevoir ces alertes</a></p>
   </div>`;
   const cadre = (s) => `<div style="margin:26px 0 0;padding:14px 16px;border:1px solid #DDE2E7;border-left:4px solid #0B8A4B;border-radius:8px">
@@ -353,7 +353,7 @@ export async function essaiPourSoi(jeton) {
   const [abonnement] = (await supabase(`/rest/v1/abonnements?user_id=eq.${uid}&select=statut,fin`)) ?? [];
   if (!estActive(abonnement)) return { statut: 403, corps: { erreur: 'réservé aux abonnés' } };
   const depuis = new Date(Date.now() - 24 * 3600e3).toISOString();
-  const essais = await supabase(`/rest/v1/ab_alertes_envois?user_id=eq.${uid}&essai=eq.true&envoye_le=gte.${encodeURIComponent(depuis)}&select=id&limit=3`);
+  const essais = await supabase(`/rest/v1/mb_alertes_envois?user_id=eq.${uid}&essai=eq.true&envoye_le=gte.${encodeURIComponent(depuis)}&select=id&limit=3`);
   if ((essais ?? []).length >= 3) return { statut: 429, corps: { erreur: 'limite de 3 essais par 24 heures' } };
   return { uid, email: utilisateur.email };
 }
@@ -386,20 +386,20 @@ export async function envoyerAlertes({ apercu = false, essai = null, pourSoi = n
 
   const liste = abonnes.join(',');
   const [suivisLois, personnesSuivies, preferences, etats, mots, orgSuivis] = await Promise.all([
-    toutLire(`/rest/v1/ab_dossiers_suivis?select=user_id,dossier_id&user_id=in.(${liste})&ville=eq.${ASSEMBLEE}&dossier_id=like.pl:*`, 'user_id,dossier_id'),
-    toutLire(`/rest/v1/ab_follows?select=user_id,person_type,person_key&user_id=in.(${liste})&person_type=in.(minister,depute)`, 'user_id,person_type,person_key').catch((e) => {
+    toutLire(`/rest/v1/mb_dossiers_suivis?select=user_id,dossier_id&user_id=in.(${liste})&ville=eq.${ASSEMBLEE}&dossier_id=like.pl:*`, 'user_id,dossier_id'),
+    toutLire(`/rest/v1/mb_follows?select=user_id,person_type,person_key&user_id=in.(${liste})&person_type=in.(minister,depute)`, 'user_id,person_type,person_key').catch((e) => {
       rapport.erreurs.push(`personnes suivies ignorées : ${e.message}`);
       return [];
     }),
-    toutLire(`/rest/v1/ab_alertes_preferences?select=user_id,actif&user_id=in.(${liste})`, 'user_id'),
-    toutLire(`/rest/v1/ab_alertes_etat?select=user_id,projet,etat&user_id=in.(${liste})&ville=eq.${ASSEMBLEE}`, 'user_id,projet'),
-    toutLire(`/rest/v1/ab_alertes_mots_cles?select=id,user_id,mot&user_id=in.(${liste})&portee=eq.${ASSEMBLEE}`, 'created_at,id').catch((e) => {
+    toutLire(`/rest/v1/mb_alertes_preferences?select=user_id,actif&user_id=in.(${liste})`, 'user_id'),
+    toutLire(`/rest/v1/mb_alertes_etat?select=user_id,projet,etat&user_id=in.(${liste})&ville=eq.${ASSEMBLEE}`, 'user_id,projet'),
+    toutLire(`/rest/v1/mb_alertes_mots_cles?select=id,user_id,mot&user_id=in.(${liste})&portee=eq.${ASSEMBLEE}`, 'created_at,id').catch((e) => {
       rapport.erreurs.push(`mots-clés ignorés : ${e.message}`);
       return [];
     }),
     // Seulement la portée « assemblee » : les anciennes lignes (noms cherchés dans les décisions des
     // villes, avant le 27 sept. 2026) ne déclenchent rien.
-    toutLire(`/rest/v1/ab_organismes_suivis?select=user_id,nom&user_id=in.(${liste})&portee=eq.${ASSEMBLEE}`, 'user_id,nom').catch((e) => {
+    toutLire(`/rest/v1/mb_organismes_suivis?select=user_id,nom&user_id=in.(${liste})&portee=eq.${ASSEMBLEE}`, 'user_id,nom').catch((e) => {
       rapport.erreurs.push(`organismes ignorés : ${e.message}`);
       return [];
     }),
@@ -523,7 +523,7 @@ export async function envoyerAlertes({ apercu = false, essai = null, pourSoi = n
         } else {
           await envoyer(email, message);
           rapport.envoyes++;
-          await supabase('/rest/v1/ab_alertes_envois', {
+          await supabase('/rest/v1/mb_alertes_envois', {
             methode: 'POST',
             corps: { user_id: uid, projets: a.sections.length, changements: message.total, essai: Boolean(essai) },
             entetes: { Prefer: 'return=minimal' },
@@ -532,7 +532,7 @@ export async function envoyerAlertes({ apercu = false, essai = null, pourSoi = n
       }
       // Seulement après un envoi réussi (ou s'il n'y avait rien à envoyer) : sinon on redira demain.
       if (!apercu && !essai && a.aMemoriser.length) {
-        await supabase('/rest/v1/ab_alertes_etat?on_conflict=user_id,ville,projet', {
+        await supabase('/rest/v1/mb_alertes_etat?on_conflict=user_id,ville,projet', {
           methode: 'POST',
           corps: a.aMemoriser.map((m) => ({ user_id: uid, ville: ASSEMBLEE, ...m, mis_a_jour: maintenant.toISOString() })),
           entetes: { Prefer: 'resolution=merge-duplicates,return=minimal' },

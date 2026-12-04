@@ -3,19 +3,7 @@
 <head>
 <!-- Consentement (Loi 25) : par défaut, Google Analytics n'a PAS le droit de déposer de témoins.
      La bannière (commun/consentement.js) passe analytics_storage à « granted » après « Accepter ». -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: (function(){ try { return localStorage.getItem('dq:temoins') === 'oui' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-</script>
-<!-- Google Analytics : propriété DossierAlberta (3 déc. 2026). -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-77C75PCNQ0"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-77C75PCNQ0', { content_group: 'Assemblée' });
-</script>
+<!-- Google Analytics : propriété du Manitoba à créer par Martin, puis remettre le bloc gtag ici. -->
 <script src="/commun/consentement.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -44,12 +32,12 @@
   }catch(e){}
 })();
 </script>
-<title>Lexique de l'Assemblée législative — DossierAlberta</title>
-<meta name="description" content="Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l'Assemblée législative de l’Alberta expliqué simplement, sources à l'appui.">
-<link rel="canonical" href="https://dossieralberta.ca/lexique">
-<link rel="alternate" hreflang="fr-CA" href="https://dossieralberta.ca/lexique">
-<link rel="alternate" hreflang="en-CA" href="https://dossieralberta.ca/en/lexique">
-<link rel="alternate" hreflang="x-default" href="https://dossieralberta.ca/lexique">
+<title>Lexique de l'Assemblée législative — DossierManitoba</title>
+<meta name="description" content="Première lecture, sanction royale, projet de loi de forme : le vocabulaire de l’Assemblée législative du Manitoba expliqué simplement, sources à l'appui.">
+<link rel="canonical" href="https://dossiermanitoba.ca/lexique">
+<link rel="alternate" hreflang="fr-CA" href="https://dossiermanitoba.ca/lexique">
+<link rel="alternate" hreflang="en-CA" href="https://dossiermanitoba.ca/en/lexique">
+<link rel="alternate" hreflang="x-default" href="https://dossiermanitoba.ca/lexique">
 <!-- Plus de <link rel="alternate"> vers /feed.xml : le flux RSS est réservé aux abonné·e·s depuis le
      21 oct. 2026 (api/feed.js), chacun avec son adresse personnelle dans Mon dossier. -->
 <meta name="robots" content="index, follow">
@@ -57,21 +45,21 @@
 
 <!-- Open Graph (aperçu au partage : Facebook, LinkedIn, iMessage…) -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="DossierAlberta">
+<meta property="og:site_name" content="DossierManitoba">
 <meta property="og:locale" content="fr_CA">
-<meta property="og:title" content="Lexique de l'Assemblée législative — DossierAlberta">
-<meta property="og:description" content="Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l'Assemblée législative de l’Alberta expliqué simplement, sources à l'appui.">
-<meta property="og:url" content="https://dossieralberta.ca/lexique">
-<meta property="og:image" content="https://dossieralberta.ca/dossieralberta-partage.png">
+<meta property="og:title" content="Lexique de l'Assemblée législative — DossierManitoba">
+<meta property="og:description" content="Première lecture, sanction royale, projet de loi de forme : le vocabulaire de l’Assemblée législative du Manitoba expliqué simplement, sources à l'appui.">
+<meta property="og:url" content="https://dossiermanitoba.ca/lexique">
+<meta property="og:image" content="https://dossiermanitoba.ca/dossiermanitoba-partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DossierAlberta — veille citoyenne de l'Assemblée législative de l’Alberta">
+<meta property="og:image:alt" content="DossierManitoba — veille citoyenne de l’Assemblée législative du Manitoba">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Lexique de l'Assemblée législative — DossierAlberta">
-<meta name="twitter:description" content="Première lecture, sanction royale, vote par appel nominal : le vocabulaire de l'Assemblée législative de l’Alberta expliqué simplement, sources à l'appui.">
-<meta name="twitter:image" content="https://dossieralberta.ca/dossieralberta-partage.png">
+<meta name="twitter:title" content="Lexique de l'Assemblée législative — DossierManitoba">
+<meta name="twitter:description" content="Première lecture, sanction royale, projet de loi de forme : le vocabulaire de l’Assemblée législative du Manitoba expliqué simplement, sources à l'appui.">
+<meta name="twitter:image" content="https://dossiermanitoba.ca/dossiermanitoba-partage.png">
 
 <link rel="icon" type="image/svg+xml" href="/commun/nb.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -89,19 +77,19 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Accueil",
-      "item": "https://dossieralberta.ca/"
+      "item": "https://dossiermanitoba.ca/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Lexique",
-      "item": "https://dossieralberta.ca/lexique"
+      "item": "https://dossiermanitoba.ca/lexique"
     }
   ]
 }
 </script>
 <link rel="stylesheet" href="/commun/dq.css">
-<!-- Le design de l’Alberta, posé par-dessus dq.css. Il apporte ses polices (Barlow,
+<!-- Le design du Manitoba, posé par-dessus dq.css. Il apporte ses polices (Barlow,
      servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
 <link rel="stylesheet" href="/commun/nb.css">
 </head>
@@ -111,8 +99,8 @@
      données par renderTicker() (appelé une fois les datasets chargés). -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span class="ticker-text" id="tickerA">● DossierAlberta — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
-    <span class="ticker-text" id="tickerB">● DossierAlberta — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerA">● DossierManitoba — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierManitoba — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
   </div>
 </div>
 
@@ -127,7 +115,7 @@
            (Pas de balise écrite en toutes lettres dans ce commentaire : elle
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
-      <div class="brand-title">Dossier<span class="brand-blue">Alberta</span></div>
+      <div class="brand-title">Dossier<span class="brand-blue">Manitoba</span></div>
       <p>Qui siège, qui légifère, qui vote quoi</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
@@ -150,7 +138,7 @@
         <span data-i18n="nav.villes">Villes</span>
       </summary>
       <ul>
-        <!-- Alberta : aucun volet de ville pour l'instant. -->
+        <!-- Manitoba : aucun volet de ville pour l'instant. -->
         <li class="villes-rtv"><a id="lienRtv" href="/represente-ta-ville">+ <span data-i18n="nav.rtv">Représentez votre ville</span></a></li>
       </ul>
     </details>
@@ -170,14 +158,16 @@
     <!-- De vrais liens, pas des <button> : un moteur de recherche ne suit pas un bouton, et
          /ministres, /projets-de-loi, /votes et /lexique n'avaient aucun lien qu'il puisse suivre. -->
     <a href="/" data-view="apercu"><span class="n">01</span><span data-i18n="nav.apercu">Aperçu</span></a>
-    <a href="/ministres" data-view="ministres"><span class="n">02</span><span data-i18n="nav.ministres">Ministres</span></a>
-    <a href="/projets-de-loi" data-view="projets"><span class="n">03</span><span data-i18n="nav.projets">Projets de loi</span></a>
+    <!-- Ministres a quitté la barre le 4 déc. 2026 : au Manitoba, le Conseil des ministres
+         n'est publié que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres. Le site ne
+         montre pas une page vide ; la page Sources dit ce qui manque et pourquoi. -->
+    <a href="/projets-de-loi" data-view="projets"><span class="n">02</span><span data-i18n="nav.projets">Projets de loi</span></a>
     <!-- Votes a quitté la barre le 30 oct. 2026 : les votes vivent dans les cartes des projets de
          loi, et /votes reste lié du pied de page et de la page des projets. -->
     <!-- N.-B. : l'onglet Archives, comme chez DQ (Martin, 9 nov. 2026), même avant la première
          législature terminée. Toujours pas de page Promesses : aucune promesse du N.-B. -->
-    <a href="/archives" data-view="archives"><span class="n">04</span><span data-i18n="nav.archives">Archives</span></a>
-    <a class="active" aria-current="page" href="/lexique" data-view="lexique"><span class="n">05</span><span data-i18n="nav.lexique">Lexique</span></a>
+    <a href="/archives" data-view="archives"><span class="n">03</span><span data-i18n="nav.archives">Archives</span></a>
+    <a class="active" aria-current="page" href="/lexique" data-view="lexique"><span class="n">04</span><span data-i18n="nav.lexique">Lexique</span></a>
     <a href="/mon-dossier" data-view="mondossier" class="nav-mondossier"><span class="n">★</span><span data-i18n="nav.mondossier">Mon dossier</span></a>
     <!-- Le menu des villes a quitté la barre d'onglets le 9 novembre 2026 : il est redevenu la
          pastille à côté du nom du site, comme chez DossierQuébec. Voir .brand plus haut. -->
@@ -284,91 +274,18 @@ function goToFederal(evt){
       <a data-jump="sec-apropos" data-i18n="quicknav.apropos">D'où viennent ces données</a>
     </div>
 
-    <div class="section-head" id="sec-personnes"><div><h2 data-i18n="h.personnes">Qui gravite autour de l'Assemblée</h2><div class="sub" data-i18n="pers.sub">Les rôles publics qu'on n'avait pas encore couverts — vrais noms, vraies fonctions actuelles</div></div></div>
+    <div class="section-head" id="sec-personnes"><div><h2 data-i18n="h.personnes">Qui gravite autour de l'Assemblée</h2><div class="sub" data-i18n="pers.sub">Les rôles publics autour de l'Assemblée — pas encore relevés sur une source permise</div></div></div>
 
     <div id="body-personnes">
 
-    <div class="role-group-title" data-i18n="pers.g1">À l'intérieur de l'Assemblée</div>
-    <!-- #role-presidence : la légende de la présence aux votes (page Ministres) y renvoie, parce que
-         « la présidence » s'y confondait avec la première ministre (Martin, 22 sept. 2026).
-         Alberta (3 déc. 2026) : titulaires vérifiés sur les sites officiels (assembly.ab.ca et le site de chaque bureau). -->
-    <div class="role-card" id="role-presidence">
-      <div>
-        <div class="role" data-i18n="pers.1.role">Président de l'Assemblée législative</div>
-        <h3>Ric McIver</h3>
-        <p data-i18n="pers.1.desc">Élu par ses collègues le 13 mai 2025, 15<sup>e</sup> président de l'Assemblée. Il préside les débats et y fait respecter l'ordre. Député de Calgary-Hays (Parti conservateur uni), mais son rôle de présidence exige la neutralité.</p>
-        <p class="role-source"><a href="https://www.assembly.ab.ca/learn/the-legislative-assembly/roles/speaker-and-presiding-officers" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
-      </div>
+    <!-- Les huit fiches sont retirées le 4 déc. 2026 : c'étaient les titulaires ALBERTAINS
+         renommés « du Manitoba », avec des adresses de source inventées
+         (www.web2.gov.mb.ca/learn/… n'existe pas) et un lien vers lieutenantgovernor.ab.ca.
+         Le contenu d'origine est dans git (commit 0096667 et ses parents). -->
+    <div class="info-box">
+      <span class="fr-txt">Personne n'est nommé ici pour l'instant. Donner un nom suppose de l'avoir relevé sur une source officielle à jour, et ce relevé n'est pas fait pour le Manitoba. On préfère une section vide à un nom qui pourrait être faux ou dépassé.</span>
+      <span class="en-txt">Nobody is named here yet. Naming someone means having taken it from an up-to-date official source, and that has not been done for Manitoba. An empty section beats a name that might be wrong or out of date.</span>
     </div>
-
-    <div class="role-group-title" data-i18n="pers.g2">Représentante de la Couronne</div>
-    <div class="role-card">
-      <div>
-        <div class="role" data-i18n="pers.2.role">Lieutenante-gouverneure de l’Alberta</div>
-        <h3>Salma Lakhani</h3>
-        <p data-i18n="pers.2.desc">19<sup>e</sup> titulaire du poste, en fonction depuis le 26 août 2020. Elle représente le Roi en Alberta et c'est elle qui donne la sanction royale citée dans chaque fiche de projet de loi de ce site.</p>
-        <p class="role-source"><a href="https://www.lieutenantgovernor.ab.ca" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
-      </div>
-      <span class="role-badge" data-i18n="pers.2.badge">Cérémoniel + sanction des lois</span>
-    </div>
-
-    <div class="role-group-title" data-i18n="pers.g3">Chiens de garde indépendants — nommés par l'Assemblée, pas par le gouvernement</div>
-    <div class="role-card">
-      <div>
-        <div class="role" data-i18n="pers.3.role">Vérificateur général de l’Alberta</div>
-        <h3>Phillip D. Peters</h3>
-        <p data-i18n="pers.3.desc">Examine de façon indépendante les dépenses et la gestion du gouvernement. 12<sup>e</sup> titulaire, en poste depuis le 29 avril 2026.</p>
-        <p class="role-source"><a href="https://www.assembly.ab.ca/learn/the-legislative-assembly/roles/independent-officers-of-the-legislature" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
-      </div>
-      <span class="role-badge" data-i18n="pers.badge.designee">Personne désignée</span>
-    </div>
-    <div class="role-card">
-      <div>
-        <div class="role" data-i18n="pers.4.role">Ombudsman et commissaire à l'intérêt public</div>
-        <h3>Kevin Brezinski</h3>
-        <p data-i18n="pers.4.desc">Comme ombudsman, il enquête sur l'administration publique, pas sur les décisions politiques des élu·e·s. Comme commissaire, il enquête sur les actes répréhensibles dans la fonction publique et sur les représailles. Nommé pour cinq ans aux deux fonctions.</p>
-        <p class="role-source"><a href="https://www.assembly.ab.ca/learn/the-legislative-assembly/roles/independent-officers-of-the-legislature" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
-      </div>
-      <span class="role-badge" data-i18n="pers.badge.designee">Personne désignée</span>
-    </div>
-    <div class="role-card">
-      <div>
-        <div class="role" data-i18n="pers.5.role">Directeur général des élections</div>
-        <h3>Gordon McClure</h3>
-        <p data-i18n="pers.5.desc">Dirige Elections Alberta : élections générales et partielles, référendums et les lois sur le financement politique. En poste depuis novembre 2024.</p>
-        <p class="role-source"><a href="https://www.assembly.ab.ca/learn/the-legislative-assembly/roles/independent-officers-of-the-legislature" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
-      </div>
-      <span class="role-badge" data-i18n="pers.badge.designee">Personne désignée</span>
-    </div>
-    <div class="role-card">
-      <div>
-        <div class="role" data-i18n="pers.6.role">Commissaire à l'éthique</div>
-        <h3>Shawn McLeod</h3>
-        <p data-i18n="pers.6.desc">Applique la loi sur les conflits d'intérêts des député·e·s et tient le registre des lobbyistes. Mandat de cinq ans commencé le 26 mai 2024.</p>
-        <p class="role-source"><a href="https://www.assembly.ab.ca/learn/the-legislative-assembly/roles/independent-officers-of-the-legislature" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
-      </div>
-      <span class="role-badge" data-i18n="pers.badge.designee">Personne désignée</span>
-    </div>
-    <div class="role-card">
-      <div>
-        <div class="role" data-i18n="pers.7.role">Commissaire à l'information et à la protection de la vie privée</div>
-        <h3>Diane McLeod</h3>
-        <p data-i18n="pers.7.desc">Protège et fait valoir le droit d'accès à l'information et le droit à la vie privée des Albertain·e·s. En poste depuis le 1<sup>er</sup> août 2022.</p>
-        <p class="role-source"><a href="https://www.assembly.ab.ca/learn/the-legislative-assembly/roles/independent-officers-of-the-legislature" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
-      </div>
-      <span class="role-badge" data-i18n="pers.badge.designee">Personne désignée</span>
-    </div>
-    <div class="role-card">
-      <div>
-        <div class="role" data-i18n="pers.8.role">Défenseure des enfants et des jeunes</div>
-        <h3>Terri Pelton</h3>
-        <p data-i18n="pers.8.desc">Défend, un par un et dans l'ensemble, les enfants et les jeunes qui reçoivent certains services du gouvernement. En poste depuis le 1<sup>er</sup> avril 2022.</p>
-        <p class="role-source"><a href="https://www.assembly.ab.ca/learn/the-legislative-assembly/roles/independent-officers-of-the-legislature" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
-      </div>
-      <span class="role-badge" data-i18n="pers.badge.designee">Personne désignée</span>
-    </div>
-
-    <div class="info-box" data-i18n="pers.info">Ces personnes exercent des fonctions publiques officielles et sont nommées selon un processus prévu par la loi — c'est en cela que l'information ci-dessus est publique. Ça ne veut pas dire que tout ce qui les concerne devient public : je m'en tiens ici à leur fonction officielle, comme pour tout le reste du site.</div>
     </div>
 
     <div class="band band-yellow bleed" id="band-suggest">
@@ -383,11 +300,10 @@ function goToFederal(evt){
 
     <div class="section-head" id="sec-lobby"><div><h2 data-i18n="h.lobby">Le registre des lobbyistes</h2><div class="sub" data-i18n="lobby.sub">Qui est payé pour influencer les décisions publiques — et comment le consulter</div></div></div>
     <div class="info-box" style="scroll-margin-top:12px;">
-      <p data-i18n="lobby.body" style="margin:0 0 8px;">Les lobbyistes visés par la loi, payés pour communiquer avec des <b>titulaires de charge publique</b> (ministres, député·e·s, hauts fonctionnaires…) afin d'influencer une décision doit s'inscrire au <b>registre des lobbyistes de l’Alberta</b>, tenu par le <b>Bureau du commissaire à l'éthique</b>, un bureau indépendant. Les lobbyistes y déclarent pour qui ils travaillent et sur quels sujets.</p>
-      <p data-i18n="lobby.note" style="margin:0 0 10px; color:var(--slate); font-size:12.5px;">Pourquoi ce site ne reproduit pas ce registre : il n'est consultable qu'à travers l'outil de recherche officiel. Plutôt que d'en faire une copie qui ne serait ni fiable ni à jour, on renvoie directement aux outils publics officiels.</p>
-      <div style="font-size:12.5px; display:flex; flex-wrap:wrap; align-items:center; gap:2px 0;">
-        <a href="https://www.albertalobbyistregistry.ca/" target="_blank" rel="noopener" style="color:var(--gold); white-space:nowrap;" data-i18n="lobby.link1">Rechercher dans le registre ↗</a><span style="color:var(--line); margin:0 8px;">·</span><a href="https://www.ethicscommissioner.ab.ca/alberta-lobbyist-registry/" target="_blank" rel="noopener" style="color:var(--gold); white-space:nowrap;" data-i18n="lobby.link3">Commissaire à l'éthique ↗</a>
-      </div>
+      <p style="margin:0;"><span class="fr-txt">Les personnes payées pour communiquer avec des titulaires de charge publique afin d'influencer une décision doivent s'inscrire à un registre public. Le Manitoba en tient un, mais l'adresse de recherche et le bureau qui le tient n'ont pas encore été vérifiés sur une source que ce site a le droit de lire : ils ne sont donc pas affichés ici.</span><span class="en-txt">People paid to communicate with public office holders in order to influence a decision must register publicly. Manitoba keeps such a registry, but neither its search address nor the office that maintains it has been verified on a source this site is allowed to read, so neither is shown here.</span></p>
+      <!-- Retiré le 4 déc. 2026 : le texte et les deux liens décrivaient le registre de
+           l'ALBERTA (albertalobbyistregistry.ca, ethicscommissioner.ab.ca) sous le nom du
+           Manitoba. Voir git, commit 0096667. -->
     </div>
 
     <div class="section-head" id="sec-lexique"><div><h2 data-i18n="h.lexique">Lexique du jargon parlementaire</h2><div class="sub" data-i18n="h.lexique.sub">Pour comprendre le reste du site sans avoir fait un cours de science politique</div></div></div>
@@ -408,7 +324,7 @@ function goToFederal(evt){
       <div class="lexique-item" id="etape-etude">
         <dt data-i18n="lex.3.t">Étude en comité</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
-        <dd data-i18n="lex.3.d">L'étape où le projet de loi est passé au peigne fin, article par article, le plus souvent en comité plénier (toute l'Assemblée siégeant comme comité), parfois par un comité permanent. Des amendements peuvent y être proposés.</dd>
+        <dd data-i18n="lex.3.d">L'étape où le projet de loi est passé au peigne fin, article par article, en comité plénier (toute l'Assemblée siégeant comme comité) ou en comité permanent. Des amendements peuvent y être proposés.</dd>
       </div>
       <div class="lexique-item" id="etape-adoption">
         <dt data-i18n="lex.4.t">Troisième lecture</dt>
@@ -418,7 +334,7 @@ function goToFederal(evt){
       <div class="lexique-item">
         <dt data-i18n="lex.5.t">Sanction royale</dt>
         <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
-        <dd data-i18n="lex.5.d">La toute dernière étape : le ou la lieutenant-gouverneur·e donne son assentiment officiel et le projet de loi devient formellement une loi de l’Alberta.</dd>
+        <dd data-i18n="lex.5.d">La toute dernière étape : le ou la lieutenant-gouverneur·e donne son assentiment officiel et le projet de loi devient formellement une loi du Manitoba.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.6.t">Comité</dt>
@@ -438,7 +354,7 @@ function goToFederal(evt){
       <div class="lexique-item">
         <dt data-i18n="lex.7.t">Vote par appel nominal</dt>
         <span class="lex-badge cat-votes" data-i18n="lexcat.votes">Votes</span>
-        <dd data-i18n="lex.7.d">Un vote où le nom de chaque député·e et son choix (pour ou contre) sont consignés dans les procès-verbaux de l'Assemblée — par opposition à un vote de vive voix, où seul le résultat est noté. En Alberta, bien des projets de loi passent de vive voix, sans vote nominatif.</dd>
+        <dd data-i18n="lex.7.d">Un vote où le nom de chaque député·e et son choix (pour ou contre) sont consignés dans les procès-verbaux de l'Assemblée — par opposition à un vote de vive voix, où seul le résultat est noté. Ce site ne les affiche pas : le Manitoba ne publie ses procès-verbaux que sur www.gov.mb.ca, que son robots.txt nous ferme.</dd>
       </div>
       <div class="lexique-item">
         <dt data-i18n="lex.8.t">Procès-verbaux (Votes and Proceedings)</dt>
@@ -468,7 +384,7 @@ function goToFederal(evt){
       <div class="lexique-item">
         <dt data-i18n="lex.13.t">Présence (%)</dt>
         <span class="lex-badge cat-outils" data-i18n="lexcat.outils">Outils citoyens</span>
-        <dd data-i18n="lex.13.d">Le chiffre affiché sous chaque député·e : sur les votes par appel nominal consignés dans les procès-verbaux de la législature, la part de ceux où cette personne apparaît comme pour ou contre — donc était présente pour voter, peu importe le sens de son vote. Le compte débute au premier vote de la législature, ou au premier vote de la personne si elle a été élue en cours de route (élection partielle). L'Assemblée ne publie pas d'assiduité officielle ; c'est un indicateur de présence, pas une mesure officielle. Un vote de vive voix ne laisse aucun nom : il n'entre pas dans le calcul.</dd>
+        <dd data-i18n="lex.13.d">Un taux de présence aux votes se calcule à partir des votes par appel nominal consignés dans les procès-verbaux : la part de ceux où une personne apparaît comme pour ou contre. <b>Ce site ne l'affiche pas</b> : le Manitoba ne publie ses procès-verbaux que sur www.gov.mb.ca, que son robots.txt nous ferme. L'Assemblée elle-même ne publie aucun taux de présence officiel.</dd>
       </div>
     </dl>
     </div>
@@ -483,13 +399,12 @@ function goToFederal(evt){
     <div class="bill">
       <h3 data-i18n="apropos.sources.h">Sources publiques utilisées ici</h3>
       <p style="font-size:13px; line-height:1.7; color:var(--slate);" data-i18n="apropos.sources.p">
-        <b style="color:var(--ink)">Projets de loi</b> — assembly.ab.ca, tableau de bord de l'Assemblée (« Assembly Dashboard ») pour chaque session de la législature, en anglais seulement : étapes, dates de chaque lecture.<br>
-        <b style="color:var(--ink)">Détails des projets de loi</b> (type, parrain, texte officiel) — assembly.ab.ca, même tableau de bord ; le texte officiel est le PDF du projet tel que déposé.<br>
-        <b style="color:var(--ink)">Résumés des projets de loi</b> — générés par intelligence artificielle (API Claude) à partir du texte officiel tel que déposé, en anglais (l’Alberta ne publie ses projets de loi qu'en anglais) ; le résumé français est rédigé directement depuis ce texte anglais. Chaque résumé est identifié comme tel sur le site.<br>
-        <b style="color:var(--ink)">Votes nominatifs</b> — les procès-verbaux quotidiens de l'Assemblée (« Votes and Proceedings », PDF, assembly.ab.ca), le seul endroit où les noms sont consignés.<br>
-        <b style="color:var(--ink)">Conseil exécutif</b> — assembly.ab.ca, rôles en cours inscrits sur la fiche de chaque député·e (en anglais ; les titres français sont traduits ici, sans valeur officielle).<br>
-        <b style="color:var(--ink)">Député·e·s</b> — assembly.ab.ca, liste officielle des parlementaires en fonction et leur fiche pour le courriel de circonscription.<br>
-        <b style="color:var(--ink)">Présence (%)</b> — calculée à partir des votes nominatifs ci-dessus (voir la définition dans le lexique) ; aucune source externe.
+        <b style="color:var(--ink)">Projets de loi</b> — web2.gov.mb.ca, l'index des projets de loi de chaque session de la législature, lu dans les deux langues (index.php et index.fr.php) : numéro, titre officiel en français et en anglais, catégorie, parrain, et le numéro de chapitre quand le projet est devenu loi.<br>
+        <b style="color:var(--ink)">Texte officiel</b> — web2.gov.mb.ca, la page du projet dans chaque langue, et le PDF du projet tel que déposé quand l'Assemblée le publie. Les deux titres sont officiels : le Manitoba légifère en français et en anglais.<br>
+        <b style="color:var(--ink)">Résumés des projets de loi</b> — la note explicative rédigée par les légistes de l'Assemblée et publiée dans le texte même du projet, en français et en anglais. Ce n'est pas un résumé d'intelligence artificielle : c'est le texte de l'Assemblée, et chaque résumé dit d'où il vient.<br>
+        <b style="color:var(--ink)">Date de sanction</b> — web2.gov.mb.ca, la page de la loi dans le recueil des lois du Manitoba.<br>
+        <b style="color:var(--ink)">État d'un projet de loi</b> — DÉDUIT, pas lu : un numéro de chapitre veut dire sanctionné ; une session terminée sans chapitre veut dire que le projet n'a pas abouti ; un projet de la session en cours est donné comme « à l'étude ». L'étape datée (première lecture, comité, troisième lecture) n'est pas affichée, parce qu'on ne la lit pas.<br>
+        <b style="color:var(--ink)">Ce que le site n'a pas</b> — les votes nominatifs, les député·e·s, le Conseil des ministres, les motions et les taux de présence. Le Manitoba ne les publie que sur www.gov.mb.ca, qui nous interdit tout le site, nommément, dans son fichier robots.txt : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres. On ne le lit donc pas, et le site ne prétend pas les avoir. Pour ces données, allez à la source : <a href="https://www.gov.mb.ca/legislature/" target="_blank" rel="noopener">www.gov.mb.ca/legislature</a>.
       </p>
     </div>
 
@@ -498,27 +413,16 @@ function goToFederal(evt){
   </section>
 
   <!-- MINISTRES & DÉPUTÉS -->
-  
+  <!-- La vue MINISTRES est retirée le 4 déc. 2026, avec celle des VOTES : le Conseil des
+       ministres, les député·e·s et les votes nominatifs du Manitoba ne sont publiés que sur
+       www.gov.mb.ca, qui nous interdit tout le site dans son robots.txt. Les deux sections
+       étaient encore là, invisibles mais pré-rendues dans ministres.html et votes.html.
+       Leur contenu est dans git (commit 0096667 et ses parents). -->
 
   <!-- PROJETS DE LOI -->
   
 
   <!-- VOTES -->
-  
-
-  <!-- L'ABONNEMENT FACULTATIF (retiré le 27 sept. 2026, remis le 21 oct. 2026). Le texte du site et
-       le suivi restent gratuits ; l'abonnement vend des outils en plus, aucun municipal. Chaque outil
-       porte son état : « Disponible » seulement s'il est réellement livré. La zone #abEtat (s'abonner,
-       gérer, annuler) est remplie par renderAbonnement (commun/dq.js) depuis /api/abonnement. -->
-  <!-- N.-B. (Martin, 7 nov. 2026) : vue de l'abonnement retirée pour l'instant (à reprendre de DossierQuébec). -->
-
-  <!-- REPRÉSENTEZ VOTRE VILLE (Martin, 9 novembre 2026). Jusqu'ici la pastille « Villes »
-       envoyait vers le formulaire de DossierQuébec, avec une liste de villes québécoises :
-       quelqu'un de Bathurst n'y trouvait rien. DossierAlberta a maintenant la sienne, avec les
-       quinze villes de la province et l'état de chacune, relevé le 8 novembre 2026.
-       Les textes vivent en double (.fr-txt / .en-txt) : c'est une page à part, qui ne sert
-       qu'ici, et scripts/build-en.js en tire la version anglaise. Le formulaire poste sur
-       /api/represente, qui envoie le tout par courriel. -->
   
 
   <!-- ARCHIVES (N.-B., Martin, 9 nov. 2026) : copiée de DQ. Les législatures terminées, une carte
@@ -570,9 +474,7 @@ function goToFederal(evt){
 <footer>
   <nav class="footer-nav" aria-label="Plan du site">
     <a href="/" data-i18n="nav.apercu">Aperçu</a>
-    <a href="/ministres" data-i18n="nav.ministres">Ministres</a>
     <a href="/projets-de-loi" data-i18n="nav.projets">Projets de loi</a>
-    <a href="/votes" data-i18n="nav.votes">Votes</a>
     <a href="/archives" data-i18n="nav.archives">Archives</a>
     <a href="/lexique" data-i18n="nav.lexique">Lexique</a>
     <a href="/sources" data-i18n="fil.bd">Mises à jour du site</a>
@@ -582,11 +484,11 @@ function goToFederal(evt){
     </span>
   </nav>
   <div class="footer-inner">
-  <span class="footer-left-line"><span id="footerLeft">Site non officiel — données publiques de l'Assemblée législative de l’Alberta ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
+  <span class="footer-left-line"><span id="footerLeft">Site non officiel — données publiques de l’Assemblée législative du Manitoba ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
   <span class="footer-right-group">
     <a class="footer-gh" href="/regles" data-i18n="footer.regles">Les règles</a>
     <!-- N.-B. (Martin, 7 nov. 2026) : abonnement, café, flux RSS des abonné·e·s et crédit Flaticon retirés pour l'instant. -->
-    <a class="footer-gh" href="https://github.com/GrandFFormat/dossieralberta" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a>
+    <a class="footer-gh" href="https://github.com/GrandFFormat/dossiermanitoba" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a>
   </span>
   </div>
 </footer>

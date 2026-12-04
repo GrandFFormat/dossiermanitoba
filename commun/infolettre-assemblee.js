@@ -13,7 +13,7 @@ let message = '';
 function dessiner() {
   if (!zone) return;
   zone.innerHTML = `
-    <b class="promo-compte-titre">${t('Recevoir l’infolettre de l’Assemblée', 'Get the National Assembly newsletter')}</b>
+    <b class="promo-compte-titre">${t('Recevoir l’infolettre de l’Assemblée', 'Get the Legislative Assembly of Manitoba newsletter')}</b>
     <p class="promo-compte-note" style="margin-top:0">${t('Un courriel au début de chaque mois : les projets de loi, les votes, ce qui a bougé. Gratuit ; on se désinscrit en un clic.', 'One email at the start of each month: the bills, the votes, what moved. Free; one click unsubscribes.')}</p>
     <form class="promo-compte-ligne" novalidate>
       <input type="email" name="email" required maxlength="200" autocomplete="email" placeholder="${t('Votre courriel', 'Your email')}" aria-label="${t('Votre courriel', 'Your email')}">

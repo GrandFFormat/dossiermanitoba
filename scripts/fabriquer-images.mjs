@@ -1,9 +1,9 @@
-// Fabrique l'icône et l'image de partage de DossierAlberta, avec Chromium (Playwright).
+// Fabrique l'icône et l'image de partage de DossierManitoba, avec Chromium (Playwright).
 //
 //   commun/nb.svg                        l'icône vectorielle (onglet du navigateur)
 //   commun/nb-48.png, nb-180.png, nb-512.png
 //   favicon.ico                          un .ico qui contient le PNG de 48 px
-//   dossieralberta-partage.png        l'image de partage, 1200 × 630 (format exact de Facebook, Reddit, X ;
+//   dossiermanitoba-partage.png        l'image de partage, 1200 × 630 (format exact de Facebook, Reddit, X ;
 //                                        )
 //
 // Même mise en page que l'image de partage de DossierQuébec. Alberta (3 déc. 2026) : la fleur de lys
@@ -21,7 +21,7 @@ const LYS = `data:image/png;base64,${readFileSync('commun/lys-franco-albertain.p
 
 // L'icône : la fleur de lys blanche sur la tuile bleue, coins carrés comme le monogramme de DQ.
 // (258 × 374 : la lys est plus haute que large ; 34 × 49 dans une tuile de 64.)
-const ICONE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DossierAlberta">
+const ICONE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DossierManitoba">
   <rect width="64" height="64" fill="${BLEU}"/>
   <image href="${LYS}" x="15" y="7.5" width="34" height="49"/>
 </svg>
@@ -46,11 +46,11 @@ const COUVERTURE = `<!doctype html><html><head><meta charset="utf-8"><style>
   .drapeau{position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,${BLEU} 0 50%,${BLEU2} 50%)}
 </style></head><body><div class="carte">
   <div class="drapeau"></div>
-  <h1><span>DOSSIER<b>ALBERTA</b></span><img src="${LYS}" alt=""></h1>
+  <h1><span>DOSSIER<b>MANITOBA</b></span><img src="${LYS}" alt=""></h1>
   <div class="filet"></div>
   <h2>Qui siège, <span>qui légifère,</span> qui vote quoi.</h2>
   <p class="bas">Site citoyen indépendant<br>Vraies données publiques</p>
-  <p class="adresse">DOSSIERALBERTA.CA</p>
+  <p class="adresse">DOSSIERMANITOBA.CA</p>
 </div></body></html>`;
 
 // Un .ico n'est qu'un petit en-tête devant une image PNG.
@@ -78,8 +78,8 @@ try {
   await page.goto(pathToFileURL('scripts/').href);   // les polices locales se chargent depuis file://
   await page.setContent(COUVERTURE, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: 'dossieralberta-partage.png' });
-  console.log('images faites : commun/nb.svg, nb-48/180/512.png, favicon.ico, dossieralberta-partage.png');
+  await page.screenshot({ path: 'dossiermanitoba-partage.png' });
+  console.log('images faites : commun/nb.svg, nb-48/180/512.png, favicon.ico, dossiermanitoba-partage.png');
 } finally {
   await navigateur.close();
 }

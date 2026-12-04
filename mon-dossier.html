@@ -3,19 +3,7 @@
 <head>
 <!-- Consentement (Loi 25) : par défaut, Google Analytics n'a PAS le droit de déposer de témoins.
      La bannière (commun/consentement.js) passe analytics_storage à « granted » après « Accepter ». -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: (function(){ try { return localStorage.getItem('dq:temoins') === 'oui' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-</script>
-<!-- Google Analytics : propriété DossierAlberta (3 déc. 2026). -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-77C75PCNQ0"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-77C75PCNQ0', { content_group: 'Assemblée' });
-</script>
+<!-- Google Analytics : propriété du Manitoba à créer par Martin, puis remettre le bloc gtag ici. -->
 <script src="/commun/consentement.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -44,9 +32,9 @@
   }catch(e){}
 })();
 </script>
-<title>Mon dossier — DossierAlberta</title>
-<meta name="description" content="Votre espace à l'Assemblée législative : les projets de loi que vous suivez, les ministres et député·e·s suivis, vos mots-clés et votre alerte du matin.">
-<link rel="canonical" href="https://dossieralberta.ca/mon-dossier">
+<title>Mon dossier — DossierManitoba</title>
+<meta name="description" content="Votre espace sur DossierManitoba : les projets de loi que vous suivez, les explications que vous avez demandées, vos courriels. Un compte suffit, sans mot de passe.">
+<link rel="canonical" href="https://dossiermanitoba.ca/mon-dossier">
 <!-- Plus de <link rel="alternate"> vers /feed.xml : le flux RSS est réservé aux abonné·e·s depuis le
      21 oct. 2026 (api/feed.js), chacun avec son adresse personnelle dans Mon dossier. -->
 <meta name="robots" content="noindex, follow">
@@ -54,21 +42,21 @@
 
 <!-- Open Graph (aperçu au partage : Facebook, LinkedIn, iMessage…) -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="DossierAlberta">
+<meta property="og:site_name" content="DossierManitoba">
 <meta property="og:locale" content="fr_CA">
-<meta property="og:title" content="Mon dossier — DossierAlberta">
-<meta property="og:description" content="Votre espace à l'Assemblée législative : les projets de loi que vous suivez, les ministres et député·e·s suivis, vos mots-clés et votre alerte du matin.">
-<meta property="og:url" content="https://dossieralberta.ca/mon-dossier">
-<meta property="og:image" content="https://dossieralberta.ca/dossieralberta-partage.png">
+<meta property="og:title" content="Mon dossier — DossierManitoba">
+<meta property="og:description" content="Votre espace sur DossierManitoba : les projets de loi que vous suivez, les explications que vous avez demandées, vos courriels. Un compte suffit, sans mot de passe.">
+<meta property="og:url" content="https://dossiermanitoba.ca/mon-dossier">
+<meta property="og:image" content="https://dossiermanitoba.ca/dossiermanitoba-partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DossierAlberta — veille citoyenne de l'Assemblée législative de l’Alberta">
+<meta property="og:image:alt" content="DossierManitoba — veille citoyenne de l’Assemblée législative du Manitoba">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mon dossier — DossierAlberta">
-<meta name="twitter:description" content="Votre espace à l'Assemblée législative : les projets de loi que vous suivez, les ministres et député·e·s suivis, vos mots-clés et votre alerte du matin.">
-<meta name="twitter:image" content="https://dossieralberta.ca/dossieralberta-partage.png">
+<meta name="twitter:title" content="Mon dossier — DossierManitoba">
+<meta name="twitter:description" content="Votre espace sur DossierManitoba : les projets de loi que vous suivez, les explications que vous avez demandées, vos courriels. Un compte suffit, sans mot de passe.">
+<meta name="twitter:image" content="https://dossiermanitoba.ca/dossiermanitoba-partage.png">
 
 <link rel="icon" type="image/svg+xml" href="/commun/nb.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -86,19 +74,19 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Accueil",
-      "item": "https://dossieralberta.ca/"
+      "item": "https://dossiermanitoba.ca/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Mon dossier",
-      "item": "https://dossieralberta.ca/mon-dossier"
+      "item": "https://dossiermanitoba.ca/mon-dossier"
     }
   ]
 }
 </script>
 <link rel="stylesheet" href="/commun/dq.css">
-<!-- Le design de l’Alberta, posé par-dessus dq.css. Il apporte ses polices (Barlow,
+<!-- Le design du Manitoba, posé par-dessus dq.css. Il apporte ses polices (Barlow,
      servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
 <link rel="stylesheet" href="/commun/nb.css">
 </head>
@@ -108,8 +96,8 @@
      données par renderTicker() (appelé une fois les datasets chargés). -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span class="ticker-text" id="tickerA">● DossierAlberta — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
-    <span class="ticker-text" id="tickerB">● DossierAlberta — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerA">● DossierManitoba — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierManitoba — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
   </div>
 </div>
 
@@ -124,7 +112,7 @@
            (Pas de balise écrite en toutes lettres dans ce commentaire : elle
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
-      <div class="brand-title">Dossier<span class="brand-blue">Alberta</span></div>
+      <div class="brand-title">Dossier<span class="brand-blue">Manitoba</span></div>
       <p>Qui siège, qui légifère, qui vote quoi</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
@@ -147,7 +135,7 @@
         <span data-i18n="nav.villes">Villes</span>
       </summary>
       <ul>
-        <!-- Alberta : aucun volet de ville pour l'instant. -->
+        <!-- Manitoba : aucun volet de ville pour l'instant. -->
         <li class="villes-rtv"><a id="lienRtv" href="/represente-ta-ville">+ <span data-i18n="nav.rtv">Représentez votre ville</span></a></li>
       </ul>
     </details>
@@ -167,14 +155,16 @@
     <!-- De vrais liens, pas des <button> : un moteur de recherche ne suit pas un bouton, et
          /ministres, /projets-de-loi, /votes et /lexique n'avaient aucun lien qu'il puisse suivre. -->
     <a href="/" data-view="apercu"><span class="n">01</span><span data-i18n="nav.apercu">Aperçu</span></a>
-    <a href="/ministres" data-view="ministres"><span class="n">02</span><span data-i18n="nav.ministres">Ministres</span></a>
-    <a href="/projets-de-loi" data-view="projets"><span class="n">03</span><span data-i18n="nav.projets">Projets de loi</span></a>
+    <!-- Ministres a quitté la barre le 4 déc. 2026 : au Manitoba, le Conseil des ministres
+         n'est publié que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres. Le site ne
+         montre pas une page vide ; la page Sources dit ce qui manque et pourquoi. -->
+    <a href="/projets-de-loi" data-view="projets"><span class="n">02</span><span data-i18n="nav.projets">Projets de loi</span></a>
     <!-- Votes a quitté la barre le 30 oct. 2026 : les votes vivent dans les cartes des projets de
          loi, et /votes reste lié du pied de page et de la page des projets. -->
     <!-- N.-B. : l'onglet Archives, comme chez DQ (Martin, 9 nov. 2026), même avant la première
          législature terminée. Toujours pas de page Promesses : aucune promesse du N.-B. -->
-    <a href="/archives" data-view="archives"><span class="n">04</span><span data-i18n="nav.archives">Archives</span></a>
-    <a href="/lexique" data-view="lexique"><span class="n">05</span><span data-i18n="nav.lexique">Lexique</span></a>
+    <a href="/archives" data-view="archives"><span class="n">03</span><span data-i18n="nav.archives">Archives</span></a>
+    <a href="/lexique" data-view="lexique"><span class="n">04</span><span data-i18n="nav.lexique">Lexique</span></a>
     <a class="nav-mondossier active" aria-current="page" href="/mon-dossier" data-view="mondossier"><span class="n">★</span><span data-i18n="nav.mondossier">Mon dossier</span></a>
     <!-- Le menu des villes a quitté la barre d'onglets le 9 novembre 2026 : il est redevenu la
          pastille à côté du nom du site, comme chez DossierQuébec. Voir .brand plus haut. -->
@@ -303,27 +293,16 @@ function goToFederal(evt){
   </section>
 
   <!-- MINISTRES & DÉPUTÉS -->
-  
+  <!-- La vue MINISTRES est retirée le 4 déc. 2026, avec celle des VOTES : le Conseil des
+       ministres, les député·e·s et les votes nominatifs du Manitoba ne sont publiés que sur
+       www.gov.mb.ca, qui nous interdit tout le site dans son robots.txt. Les deux sections
+       étaient encore là, invisibles mais pré-rendues dans ministres.html et votes.html.
+       Leur contenu est dans git (commit 0096667 et ses parents). -->
 
   <!-- PROJETS DE LOI -->
   
 
   <!-- VOTES -->
-  
-
-  <!-- L'ABONNEMENT FACULTATIF (retiré le 27 sept. 2026, remis le 21 oct. 2026). Le texte du site et
-       le suivi restent gratuits ; l'abonnement vend des outils en plus, aucun municipal. Chaque outil
-       porte son état : « Disponible » seulement s'il est réellement livré. La zone #abEtat (s'abonner,
-       gérer, annuler) est remplie par renderAbonnement (commun/dq.js) depuis /api/abonnement. -->
-  <!-- N.-B. (Martin, 7 nov. 2026) : vue de l'abonnement retirée pour l'instant (à reprendre de DossierQuébec). -->
-
-  <!-- REPRÉSENTEZ VOTRE VILLE (Martin, 9 novembre 2026). Jusqu'ici la pastille « Villes »
-       envoyait vers le formulaire de DossierQuébec, avec une liste de villes québécoises :
-       quelqu'un de Bathurst n'y trouvait rien. DossierAlberta a maintenant la sienne, avec les
-       quinze villes de la province et l'état de chacune, relevé le 8 novembre 2026.
-       Les textes vivent en double (.fr-txt / .en-txt) : c'est une page à part, qui ne sert
-       qu'ici, et scripts/build-en.js en tire la version anglaise. Le formulaire poste sur
-       /api/represente, qui envoie le tout par courriel. -->
   
 
   <!-- ARCHIVES (N.-B., Martin, 9 nov. 2026) : copiée de DQ. Les législatures terminées, une carte
@@ -375,9 +354,7 @@ function goToFederal(evt){
 <footer>
   <nav class="footer-nav" aria-label="Plan du site">
     <a href="/" data-i18n="nav.apercu">Aperçu</a>
-    <a href="/ministres" data-i18n="nav.ministres">Ministres</a>
     <a href="/projets-de-loi" data-i18n="nav.projets">Projets de loi</a>
-    <a href="/votes" data-i18n="nav.votes">Votes</a>
     <a href="/archives" data-i18n="nav.archives">Archives</a>
     <a href="/lexique" data-i18n="nav.lexique">Lexique</a>
     <a href="/sources" data-i18n="fil.bd">Mises à jour du site</a>
@@ -387,11 +364,11 @@ function goToFederal(evt){
     </span>
   </nav>
   <div class="footer-inner">
-  <span class="footer-left-line"><span id="footerLeft">Site non officiel — données publiques de l'Assemblée législative de l’Alberta ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
+  <span class="footer-left-line"><span id="footerLeft">Site non officiel — données publiques de l’Assemblée législative du Manitoba ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
   <span class="footer-right-group">
     <a class="footer-gh" href="/regles" data-i18n="footer.regles">Les règles</a>
     <!-- N.-B. (Martin, 7 nov. 2026) : abonnement, café, flux RSS des abonné·e·s et crédit Flaticon retirés pour l'instant. -->
-    <a class="footer-gh" href="https://github.com/GrandFFormat/dossieralberta" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a>
+    <a class="footer-gh" href="https://github.com/GrandFFormat/dossiermanitoba" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a>
   </span>
   </div>
 </footer>

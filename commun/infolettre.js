@@ -205,7 +205,7 @@ export async function formulaireInfolettre(zone, { ville = null } = {}) {
   if (!villes.length) { zone.hidden = true; return; }
   const titre = ville
     ? tr(`Les courriels de ${echapper(villes[0].nom)}`, `${echapper(villes[0].nom)} emails`)
-    : tr('Les courriels de DossierQuébec', 'DossierQuébec emails');
+    : tr('Les courriels de DossierManitoba', 'DossierManitoba emails');
 
   zone.innerHTML = `<section class="ab-infolettre">
     <h2>📬 ${titre}</h2>
@@ -333,7 +333,7 @@ function ligneArrondissements(ville, o, suivis, { langue = null, mtl = false } =
 
 function carteCourriels(etat, v) {
   const ville = v.cle;
-  const titre = ville === 'assemblee' ? tr('Assemblée nationale', 'National Assembly') : v.nom;
+  const titre = ville === 'assemblee' ? tr('Assemblée législative du Manitoba', 'Legislative Assembly of Manitoba') : v.nom;
   const style = `--mdc-accent:${ACCENTS_COURRIELS[ville] ?? 'var(--gold)'}`;
   const note = (v.note || v.noteEn) ? `<p class="mdc-note">${v.noteEn ? tr(v.note, v.noteEn) : v.note}</p>` : '';
   const pied = ville === 'assemblee' ? '' : `<p class="mdc-pied">${tr('Bientôt : une édition abonné·e·s du compte rendu du mois, avec « Où va l’argent ».', 'Coming soon: a subscriber edition of the monthly roundup, with “Where the money goes”.')}</p>`;

@@ -1,14 +1,14 @@
 [
   {
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "volet": "site",
     "fr": {
-      "titre": "Ouverture de DossierAlberta",
-      "texte": "Premier jour du site : projets de loi, député·e·s, Conseil exécutif et votes nominatifs de la 31e législature de l'Assemblée législative de l'Alberta."
+      "titre": "Premiers pas de DossierManitoba",
+      "texte": "Les 272 projets de loi des quatre sessions de la 43e législature sont en place, avec leurs titres officiels en français et en anglais, les lois sanctionnées et leur date de sanction. Ce que le site n'a pas : les votes nominatifs, les député·e·s et le Conseil des ministres — le Manitoba ne les publie que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres."
     },
     "en": {
-      "titre": "DossierAlberta opens",
-      "texte": "First day of the site: bills, MLAs, Executive Council and recorded divisions of the 31st Legislature of the Legislative Assembly of Alberta."
+      "titre": "DossierManitoba takes its first steps",
+      "texte": "The 272 bills of the four sessions of the 43rd Legislature are in place, with their official French and English titles, the enacted statutes and their assent dates. What the site does not have: recorded votes, MLAs and the Cabinet — Manitoba publishes those only on www.gov.mb.ca, whose robots.txt disallows the whole site to us by name: it lists ClaudeBot and anthropic-ai, the agents this site uses, among fifteen others."
     }
   }
 ]

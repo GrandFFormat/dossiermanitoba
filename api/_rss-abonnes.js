@@ -61,15 +61,15 @@ ${items}
 
 // Un flux d'une seule entrée : les lecteurs RSS gèrent mal les erreurs HTTP, ils affichent une entrée.
 export const avis = (guid, titre, texte, lien = `${site()}/abonnement`, date = new Date().toISOString()) =>
-  canal({ titre: 'DossierQuébec', description: texte, elements: [{ titre, lien, guid, date, description: texte }] });
+  canal({ titre: 'DossierManitoba', description: texte, elements: [{ titre, lien, guid, date, description: texte }] });
 
 export const avisPublic = () => avis('flux-reserve-abonnes-2026-10-21',
-  'Le flux RSS de DossierQuébec est maintenant réservé aux abonné·e·s',
-  'Depuis le 21 octobre 2026, le flux de toutes les nouvelles de l’Assemblée nationale et les flux personnalisés (par mot-clé, par député·e, par ministère) font partie de l’abonnement facultatif. Le site lui-même reste gratuit. Les abonné·e·s trouvent leur adresse de flux personnelle dans Mon dossier.',
+  'Le flux RSS de DossierManitoba est maintenant réservé aux abonné·e·s',
+  'Depuis le 21 octobre 2026, le flux de toutes les nouvelles de l’Assemblée législative du Manitoba et les flux personnalisés (par mot-clé, par député·e, par ministère) font partie de l’abonnement facultatif. Le site lui-même reste gratuit. Les abonné·e·s trouvent leur adresse de flux personnelle dans Mon dossier.',
   `${site()}/abonnement`, DATE_FERMETURE);
 export const avisInactif = (userId) => avis(`abonnement-inactif-${userId}`,
   'Votre abonnement n’est plus actif',
-  'Ce flux RSS personnel fait partie de l’abonnement facultatif de DossierQuébec. Réabonnez-vous pour le recevoir de nouveau : la même adresse fonctionnera.');
+  'Ce flux RSS personnel fait partie de l’abonnement facultatif de DossierManitoba. Réabonnez-vous pour le recevoir de nouveau : la même adresse fonctionnera.');
 export const avisInvalide = () => avis('adresse-flux-invalide',
   'Cette adresse de flux n’est pas valide',
   'L’adresse de ce flux RSS est incomplète ou erronée. Les abonné·e·s trouvent leur adresse personnelle dans Mon dossier.');
@@ -88,7 +88,7 @@ export const ministeres = (bills) => [...new Set(bills.map((b) => parrain(b).rol
 const lienLoi = (b) => b.legislature && b.introSession
   ? `${site()}/projets-de-loi/${b.num}-${b.legislature}-${b.introSession}`
   : `${site()}/projets-de-loi?pl=${encodeURIComponent(b.num)}`;
-const SOURCE = 'Source : Assemblée nationale du Québec.';
+const SOURCE = 'Source : Assemblée législative du Manitoba.';
 const texteResume = (html) => String(html ?? '').replace(/<[^>]+>/g, ' ').replace(/&(?:[a-z]+|#\d+);/gi, ' ');
 const elementLoi = (b, precision) => {
   const p = parrain(b);
@@ -117,15 +117,15 @@ export function fluxAbonne({ type, bills, resumes = null, votes = null, deputes 
       return trouves.length ? [elementLoi(b, `Mot${trouves.length > 1 ? 's' : ''}-clé${trouves.length > 1 ? 's' : ''} : ${trouves.join(', ')}`)] : [];
     });
     return canal({
-      titre: 'DossierQuébec — Vos mots-clés',
-      description: mots.length ? `Projets de loi de l’Assemblée nationale qui contiennent : ${mots.join(', ')}.` : 'Aucun mot-clé pour l’instant : ajoutez-en dans Mon dossier.',
+      titre: 'DossierManitoba — Vos mots-clés',
+      description: mots.length ? `Projets de loi de l’Assemblée législative du Manitoba qui contiennent : ${mots.join(', ')}.` : 'Aucun mot-clé pour l’instant : ajoutez-en dans Mon dossier.',
       elements,
     });
   }
   if (type === 'ministere') {
     const cible = normaliserTexte(ministere).trim();
     const elements = recentes(bills.filter((b) => cible && normaliserTexte(parrain(b).role).trim() === cible)).map((b) => elementLoi(b, ''));
-    return canal({ titre: `DossierQuébec — ${ministere || 'Ministère'}`, description: `Projets de loi de l’Assemblée nationale parrainés par : ${ministere}.`, elements });
+    return canal({ titre: `DossierManitoba — ${ministere || 'Ministère'}`, description: `Projets de loi de l’Assemblée législative du Manitoba parrainés par : ${ministere}.`, elements });
   }
   // type === 'elus'
   const personnes = [];
@@ -161,7 +161,7 @@ export function fluxAbonne({ type, bills, resumes = null, votes = null, deputes 
   }
   elements.sort((a, b) => String(b.date ?? '').localeCompare(String(a.date ?? '')));
   return canal({
-    titre: 'DossierQuébec — Vos élus suivis',
+    titre: 'DossierManitoba — Vos élus suivis',
     description: personnes.length ? `Projets de loi présentés et votes nominaux de : ${personnes.map((p) => p.titre).join(', ')}.` : 'Aucun élu suivi pour l’instant : suivez-en depuis les pages des ministres et des député·e·s.',
     elements,
   });

@@ -3,19 +3,7 @@
 <head>
 <!-- Consentement (Loi 25) : par défaut, Google Analytics n'a PAS le droit de déposer de témoins.
      La bannière (commun/consentement.js) passe analytics_storage à « granted » après « Accepter ». -->
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: (function(){ try { return localStorage.getItem('dq:temoins') === 'oui' ? 'granted' : 'denied'; } catch (e) { return 'denied'; } })(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-</script>
-<!-- Google Analytics : propriété DossierAlberta (3 déc. 2026). -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-77C75PCNQ0"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-77C75PCNQ0', { content_group: 'Assemblée' });
-</script>
+<!-- Google Analytics : propriété du Manitoba à créer par Martin, puis remettre le bloc gtag ici. -->
 <script src="/commun/consentement.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -44,12 +32,12 @@
   }catch(e){}
 })();
 </script>
-<title>Projets de loi de l’Alberta — DossierAlberta</title>
-<meta name="description" content="Les projets de loi de l'Assemblée législative de l’Alberta, avec leur étape réelle et la date de chaque lecture, et le lien vers le texte officiel.">
-<link rel="canonical" href="https://dossieralberta.ca/projets-de-loi">
-<link rel="alternate" hreflang="fr-CA" href="https://dossieralberta.ca/projets-de-loi">
-<link rel="alternate" hreflang="en-CA" href="https://dossieralberta.ca/en/projets-de-loi">
-<link rel="alternate" hreflang="x-default" href="https://dossieralberta.ca/projets-de-loi">
+<title>Projets de loi du Manitoba — DossierManitoba</title>
+<meta name="description" content="Les projets de loi de l’Assemblée du Manitoba, session par session : titre officiel en français et en anglais, lois sanctionnées, lien vers le texte officiel.">
+<link rel="canonical" href="https://dossiermanitoba.ca/projets-de-loi">
+<link rel="alternate" hreflang="fr-CA" href="https://dossiermanitoba.ca/projets-de-loi">
+<link rel="alternate" hreflang="en-CA" href="https://dossiermanitoba.ca/en/projets-de-loi">
+<link rel="alternate" hreflang="x-default" href="https://dossiermanitoba.ca/projets-de-loi">
 <!-- Plus de <link rel="alternate"> vers /feed.xml : le flux RSS est réservé aux abonné·e·s depuis le
      21 oct. 2026 (api/feed.js), chacun avec son adresse personnelle dans Mon dossier. -->
 <meta name="robots" content="index, follow">
@@ -57,21 +45,21 @@
 
 <!-- Open Graph (aperçu au partage : Facebook, LinkedIn, iMessage…) -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="DossierAlberta">
+<meta property="og:site_name" content="DossierManitoba">
 <meta property="og:locale" content="fr_CA">
-<meta property="og:title" content="Projets de loi de l’Alberta — DossierAlberta">
-<meta property="og:description" content="Les projets de loi de l'Assemblée législative de l’Alberta, avec leur étape réelle et la date de chaque lecture, et le lien vers le texte officiel.">
-<meta property="og:url" content="https://dossieralberta.ca/projets-de-loi">
-<meta property="og:image" content="https://dossieralberta.ca/dossieralberta-partage.png">
+<meta property="og:title" content="Projets de loi du Manitoba — DossierManitoba">
+<meta property="og:description" content="Les projets de loi de l’Assemblée du Manitoba, session par session : titre officiel en français et en anglais, lois sanctionnées, lien vers le texte officiel.">
+<meta property="og:url" content="https://dossiermanitoba.ca/projets-de-loi">
+<meta property="og:image" content="https://dossiermanitoba.ca/dossiermanitoba-partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DossierAlberta — veille citoyenne de l'Assemblée législative de l’Alberta">
+<meta property="og:image:alt" content="DossierManitoba — veille citoyenne de l’Assemblée législative du Manitoba">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Projets de loi de l’Alberta — DossierAlberta">
-<meta name="twitter:description" content="Les projets de loi de l'Assemblée législative de l’Alberta, avec leur étape réelle et la date de chaque lecture, et le lien vers le texte officiel.">
-<meta name="twitter:image" content="https://dossieralberta.ca/dossieralberta-partage.png">
+<meta name="twitter:title" content="Projets de loi du Manitoba — DossierManitoba">
+<meta name="twitter:description" content="Les projets de loi de l’Assemblée du Manitoba, session par session : titre officiel en français et en anglais, lois sanctionnées, lien vers le texte officiel.">
+<meta name="twitter:image" content="https://dossiermanitoba.ca/dossiermanitoba-partage.png">
 
 <link rel="icon" type="image/svg+xml" href="/commun/nb.svg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -89,19 +77,19 @@
       "@type": "ListItem",
       "position": 1,
       "name": "Accueil",
-      "item": "https://dossieralberta.ca/"
+      "item": "https://dossiermanitoba.ca/"
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Projets de loi",
-      "item": "https://dossieralberta.ca/projets-de-loi"
+      "item": "https://dossiermanitoba.ca/projets-de-loi"
     }
   ]
 }
 </script>
 <link rel="stylesheet" href="/commun/dq.css">
-<!-- Le design de l’Alberta, posé par-dessus dq.css. Il apporte ses polices (Barlow,
+<!-- Le design du Manitoba, posé par-dessus dq.css. Il apporte ses polices (Barlow,
      servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
 <link rel="stylesheet" href="/commun/nb.css">
 </head>
@@ -111,8 +99,8 @@
      données par renderTicker() (appelé une fois les datasets chargés). -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span class="ticker-text" id="tickerA">● DossierAlberta — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
-    <span class="ticker-text" id="tickerB">● DossierAlberta — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerA">● DossierManitoba — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierManitoba — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
   </div>
 </div>
 
@@ -127,7 +115,7 @@
            (Pas de balise écrite en toutes lettres dans ce commentaire : elle
            fausserait les outils qui comptent les titres à l'expression
            régulière.) -->
-      <div class="brand-title">Dossier<span class="brand-blue">Alberta</span></div>
+      <div class="brand-title">Dossier<span class="brand-blue">Manitoba</span></div>
       <p>Qui siège, qui légifère, qui vote quoi</p>
     </div>
     <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
@@ -150,7 +138,7 @@
         <span data-i18n="nav.villes">Villes</span>
       </summary>
       <ul>
-        <!-- Alberta : aucun volet de ville pour l'instant. -->
+        <!-- Manitoba : aucun volet de ville pour l'instant. -->
         <li class="villes-rtv"><a id="lienRtv" href="/represente-ta-ville">+ <span data-i18n="nav.rtv">Représentez votre ville</span></a></li>
       </ul>
     </details>
@@ -170,14 +158,16 @@
     <!-- De vrais liens, pas des <button> : un moteur de recherche ne suit pas un bouton, et
          /ministres, /projets-de-loi, /votes et /lexique n'avaient aucun lien qu'il puisse suivre. -->
     <a href="/" data-view="apercu"><span class="n">01</span><span data-i18n="nav.apercu">Aperçu</span></a>
-    <a href="/ministres" data-view="ministres"><span class="n">02</span><span data-i18n="nav.ministres">Ministres</span></a>
-    <a class="active" aria-current="page" href="/projets-de-loi" data-view="projets"><span class="n">03</span><span data-i18n="nav.projets">Projets de loi</span></a>
+    <!-- Ministres a quitté la barre le 4 déc. 2026 : au Manitoba, le Conseil des ministres
+         n'est publié que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres. Le site ne
+         montre pas une page vide ; la page Sources dit ce qui manque et pourquoi. -->
+    <a class="active" aria-current="page" href="/projets-de-loi" data-view="projets"><span class="n">02</span><span data-i18n="nav.projets">Projets de loi</span></a>
     <!-- Votes a quitté la barre le 30 oct. 2026 : les votes vivent dans les cartes des projets de
          loi, et /votes reste lié du pied de page et de la page des projets. -->
     <!-- N.-B. : l'onglet Archives, comme chez DQ (Martin, 9 nov. 2026), même avant la première
          législature terminée. Toujours pas de page Promesses : aucune promesse du N.-B. -->
-    <a href="/archives" data-view="archives"><span class="n">04</span><span data-i18n="nav.archives">Archives</span></a>
-    <a href="/lexique" data-view="lexique"><span class="n">05</span><span data-i18n="nav.lexique">Lexique</span></a>
+    <a href="/archives" data-view="archives"><span class="n">03</span><span data-i18n="nav.archives">Archives</span></a>
+    <a href="/lexique" data-view="lexique"><span class="n">04</span><span data-i18n="nav.lexique">Lexique</span></a>
     <a href="/mon-dossier" data-view="mondossier" class="nav-mondossier"><span class="n">★</span><span data-i18n="nav.mondossier">Mon dossier</span></a>
     <!-- Le menu des villes a quitté la barre d'onglets le 9 novembre 2026 : il est redevenu la
          pastille à côté du nom du site, comme chez DossierQuébec. Voir .brand plus haut. -->
@@ -252,11 +242,13 @@ function goToFederal(evt){
     <!-- Hero de vue (refonte brutaliste) -->
     <div class="view-hero">
       <h1 class="hero-h1 hero-h1-md">
-        <span class="hero-sujet" data-i18n="sujet.projets">Projets de loi de l’Alberta</span>
+        <span class="hero-sujet" data-i18n="sujet.projets">Projets de loi du Manitoba</span>
         <span data-i18n="projhero.l1">Projets de loi,</span>
         <span class="hero-outline" data-i18n="projhero.l2">traduits en clair.</span>
       </h1>
-      <p class="view-hero-sub" data-i18n="projhero.sub">Chaque projet avec son étape réelle et la date de chaque lecture. <b>Le texte intégral reste toujours à un clic, sur assembly.ab.ca.</b></p>
+      <!-- Ne plus promettre « son étape réelle et la date de chaque lecture » (4 déc. 2026) :
+           l'Assemblée ne publie le relevé daté des étapes que sur www.gov.mb.ca, qu'on ne lit pas. -->
+      <p class="view-hero-sub" data-i18n="projhero.sub">Chaque projet avec son titre officiel dans les deux langues et la note explicative de l'Assemblée. <b>Le texte intégral reste toujours à un clic, sur web2.gov.mb.ca.</b></p>
 
       <!-- Recherche façon maquette + 4 filtres rapides (actif = noir/jaune) -->
       <div class="projets-controls">
@@ -283,9 +275,8 @@ function goToFederal(evt){
       <!-- #etapes : les étapes du Lexique, plutôt que le haut de la page (lobbyistes d'abord). -->
       <a class="legend-link" href="/lexique#etapes" data-i18n="legend.link">C'est quoi ces étapes ? → Lexique</a>
     </div>
-    <!-- Les votes nominaux sont dans chaque carte (« Qui a voté… ») ; la liste complète, motions
-         comprises, reste sur /votes (30 oct. 2026). -->
-    <p class="archives-note" id="lienTousVotes"><a href="/votes" data-i18n="projets.tousvotes">Tous les votes nominaux, motions comprises →</a></p>
+    <!-- La note « Tous les votes nominaux » est retirée le 4 déc. 2026 avec la page /votes :
+         le Manitoba ne publie ses procès-verbaux que sur www.gov.mb.ca, qu'on ne lit pas. -->
 
     <!-- Titre de résultats (change avec le filtre actif) -->
     <div class="section-head min-group-head" id="billsResultHead">
@@ -296,149 +287,280 @@ function goToFederal(evt){
     <div id="billsList"></div>
     <div class="prerendu" data-prerendu="bills">
       <ul aria-label="Projets de loi">
-        <li><b><a href="/projets-de-loi/44-31-2">Projet de loi n° 44</a></b> — Loi de 2026 modifiant diverses lois en matière de justice, de sécurité publique et d'information <span class="pr-meta">· Adopté en troisième lecture le 2026-12-02, en attente de la sanction royale</span></li>
-        <li><b><a href="/projets-de-loi/39-31-2">Projet de loi n° 39</a></b> — Loi de 2026 modifiant diverses lois sur la santé (no 2) <span class="pr-meta">· Adopté en troisième lecture le 2026-12-02, en attente de la sanction royale</span></li>
-        <li><b><a href="/projets-de-loi/219-31-2">Projet de loi n° 219</a></b> — Loi de 2026 modifiant la Loi sur les relations de travail (employeur commun) <span class="pr-meta">· Déposé le 2026-12-01</span></li>
-        <li><b><a href="/projets-de-loi/217-31-2">Projet de loi n° 217</a></b> — Loi interdisant la propriété de terres agricoles (régimes de retraite et sociétés de fiducie) <span class="pr-meta">· Déposé le 2026-12-01</span></li>
-        <li><b><a href="/projets-de-loi/45-31-2">Projet de loi n° 45</a></b> — Loi sur les infrastructures de gaz naturel <span class="pr-meta">· Adopté en troisième lecture le 2026-12-01, en attente de la sanction royale</span></li>
-        <li><b><a href="/projets-de-loi/43-31-2">Projet de loi n° 43</a></b> — Loi de 2026 modifiant diverses lois sur le transport (routes sûres et sensées) <span class="pr-meta">· Adopté en troisième lecture le 2026-12-01, en attente de la sanction royale</span></li>
-        <li><b><a href="/projets-de-loi/42-31-2">Projet de loi n° 42</a></b> — Loi de 2026 modifiant diverses lois sur l'énergie, l'environnement et les services publics <span class="pr-meta">· Adopté en troisième lecture le 2026-12-01, en attente de la sanction royale</span></li>
-        <li><b><a href="/projets-de-loi/218-31-2">Projet de loi n° 218</a></b> — Loi de 2026 modifiant la Loi sur l'aide financière aux étudiants (prêts sans intérêt) <span class="pr-meta">· Déposé le 2026-11-30</span></li>
-        <li><b><a href="/projets-de-loi/213-31-2">Projet de loi n° 213</a></b> — Loi de 2026 modifiant la Loi de l'impôt sur le revenu des particuliers de l'Alberta (crédits d'impôt pour bénévoles des services d'urgence) <span class="pr-meta">· Adopté en troisième lecture le 2026-11-30, en attente de la sanction royale</span></li>
-        <li><b><a href="/projets-de-loi/41-31-2">Projet de loi n° 41</a></b> — Loi de 2026 modifiant diverses lois en matière financière (n° 2) <span class="pr-meta">· Adopté en troisième lecture le 2026-11-25, en attente de la sanction royale</span></li>
-        <li><b><a href="/projets-de-loi/40-31-2">Projet de loi n° 40</a></b> — Loi sur les circonscriptions électorales <span class="pr-meta">· Adopté en troisième lecture le 2026-11-25, en attente de la sanction royale</span></li>
-        <li><b><a href="/projets-de-loi/35-31-2">Projet de loi n° 35</a></b> — Loi de 2026 modifiant diverses lois en matière d'éducation et de garde d'enfants (pour assurer la participation des parents) <span class="pr-meta">· Adopté en troisième lecture le 2026-11-24, en attente de la sanction royale</span></li>
-        <li><b><a href="/projets-de-loi/216-31-2">Projet de loi n° 216</a></b> — Loi de 2026 modifiant les lois sur les biens (contrôles fonciers visant les épiceries) <span class="pr-meta">· Déposé le 2026-11-23</span></li>
-        <li><b><a href="/projets-de-loi/37-31-2">Projet de loi n° 37</a></b> — Loi de 2026 modifiant diverses lois <span class="pr-meta">· Adopté en troisième lecture le 2026-11-23, en attente de la sanction royale</span></li>
-        <li><b><a href="/projets-de-loi/38-31-2">Projet de loi n° 38</a></b> — Advanced Education Statutes Amendment Act, 2026 <span class="pr-meta">· Adopté en troisième lecture le 2026-11-19, en attente de la sanction royale</span></li>
-        <li><b><a href="/projets-de-loi/36-31-2">Projet de loi n° 36</a></b> — Loi de 2026 modifiant diverses lois en matière de services à l'enfance et à la famille (soutien aux familles albertaines) <span class="pr-meta">· Adopté en troisième lecture le 2026-11-19, en attente de la sanction royale</span></li>
-        <li><b><a href="/projets-de-loi/215-31-2">Projet de loi n° 215</a></b> — Loi de 2026 modifiant la Loi municipale (utilisation des terrains de réserve) <span class="pr-meta">· Déposé le 2026-11-18</span></li>
-        <li><b><a href="/projets-de-loi/34-31-2">Projet de loi n° 34</a></b> — Loi de 2026 modifiant diverses lois relevant de Service Alberta et de la réduction de la paperasserie <span class="pr-meta">· Adopté en troisième lecture le 2026-11-18, en attente de la sanction royale</span></li>
-        <li><b><a href="/projets-de-loi/214-31-2">Projet de loi n° 214</a></b> — Loi de 2026 modifiant la Loi sur l'assurance-maladie de l'Alberta (protection des soins de santé publics) <span class="pr-meta">· Rejeté le 2026-11-30</span></li>
-        <li><b><a href="/projets-de-loi/33-31-2">Projet de loi n° 33</a></b> — Loi de 2026 modifiant diverses lois en matière de justice (no 2) <span class="pr-meta">· Adopté en troisième lecture le 2026-11-05, en attente de la sanction royale</span></li>
-        <li><b><a href="/projets-de-loi/211-31-2">Projet de loi n° 211</a></b> — Loi sur la reddition de comptes des résultats pour les patients <span class="pr-meta">· Rejeté le 2026-11-02</span></li>
-        <li><b><a href="/projets-de-loi/Pr2-31-2">Projet de loi n° Pr2</a></b> — Loi de 2026 modifiant la loi sur le Prairie Bible Institute <span class="pr-meta">· Sanctionné le 2026-05-14</span></li>
-        <li><b><a href="/projets-de-loi/Pr1-31-2">Projet de loi n° Pr1</a></b> — Loi de 2026 modifiant l'ordonnance constituant le Ranchmen's Club <span class="pr-meta">· Sanctionné le 2026-05-14</span></li>
-        <li><b><a href="/projets-de-loi/207-31-2">Projet de loi n° 207</a></b> — Loi de 2026 modifiant diverses lois pour la reconnaissance des industries provinciales primaires <span class="pr-meta">· Sanctionné le 2026-05-14 (SA 2026 c11)</span></li>
-        <li><b><a href="/projets-de-loi/32-31-2">Projet de loi n° 32</a></b> — Loi de 2026 modifiant la Loi sur la Commission de délimitation des circonscriptions électorales <span class="pr-meta">· Sanctionné le 2026-05-14 (SA 2026 c7)</span></li>
-        <li><b><a href="/projets-de-loi/31-31-2">Projet de loi n° 31</a></b> — Loi de 2026 modifiant diverses lois pour réduire la paperasserie <span class="pr-meta">· Sanctionné le 2026-05-14 (SA 2026 c12)</span></li>
-        <li><b><a href="/projets-de-loi/30-31-2">Projet de loi n° 30</a></b> — Loi sur les approbations accélérées en 120 jours <span class="pr-meta">· Sanctionné le 2026-05-14 (SA 2026 cE-12.8)</span></li>
-        <li><b><a href="/projets-de-loi/29-31-2">Projet de loi n° 29</a></b> — Loi de 2026 modifiant diverses lois sur la santé <span class="pr-meta">· Sanctionné le 2026-05-14 (SA 2026 c9)</span></li>
-        <li><b><a href="/projets-de-loi/28-31-2">Projet de loi n° 28</a></b> — Loi de 2026 modifiant diverses lois sur les affaires municipales et le logement <span class="pr-meta">· Sanctionné le 2026-05-14 (SA 2026 c10)</span></li>
-        <li><b><a href="/projets-de-loi/27-31-2">Projet de loi n° 27</a></b> — Loi de 2026 modifiant diverses lois financières <span class="pr-meta">· Sanctionné le 2026-05-14 (SA 2026 c8)</span></li>
-        <li><b><a href="/projets-de-loi/26-31-2">Projet de loi n° 26</a></b> — Loi sur la surveillance de l'immigration <span class="pr-meta">· Sanctionné le 2026-05-14 (SA 2026 cI-0.3)</span></li>
-        <li><b><a href="/projets-de-loi/25-31-2">Projet de loi n° 25</a></b> — Loi visant à retirer la politique et l'idéologie des salles de classe et modifiant la Loi sur l'éducation, 2026 <span class="pr-meta">· Sanctionné le 2026-05-14 (SA 2026 c13)</span></li>
-        <li><b><a href="/projets-de-loi/24-31-2">Projet de loi n° 24</a></b> — Loi sur le whisky de l'Alberta <span class="pr-meta">· Sanctionné le 2026-05-14 (SA 2026 cA-37.7)</span></li>
-        <li><b><a href="/projets-de-loi/22-31-2">Projet de loi n° 22</a></b> — Loi de 2026 modifiant la Loi sur la protection des animaux <span class="pr-meta">· Sanctionné le 2026-05-14 (SA 2026 c6)</span></li>
-        <li><b><a href="/projets-de-loi/18-31-2">Projet de loi n° 18</a></b> — Loi sur les mesures de sauvegarde relatives à l'aide médicale à mourir en dernier recours <span class="pr-meta">· Sanctionné le 2026-05-14 (SA 2026 cS-0.3)</span></li>
-        <li><b><a href="/projets-de-loi/212-31-2">Projet de loi n° 212</a></b> — Loi de 2026 modifiant les lois sur la pharmacie (points de récompense) <span class="pr-meta">· Retiré le 2026-11-16</span></li>
-        <li><b><a href="/projets-de-loi/210-31-2">Projet de loi n° 210</a></b> — Loi de 2026 modifiant la Loi sur la protection du consommateur (mesures de prévention de la fraude) <span class="pr-meta">· Rejeté le 2026-05-11</span></li>
-        <li><b><a href="/projets-de-loi/209-31-2">Projet de loi n° 209</a></b> — Loi de 2026 modifiant la Loi sur la protection du consommateur (mesures d'abordabilité) <span class="pr-meta">· Rejeté le 2026-05-11</span></li>
-        <li><b><a href="/projets-de-loi/208-31-2">Projet de loi n° 208</a></b> — Loi de 2026 modifiant la Loi sur la réduction du tabagisme et du vapotage <span class="pr-meta">· Renvoyé le 2026-04-20 à un comité permanent (Standing Committee on Alberta's Economic Future)</span></li>
-        <li><b><a href="/projets-de-loi/23-31-2">Projet de loi n° 23</a></b> — Loi de 2026 modifiant diverses lois en matière de justice <span class="pr-meta">· Sanctionné le 2026-04-16 (SA 2026, c4)</span></li>
-        <li><b><a href="/projets-de-loi/21-31-2">Projet de loi n° 21</a></b> — Loi sur la reconnaissance mutuelle en matière de commerce interprovincial <span class="pr-meta">· Sanctionné le 2026-04-16 (SA 2026, cI-9.5)</span></li>
-        <li><b><a href="/projets-de-loi/15-31-2">Projet de loi n° 15</a></b> — Loi de 2026 modifiant diverses lois en matière de sécurité publique et de services d'urgence <span class="pr-meta">· Sanctionné le 2026-04-16 (SA 2026, c5)</span></li>
-        <li><b><a href="/projets-de-loi/20-31-2">Projet de loi n° 20</a></b> — Loi d'affectation de crédits supplémentaires de 2026 <span class="pr-meta">· Sanctionné le 2026-03-26 (SA 2026, c2)</span></li>
-        <li><b><a href="/projets-de-loi/19-31-2">Projet de loi n° 19</a></b> — Loi de 2026 portant affectation de crédits <span class="pr-meta">· Sanctionné le 2026-03-26 (SA 2026, c1)</span></li>
-        <li><b><a href="/projets-de-loi/17-31-2">Projet de loi n° 17</a></b> — Loi de 2026 modifiant diverses lois en matière de mesures fiscales <span class="pr-meta">· Sanctionné le 2026-03-26 (SA 2026 c3)</span></li>
-        <li><b><a href="/projets-de-loi/16-31-2">Projet de loi n° 16</a></b> — Loi sur la protection des voyageurs et le développement des destinations <span class="pr-meta">· Sanctionné le 2026-03-26 (SA 2026, cT-6.7)</span></li>
-        <li><b><a href="/projets-de-loi/205-31-2">Projet de loi n° 205</a></b> — Loi sur les ententes de non-divulgation <span class="pr-meta">· Renvoyé le 2026-03-23 à un comité permanent (Standing Committee on Families and Communities)</span></li>
-        <li><b><a href="/projets-de-loi/206-31-2">Projet de loi n° 206</a></b> — Loi sur l'accessibilité en Alberta <span class="pr-meta">· Rejeté le 2026-03-23</span></li>
-        <li><b><a href="/projets-de-loi/14-31-2">Projet de loi n° 14</a></b> — Loi de 2025 modifiant des lois en matière de justice <span class="pr-meta">· Sanctionné le 2025-12-11 (SA 2025 c22)</span></li>
-        <li><b><a href="/projets-de-loi/13-31-2">Projet de loi n° 13</a></b> — Loi sur la neutralité des professions réglementées <span class="pr-meta">· Sanctionné le 2025-12-11 (SA 2025 cR-13.3)</span></li>
-        <li><b><a href="/projets-de-loi/12-31-2">Projet de loi n° 12</a></b> — Loi de 2025 modifiant diverses lois en matière financière (no 2) <span class="pr-meta">· Sanctionné le 2025-12-11 (SA 2025 c20)</span></li>
-        <li><b><a href="/projets-de-loi/11-31-2">Projet de loi n° 11</a></b> — Loi de 2025 modifiant des lois sur la santé (no 2) <span class="pr-meta">· Sanctionné le 2025-12-11 (SA 2025 c21)</span></li>
-        <li><b><a href="/projets-de-loi/10-31-2">Projet de loi n° 10</a></b> — Loi de 2025 modifiant diverses lois pour réduire la paperasserie (no 2) <span class="pr-meta">· Sanctionné le 2025-12-11 (SA 2025 c25)</span></li>
-        <li><b><a href="/projets-de-loi/9-31-2">Projet de loi n° 9</a></b> — Loi de 2025 modifiant diverses lois pour la protection des enfants de l'Alberta <span class="pr-meta">· Sanctionné le 2025-12-11 (SA 2025 c24)</span></li>
-        <li><b><a href="/projets-de-loi/8-31-2">Projet de loi n° 8</a></b> — Loi de 2025 modifiant des lois sur les services publics <span class="pr-meta">· Sanctionné le 2025-12-11 (SA 2025 c26)</span></li>
-        <li><b><a href="/projets-de-loi/7-31-2">Projet de loi n° 7</a></b> — Loi de 2025 modifiant la Loi sur les eaux <span class="pr-meta">· Sanctionné le 2025-12-11 (SA 2025 c27)</span></li>
-        <li><b><a href="/projets-de-loi/6-31-2">Projet de loi n° 6</a></b> — Loi de 2025 modifiant la Loi sur l'éducation (priorité à la littératie et à la numératie) (no 2) <span class="pr-meta">· Sanctionné le 2025-12-11 (SA 2025 c19)</span></li>
-        <li><b><a href="/projets-de-loi/5-31-2">Projet de loi n° 5</a></b> — Loi de 2025 modifiant diverses lois <span class="pr-meta">· Sanctionné le 2025-12-11 (SA 2025 c23)</span></li>
-        <li><b><a href="/projets-de-loi/204-31-2">Projet de loi n° 204</a></b> — Loi sur la divulgation d'intérêt public (protection des dénonciateurs des entités de santé publiquement financées) <span class="pr-meta">· Rejeté le 2026-03-09</span></li>
-        <li><b><a href="/projets-de-loi/4-31-2">Projet de loi n° 4</a></b> — Loi de 2025 modifiant diverses lois en matière de sécurité publique et de services d'urgence (no 2) <span class="pr-meta">· Sanctionné le 2025-11-26 (SA 2025 c18)</span></li>
-        <li><b><a href="/projets-de-loi/3-31-2">Projet de loi n° 3</a></b> — Loi de 2025 modifiant la Loi sur la formation professionnelle privée <span class="pr-meta">· Sanctionné le 2025-11-26 (SA 2025 c17)</span></li>
-        <li><b><a href="/projets-de-loi/1-31-2">Projet de loi n° 1</a></b> — Loi sur les accords internationaux <span class="pr-meta">· Sanctionné le 2025-11-26 (SA 2025, cI-3.8)</span></li>
-        <li><b><a href="/projets-de-loi/203-31-2">Projet de loi n° 203</a></b> — Loi sur la planification du stockage d'énergie pour l'investissement <span class="pr-meta">· Rejeté le 2025-12-01</span></li>
-        <li><b><a href="/projets-de-loi/202-31-2">Projet de loi n° 202</a></b> — Loi de 2025 modifiant la Loi sur les conflits d'intérêts (gouvernance éthique) <span class="pr-meta">· Rejeté le 2025-11-24</span></li>
-        <li><b><a href="/projets-de-loi/201-31-2">Projet de loi n° 201</a></b> — Loi de 2025 modifiant le Code des normes d'emploi (protection de la rémunération des travailleurs) <span class="pr-meta">· Rejeté le 2025-11-17</span></li>
-        <li><b><a href="/projets-de-loi/2-31-2">Projet de loi n° 2</a></b> — Loi sur le retour en classe <span class="pr-meta">· Sanctionné le 2025-10-28 (SA 2025 cB-0.5)</span></li>
-        <li><b><a href="/projets-de-loi/Pr6-31-1">Projet de loi n° Pr6</a></b> — Loi de 2025 modifiant la Loi sur l'Université Burman <span class="pr-meta">· Sanctionné le 2025-05-15 (SA 2025 c28)</span></li>
-        <li><b><a href="/projets-de-loi/Pr5-31-1">Projet de loi n° Pr5</a></b> — Loi sur la Fondation communautaire de Lethbridge et du sud-ouest de l'Alberta <span class="pr-meta">· Sanctionné le 2025-05-15 (SA 2025 c29)</span></li>
-        <li><b><a href="/projets-de-loi/55-31-1">Projet de loi n° 55</a></b> — Loi de 2025 modifiant des lois sur la santé <span class="pr-meta">· Sanctionné le 2025-05-15 (SA 2025 c10)</span></li>
-        <li><b><a href="/projets-de-loi/54-31-1">Projet de loi n° 54</a></b> — Loi de 2025 modifiant des lois en matière électorale <span class="pr-meta">· Sanctionné le 2025-05-15 (SA 2025 c7)</span></li>
-        <li><b><a href="/projets-de-loi/53-31-1">Projet de loi n° 53</a></b> — Loi sur l'intervention compatissante <span class="pr-meta">· Sanctionné le 2025-05-15 (SA 2025 cC-21.5)</span></li>
-        <li><b><a href="/projets-de-loi/52-31-1">Projet de loi n° 52</a></b> — Loi de 2025 modifiant des lois sur l'énergie et les services publics <span class="pr-meta">· Sanctionné le 2025-05-15 (SA 2025 c8)</span></li>
-        <li><b><a href="/projets-de-loi/51-31-1">Projet de loi n° 51</a></b> — Loi de 2025 modifiant la Loi sur l'éducation <span class="pr-meta">· Sanctionné le 2025-05-15 (SA 2025 c6)</span></li>
-        <li><b><a href="/projets-de-loi/50-31-1">Projet de loi n° 50</a></b> — Loi de 2025 modifiant diverses lois en matière d'affaires municipales <span class="pr-meta">· Sanctionné le 2025-05-15 (SA 2025 c13)</span></li>
-        <li><b><a href="/projets-de-loi/49-31-1">Projet de loi n° 49</a></b> — Loi de 2025 modifiant des lois sur la sécurité publique et les services d'urgence <span class="pr-meta">· Sanctionné le 2025-05-15 (SA 2025 c14)</span></li>
-        <li><b><a href="/projets-de-loi/48-31-1">Projet de loi n° 48</a></b> — Loi sur iGaming Alberta <span class="pr-meta">· Sanctionné le 2025-05-15 (SA 2025 cI-0.2)</span></li>
-        <li><b><a href="/projets-de-loi/47-31-1">Projet de loi n° 47</a></b> — Loi sur l'assurance automobile <span class="pr-meta">· Sanctionné le 2025-05-15 (SA 2025 cA-47)</span></li>
-        <li><b><a href="/projets-de-loi/46-31-1">Projet de loi n° 46</a></b> — Loi de 2025 modifiant les lois sur l'information et la protection de la vie privée <span class="pr-meta">· Sanctionné le 2025-05-15 (SA 2025 c11)</span></li>
-        <li><b><a href="/projets-de-loi/45-31-1">Projet de loi n° 45</a></b> — Loi de 2025 modifiant la Loi sur la défense des infrastructures essentielles <span class="pr-meta">· Sanctionné le 2025-05-15 (SA 2025 c5)</span></li>
-        <li><b><a href="/projets-de-loi/44-31-1">Projet de loi n° 44</a></b> — Loi de 2025 modifiant la Loi sur les pratiques agricoles <span class="pr-meta">· Sanctionné le 2025-05-15 (SA 2025 c4)</span></li>
-        <li><b><a href="/projets-de-loi/41-31-1">Projet de loi n° 41</a></b> — Loi de 2025 modifiant la Loi sur la faune <span class="pr-meta">· Sanctionné le 2025-05-15 (SA 2025 c16)</span></li>
-        <li><b><a href="/projets-de-loi/40-31-1">Projet de loi n° 40</a></b> — Loi sur la gouvernance professionnelle <span class="pr-meta">· Sanctionné le 2025-05-15 (SA 2025 cP-25.5)</span></li>
-        <li><b><a href="/projets-de-loi/39-31-1">Projet de loi n° 39</a></b> — Loi de 2025 modifiant des lois en matière financière <span class="pr-meta">· Sanctionné le 2025-05-15 (SA 2025 c9)</span></li>
-        <li><b><a href="/projets-de-loi/38-31-1">Projet de loi n° 38</a></b> — Loi de 2025 modifiant diverses lois pour réduire la paperasserie <span class="pr-meta">· Sanctionné le 2025-05-15 (SA 2025 c15)</span></li>
-        <li><b><a href="/projets-de-loi/37-31-1">Projet de loi n° 37</a></b> — Loi de 2025 modifiant la Loi sur la protection des services de santé mentale <span class="pr-meta">· Sanctionné le 2025-05-15 (SA 2025 c12)</span></li>
-        <li><b><a href="/projets-de-loi/206-31-1">Projet de loi n° 206</a></b> — Loi de 2024 modifiant la Loi sur le défenseur des enfants et des jeunes (conseiller des parents et tuteurs) <span class="pr-meta">· Sanctionné le 2025-03-27 (SA 2025 c3)</span></li>
-        <li><b><a href="/projets-de-loi/43-31-1">Projet de loi n° 43</a></b> — Loi de 2025 sur l'affectation de crédits (crédits supplémentaires) <span class="pr-meta">· Sanctionné le 2025-03-27 (SA 2025 c2)</span></li>
-        <li><b><a href="/projets-de-loi/42-31-1">Projet de loi n° 42</a></b> — Loi de 2025 portant affectation de crédits <span class="pr-meta">· Sanctionné le 2025-03-27 (SA 2025 c1)</span></li>
-        <li><b><a href="/projets-de-loi/36-31-1">Projet de loi n° 36</a></b> — Loi de 2024 modifiant diverses lois <span class="pr-meta">· Sanctionné le 2024-12-05 (SA 2024 c19)</span></li>
-        <li><b><a href="/projets-de-loi/35-31-1">Projet de loi n° 35</a></b> — Loi sur les centres de villégiature quatre saisons <span class="pr-meta">· Sanctionné le 2024-12-05 (SA 2024 cA-38.5)</span></li>
-        <li><b><a href="/projets-de-loi/34-31-1">Projet de loi n° 34</a></b> — Loi sur l'accès à l'information <span class="pr-meta">· Sanctionné le 2024-12-05 (SA 2024 cA-1.4)</span></li>
-        <li><b><a href="/projets-de-loi/33-31-1">Projet de loi n° 33</a></b> — Loi sur la protection de la vie privée <span class="pr-meta">· Sanctionné le 2024-12-05 (SA 2024 cP-28.5)</span></li>
-        <li><b><a href="/projets-de-loi/32-31-1">Projet de loi n° 32</a></b> — Loi de 2024 modifiant diverses lois financières (no 2) <span class="pr-meta">· Sanctionné le 2024-12-05 (SA 2024 c15)</span></li>
-        <li><b><a href="/projets-de-loi/31-31-1">Projet de loi n° 31</a></b> — Loi de 2024 modifiant diverses lois en matière de justice <span class="pr-meta">· Sanctionné le 2024-12-05</span></li>
-        <li><b><a href="/projets-de-loi/30-31-1">Projet de loi n° 30</a></b> — Loi de 2024 modifiant diverses lois relevant de Service Alberta <span class="pr-meta">· Sanctionné le 2024-12-05 (SA 2024 c20)</span></li>
-        <li><b><a href="/projets-de-loi/29-31-1">Projet de loi n° 29</a></b> — Loi sur l'équité et la sécurité dans le sport <span class="pr-meta">· Sanctionné le 2024-12-05 (SA 2024 cF-2.5)</span></li>
-        <li><b><a href="/projets-de-loi/28-31-1">Projet de loi n° 28</a></b> — Loi de 2024 modifiant la Loi sur l'inspection des viandes <span class="pr-meta">· Sanctionné le 2024-12-05 (SA 2024 c18)</span></li>
-        <li><b><a href="/projets-de-loi/27-31-1">Projet de loi n° 27</a></b> — Loi de 2024 modifiant la Loi sur l'éducation <span class="pr-meta">· Sanctionné le 2024-12-05 (SA 2024 c14)</span></li>
-        <li><b><a href="/projets-de-loi/26-31-1">Projet de loi n° 26</a></b> — Loi de 2024 modifiant diverses lois sur la santé (no 2) <span class="pr-meta">· Sanctionné le 2024-12-05 (SA 2024 c16)</span></li>
-        <li><b><a href="/projets-de-loi/25-31-1">Projet de loi n° 25</a></b> — Loi de 2024 modifiant la Loi sur l'apprentissage et la garde des jeunes enfants <span class="pr-meta">· Sanctionné le 2024-12-05 (SA 2024 c13)</span></li>
-        <li><b><a href="/projets-de-loi/24-31-1">Projet de loi n° 24</a></b> — Loi de 2024 modifiant la Déclaration des droits de l'Alberta <span class="pr-meta">· Sanctionné le 2024-12-05 (SA 2024 c12)</span></li>
-        <li><b><a href="/projets-de-loi/210-31-1">Projet de loi n° 210</a></b> — Loi de 2024 modifiant la Loi sur les normes d'emploi (protection des pourboires des travailleurs) <span class="pr-meta">· Rejeté le 2025-04-28</span></li>
-        <li><b><a href="/projets-de-loi/213-31-1">Projet de loi n° 213</a></b> — Loi sur les normes de prestation des soins contre le cancer <span class="pr-meta">· Mort au Feuilleton à la fin de la session 1, dernière activité le 2024-12-03</span></li>
-        <li><b><a href="/projets-de-loi/215-31-1">Projet de loi n° 215</a></b> — Loi interdisant la propriété de terres agricoles (régimes de pension et sociétés de fiducie) <span class="pr-meta">· Mort au Feuilleton à la fin de la session 1, dernière activité le 2024-11-28</span></li>
-        <li><b><a href="/projets-de-loi/209-31-1">Projet de loi n° 209</a></b> — Loi de mise en œuvre de la réconciliation <span class="pr-meta">· Rejeté le 2025-04-14</span></li>
-        <li><b><a href="/projets-de-loi/Pr4-31-1">Projet de loi n° Pr4</a></b> — Loi de 2024 modifiant la Loi sur l'École des arts de Rosebud <span class="pr-meta">· Sanctionné le 2024-05-30 (SA 2024 c23)</span></li>
-        <li><b><a href="/projets-de-loi/Pr3-31-1">Projet de loi n° Pr3</a></b> — Loi modifiant la Loi de 2024 sur le Providence Renewal Centre <span class="pr-meta">· Sanctionné le 2024-05-30 (SA 2024 c22)</span></li>
-        <li><b><a href="/projets-de-loi/Pr2-31-1">Projet de loi n° Pr2</a></b> — Community Foundation of Medicine Hat and Southeastern Alberta Amendment Act, 2024 <span class="pr-meta">· Sanctionné le 2024-05-30 (SA 2024 c21)</span></li>
-        <li><b><a href="/projets-de-loi/22-31-1">Projet de loi n° 22</a></b> — Loi de 2024 modifiant des lois concernant la santé <span class="pr-meta">· Sanctionné le 2024-05-30 (SA 2024 c10)</span></li>
-        <li><b><a href="/projets-de-loi/21-31-1">Projet de loi n° 21</a></b> — Loi de 2024 modifiant diverses lois en matière d'urgence <span class="pr-meta">· Sanctionné le 2024-05-30 (SA 2024 c9)</span></li>
-        <li><b><a href="/projets-de-loi/20-31-1">Projet de loi n° 20</a></b> — Loi de 2024 modifiant diverses lois relatives aux affaires municipales <span class="pr-meta">· Sanctionné le 2024-05-30 (SA 2024 c11)</span></li>
-        <li><b><a href="/projets-de-loi/18-31-1">Projet de loi n° 18</a></b> — Loi sur les priorités provinciales <span class="pr-meta">· Sanctionné le 2024-05-30 (SA 2024 cP-35.5)</span></li>
-        <li><b><a href="/projets-de-loi/214-31-1">Projet de loi n° 214</a></b> — Loi sur la protection des contreforts est <span class="pr-meta">· Mort au Feuilleton à la fin de la session 1, dernière activité le 2024-05-29</span></li>
-        <li><b><a href="/projets-de-loi/212-31-1">Projet de loi n° 212</a></b> — Loi sur l'entente relative aux renseignements des donneurs d'organes et de tissus <span class="pr-meta">· Rejeté le 2025-05-12</span></li>
-        <li><b><a href="/projets-de-loi/211-31-1">Projet de loi n° 211</a></b> — Loi sur le Conseil consultatif sur les arts et l'économie créative <span class="pr-meta">· Rejeté le 2025-05-05</span></li>
-        <li><b><a href="/projets-de-loi/204-31-1">Projet de loi n° 204</a></b> — Loi de 2023 modifiant la Loi sur les municipalités (parcs urbains nationaux) <span class="pr-meta">· Sanctionné le 2024-05-16 (SA 2024 c5)</span></li>
-        <li><b><a href="/projets-de-loi/19-31-1">Projet de loi n° 19</a></b> — Loi de 2024 modifiant les lois sur l'abordabilité des services publics <span class="pr-meta">· Sanctionné le 2024-05-16 (SA 2024 c8)</span></li>
-        <li><b><a href="/projets-de-loi/17-31-1">Projet de loi n° 17</a></b> — Loi sur le Centre canadien d'excellence sur le rétablissement <span class="pr-meta">· Sanctionné le 2024-05-16 (SA 2024 cC-1.5)</span></li>
-        <li><b><a href="/projets-de-loi/16-31-1">Projet de loi n° 16</a></b> — Loi de 2024 modifiant diverses lois pour réduire la paperasserie <span class="pr-meta">· Sanctionné le 2024-05-16 (SA 2024 c7)</span></li>
-        <li><b><a href="/projets-de-loi/13-31-1">Projet de loi n° 13</a></b> — Loi sur la gouvernance des biens immobiliers <span class="pr-meta">· Sanctionné le 2024-05-16 (SA 2024 cR-5.3)</span></li>
-        <li><b><a href="/projets-de-loi/12-31-1">Projet de loi n° 12</a></b> — Loi de 2024 modifiant la Loi sur la protection du consommateur (baux viagers) <span class="pr-meta">· Sanctionné le 2024-05-16 (SA 2024 c3)</span></li>
-        <li><b><a href="/projets-de-loi/11-31-1">Projet de loi n° 11</a></b> — Loi de 2024 modifiant des lois sur la sécurité publique <span class="pr-meta">· Sanctionné le 2024-05-16 (SA 2024 c6)</span></li>
-        <li><b><a href="/projets-de-loi/10-31-1">Projet de loi n° 10</a></b> — Loi de 2024 modifiant diverses lois en matière financière <span class="pr-meta">· Sanctionné le 2024-05-16 (SA 2024 c4)</span></li>
-        <li><b><a href="/projets-de-loi/207-31-1">Projet de loi n° 207</a></b> — Loi de 2024 modifiant la Loi sur les métiers spécialisés et la formation en apprentissage (valorisation des travailleurs qualifiés) <span class="pr-meta">· Rejeté le 2024-05-13</span></li>
-        <li><b><a href="/projets-de-loi/208-31-1">Projet de loi n° 208</a></b> — Loi sur l'accès à l'évaluation psychoéducative <span class="pr-meta">· Rejeté le 2025-04-07</span></li>
-        <li><b><a href="/projets-de-loi/205-31-1">Projet de loi n° 205</a></b> — Loi de 2023 modifiant les lois sur le logement (sécurité du logement) <span class="pr-meta">· Rejeté le 2024-04-22</span></li>
-        <li><b><a href="/projets-de-loi/203-31-1">Projet de loi n° 203</a></b> — Loi sur le Comité consultatif sur les diplômes étrangers <span class="pr-meta">· Sanctionné le 2024-03-28 (SA 2024 cF-16.5)</span></li>
-        <li><b><a href="/projets-de-loi/15-31-1">Projet de loi n° 15</a></b> — Loi de 2024 sur l'affectation anticipée de crédits (crédits supplémentaires) <span class="pr-meta">· Sanctionné le 2024-03-28 (SA 2024 c2)</span></li>
-        <li><b><a href="/projets-de-loi/14-31-1">Projet de loi n° 14</a></b> — Loi de 2024 portant affectation de crédits <span class="pr-meta">· Sanctionné le 2024-03-28 (SA 2024 c1)</span></li>
-        <li><b><a href="/projets-de-loi/Pr1-31-1">Projet de loi n° Pr1</a></b> — Loi de 2023 modifiant la Loi sur le Collège St. Joseph <span class="pr-meta">· Sanctionné le 2023-12-07 (SA 2023 c14)</span></li>
-        <li><b><a href="/projets-de-loi/9-31-1">Projet de loi n° 9</a></b> — Miscellaneous Statutes Amendment Act, 2023 <span class="pr-meta">· Sanctionné le 2023-12-07 (SA 2023 c9)</span></li>
-        <li><b><a href="/projets-de-loi/8-31-1">Projet de loi n° 8</a></b> — Loi de 2023 modifiant des lois en matière de justice <span class="pr-meta">· Sanctionné le 2023-12-07 (SA 2023 c8)</span></li>
-        <li><b><a href="/projets-de-loi/7-31-1">Projet de loi n° 7</a></b> — Loi de 2023 modifiant la Loi sur les professions d'ingénieur et de géoscientifique <span class="pr-meta">· Sanctionné le 2023-12-07 (SA 2023 c7)</span></li>
-        <li><b><a href="/projets-de-loi/6-31-1">Projet de loi n° 6</a></b> — Loi de 2023 modifiant la Loi sur la santé publique <span class="pr-meta">· Sanctionné le 2023-12-07 (SA 2023 c11)</span></li>
-        <li><b><a href="/projets-de-loi/5-31-1">Projet de loi n° 5</a></b> — Loi de 2023 modifiant la Loi sur les employeurs du secteur public <span class="pr-meta">· Sanctionné le 2023-12-07 (SA 2023 c12)</span></li>
-        <li><b><a href="/projets-de-loi/4-31-1">Projet de loi n° 4</a></b> — Loi de 2023 modifiant diverses lois fiscales <span class="pr-meta">· Sanctionné le 2023-12-07 (SA 2023 c13)</span></li>
-        <li><b><a href="/projets-de-loi/3-31-1">Projet de loi n° 3</a></b> — Loi de 2023 modifiant la Loi sur le recouvrement des dommages liés aux opioïdes et des coûts des soins de santé <span class="pr-meta">· Sanctionné le 2023-12-07 (SA 2023 c10)</span></li>
-        <li><b><a href="/projets-de-loi/2-31-1">Projet de loi n° 2</a></b> — Loi sur la protection des pensions de l'Alberta <span class="pr-meta">· Sanctionné le 2023-12-07 (SA 2023 cA-29.5)</span></li>
-        <li><b><a href="/projets-de-loi/1-31-1">Projet de loi n° 1</a></b> — Loi de 2023 modifiant la Loi sur la protection des contribuables de l'Alberta <span class="pr-meta">· Sanctionné le 2023-12-07 (SA 2023 c6)</span></li>
-        <li><b><a href="/projets-de-loi/202-31-1">Projet de loi n° 202</a></b> — Loi de 2023 modifiant la Loi sur l'éducation (taille et composition des classes) <span class="pr-meta">· Rejeté le 2023-11-27</span></li>
-        <li><b><a href="/projets-de-loi/201-31-1">Projet de loi n° 201</a></b> — Loi de 2023 modifiant la Loi sur l'assurance-santé de l'Alberta (frais d'accès) <span class="pr-meta">· Mort au Feuilleton à la fin de la session 1, dernière activité le 2023-11-20</span></li>
+        <li><b><a href="/projets-de-loi/232-43-3">Projet de loi n° 232</a></b> — Loi sur la stratégie sur l'autisme <span class="pr-meta">· Devenu loi le 29 octobre 2026 (SM 2026, c. 57). Des amendements ont été adoptés avant l'adoption finale.</span></li>
+        <li><b><a href="/projets-de-loi/231-43-3">Projet de loi n° 231</a></b> — Loi sur le Mois du patrimoine autochtone (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· Devenu loi le 29 octobre 2026 (SM 2026, c. 56).</span></li>
+        <li><b><a href="/projets-de-loi/60-43-3">Projet de loi n° 60</a></b> — Loi de 2026 portant affectation principale et supplémentaire de crédits <span class="pr-meta">· Devenu loi le 29 octobre 2026 (SM 2026, c. 48).</span></li>
+        <li><b><a href="/projets-de-loi/58-43-3">Projet de loi n° 58</a></b> — Loi modifiant la Loi sur les délais de prescription (violence entre partenaires intimes) <span class="pr-meta">· Devenu loi le 29 octobre 2026 (SM 2026, c. 55).</span></li>
+        <li><b><a href="/projets-de-loi/56-43-3">Projet de loi n° 56</a></b> — Loi modifiant la Loi sur la réglementation des alcools, des jeux et du cannabis <span class="pr-meta">· Devenu loi le 29 octobre 2026 (SM 2026, c. 54).</span></li>
+        <li><b><a href="/projets-de-loi/55-43-3">Projet de loi n° 55</a></b> — Loi no 2 d'exécution du budget de 2026 et modifiant diverses dispositions législatives en matière de fiscalité <span class="pr-meta">· Devenu loi le 29 octobre 2026 (SM 2026, c. 53).</span></li>
+        <li><b><a href="/projets-de-loi/54-43-3">Projet de loi n° 54</a></b> — Loi modifiant la Loi sur la réglementation de l'usage du tabac et du cannabis et des produits servant à vapoter <span class="pr-meta">· Devenu loi le 29 octobre 2026 (SM 2026, c. 52).</span></li>
+        <li><b><a href="/projets-de-loi/47-43-3">Projet de loi n° 47</a></b> — Loi modifiant la Loi sur l'apprentissage et la reconnaissance professionnelle <span class="pr-meta">· Devenu loi le 29 octobre 2026 (SM 2026, c. 51).</span></li>
+        <li><b><a href="/projets-de-loi/21-43-3">Projet de loi n° 21</a></b> — Loi modifiant la Loi sur la qualité de l'eau potable <span class="pr-meta">· Devenu loi le 29 octobre 2026 (SM 2026, c. 50).</span></li>
+        <li><b><a href="/projets-de-loi/13-43-3">Projet de loi n° 13</a></b> — Loi modifiant la Loi sur la location à usage d'habitation <span class="pr-meta">· Devenu loi le 29 octobre 2026 (SM 2026, c. 49). Des amendements ont été adoptés avant l'adoption finale.</span></li>
+        <li><b><a href="/projets-de-loi/301-43-3">Projet de loi n° 301</a></b> — Loi modifiant la Loi constituant en corporation la « Westminster United Church Foundation » <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 47).</span></li>
+        <li><b><a href="/projets-de-loi/300-43-3">Projet de loi n° 300</a></b> — Loi modifiant la Loi sur la Fondation dénommée « The Winnipeg Foundation » <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 46). Des amendements ont été adoptés avant l'adoption finale.</span></li>
+        <li><b><a href="/projets-de-loi/234-43-3">Projet de loi n° 234</a></b> — Loi sur les architectes paysagistes <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 45).</span></li>
+        <li><b><a href="/projets-de-loi/53-43-3">Projet de loi n° 53</a></b> — Loi d'exécution du budget de 2026 et modifiant diverses dispositions législatives en matière de fiscalité <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 44).</span></li>
+        <li><b><a href="/projets-de-loi/51-43-3">Projet de loi n° 51</a></b> — Loi sur la gouvernance de l'intelligence artificielle et de la cybersécurité au sein du secteur public <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 43).</span></li>
+        <li><b><a href="/projets-de-loi/50-43-3">Projet de loi n° 50</a></b> — Loi modifiant la Loi sur les pharmacies, la Loi sur les professions de la santé réglementées et la Loi sur la santé publique <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 42).</span></li>
+        <li><b><a href="/projets-de-loi/49-43-3">Projet de loi n° 49</a></b> — Loi modifiant la Loi sur les pratiques commerciales <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 41).</span></li>
+        <li><b><a href="/projets-de-loi/48-43-3">Projet de loi n° 48</a></b> — Loi modifiant la Loi sur les biens réels et la Loi sur l'aménagement du territoire (biens-fonds cédés à des fins publiques) <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 40).</span></li>
+        <li><b><a href="/projets-de-loi/46-43-3">Projet de loi n° 46</a></b> — Loi modifiant la Loi sur les valeurs mobilières <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 39).</span></li>
+        <li><b><a href="/projets-de-loi/45-43-3">Projet de loi n° 45</a></b> — Loi sur le Yellowquill University College et modification de la Loi sur l'administration de l'enseignement postsecondaire <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 38). Des amendements ont été adoptés avant l'adoption finale.</span></li>
+        <li><b><a href="/projets-de-loi/44-43-3">Projet de loi n° 44</a></b> — Loi corrective de 2026 <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 37).</span></li>
+        <li><b><a href="/projets-de-loi/43-43-3">Projet de loi n° 43</a></b> — Loi modifiant le Code de la route et la Loi sur les conducteurs et les véhicules <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 36).</span></li>
+        <li><b><a href="/projets-de-loi/42-43-3">Projet de loi n° 42</a></b> — Loi modifiant diverses lois en matière de véhicules automobiles <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 35).</span></li>
+        <li><b><a href="/projets-de-loi/41-43-3">Projet de loi n° 41</a></b> — Loi sur la promotion de l'inclusion dans le sport amateur <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 34).</span></li>
+        <li><b><a href="/projets-de-loi/40-43-3">Projet de loi n° 40</a></b> — Loi modifiant la Loi électorale <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 33).</span></li>
+        <li><b><a href="/projets-de-loi/39-43-3">Projet de loi n° 39</a></b> — Loi modifiant la Loi sur l'Hydro-Manitoba et la Loi sur l'administration des impôts et des taxes et divers impôts et taxes <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 32).</span></li>
+        <li><b><a href="/projets-de-loi/38-43-3">Projet de loi n° 38</a></b> — Loi modifiant la Loi sur les écoles publiques et la Loi sur l'Association des commissions scolaires du Manitoba <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 31). Des amendements ont été adoptés avant l'adoption finale.</span></li>
+        <li><b><a href="/projets-de-loi/37-43-3">Projet de loi n° 37</a></b> — Loi modifiant diverses lois en matière d'environnement <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 30).</span></li>
+        <li><b><a href="/projets-de-loi/36-43-3">Projet de loi n° 36</a></b> — Loi modifiant la Loi sur les services à l'enfant et à la famille <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 29).</span></li>
+        <li><b><a href="/projets-de-loi/35-43-3">Projet de loi n° 35</a></b> — Loi modifiant la Loi sur les centres d'apprentissage pour adultes <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 28).</span></li>
+        <li><b><a href="/projets-de-loi/34-43-3">Projet de loi n° 34</a></b> — Loi modifiant la Loi sur les subpoenas interprovinciaux <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 27).</span></li>
+        <li><b><a href="/projets-de-loi/33-43-3">Projet de loi n° 33</a></b> — Loi modifiant la Loi sur l'aménagement du territoire et la Charte de la ville de Winnipeg <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 26).</span></li>
+        <li><b><a href="/projets-de-loi/32-43-3">Projet de loi n° 32</a></b> — Loi visant à améliorer l'accès au dépistage du cancer du sein <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 25).</span></li>
+        <li><b><a href="/projets-de-loi/31-43-3">Projet de loi n° 31</a></b> — Loi modifiant le Code de la route <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 24).</span></li>
+        <li><b><a href="/projets-de-loi/30-43-3">Projet de loi n° 30</a></b> — Loi sur le Comité d'examen des décès causés par de la violence de la part d'un partenaire intime <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 23).</span></li>
+        <li><b><a href="/projets-de-loi/29-43-3">Projet de loi n° 29</a></b> — Loi modifiant la Loi sur l'Université de Winnipeg <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 22).</span></li>
+        <li><b><a href="/projets-de-loi/28-43-3">Projet de loi n° 28</a></b> — Loi modifiant la Loi sur la gouvernance et l'obligation redditionnelle au sein du système de santé (ratios infirmier-malade) <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 21).</span></li>
+        <li><b><a href="/projets-de-loi/27-43-3">Projet de loi n° 27</a></b> — Loi sur la déclaration de principes sur les soins de santé offerts aux patients et modification de la Loi sur la gouvernance et l'obligation redditionnelle au sein du système de santé <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 20).</span></li>
+        <li><b><a href="/projets-de-loi/26-43-3">Projet de loi n° 26</a></b> — Loi modifiant la Loi sur la gouvernance et l'obligation redditionnelle au sein du système de santé (fin de l'imposition d'heures supplémentaires aux infirmiers) <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 19).</span></li>
+        <li><b><a href="/projets-de-loi/23-43-3">Projet de loi n° 23</a></b> — Loi modifiant la Loi sur le protecteur des enfants et des jeunes <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 18).</span></li>
+        <li><b><a href="/projets-de-loi/20-43-3">Projet de loi n° 20</a></b> — Loi modifiant la Loi sur l'Hydro-Manitoba <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 17).</span></li>
+        <li><b><a href="/projets-de-loi/19-43-3">Projet de loi n° 19</a></b> — Loi modifiant la Loi sur le soin des animaux <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 16).</span></li>
+        <li><b><a href="/projets-de-loi/18-43-3">Projet de loi n° 18</a></b> — Loi modifiant la Loi sur la réduction du volume et de la production des déchets (renforcement de l'application de la Loi) <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 15).</span></li>
+        <li><b><a href="/projets-de-loi/17-43-3">Projet de loi n° 17</a></b> — Loi modifiant la Loi sur le registre des mauvais traitements infligés aux adultes <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 14).</span></li>
+        <li><b><a href="/projets-de-loi/16-43-3">Projet de loi n° 16</a></b> — Loi modifiant la Loi sur la santé mentale <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 13).</span></li>
+        <li><b><a href="/projets-de-loi/15-43-3">Projet de loi n° 15</a></b> — Loi modifiant la Loi sur la protection du consommateur <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 12).</span></li>
+        <li><b><a href="/projets-de-loi/14-43-3">Projet de loi n° 14</a></b> — Loi modifiant la Loi sur les divulgations faites dans l'intérêt public (protection des divulgateurs d'actes répréhensibles) <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 11).</span></li>
+        <li><b><a href="/projets-de-loi/11-43-3">Projet de loi n° 11</a></b> — Loi modifiant le Code des normes d'emploi (notes du médecin en cas d'absence d'un employé) <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 10). Des amendements ont été adoptés avant l'adoption finale.</span></li>
+        <li><b><a href="/projets-de-loi/10-43-3">Projet de loi n° 10</a></b> — Loi modifiant le Code des normes d'emploi (congé d'attachement en cas d'adoption ou de recours à la gestation pour autrui) <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 9).</span></li>
+        <li><b><a href="/projets-de-loi/9-43-3">Projet de loi n° 9</a></b> — Loi sur la réglementation des armes de rue <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 8).</span></li>
+        <li><b><a href="/projets-de-loi/8-43-3">Projet de loi n° 8</a></b> — Loi modifiant la Loi sur la réglementation des armes à lame longue <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 7).</span></li>
+        <li><b><a href="/projets-de-loi/6-43-3">Projet de loi n° 6</a></b> — Loi sur la reconnaissance des langues des signes <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 6). Des amendements ont été adoptés avant l'adoption finale.</span></li>
+        <li><b><a href="/projets-de-loi/5-43-3">Projet de loi n° 5</a></b> — Loi modifiant la Loi sur l'accessibilité pour les Manitobains et la Loi sur les journées, les semaines et les mois commémoratifs (Semaine de sensibilisation à l'accessibilité) <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 5). Des amendements ont été adoptés avant l'adoption finale.</span></li>
+        <li><b><a href="/projets-de-loi/4-43-3">Projet de loi n° 4</a></b> — Loi modifiant la Loi sur les questions constitutionnelles <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 4).</span></li>
+        <li><b><a href="/projets-de-loi/3-43-3">Projet de loi n° 3</a></b> — Loi modifiant la Loi sur la Société d'assurance publique du Manitoba <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 3).</span></li>
+        <li><b><a href="/projets-de-loi/2-43-3">Projet de loi n° 2</a></b> — Loi modifiant la Loi sur la distribution non consensuelle des images intimes <span class="pr-meta">· Devenu loi le 1er juin 2026 (SM 2026, c. 2). Des amendements ont été adoptés avant l'adoption finale.</span></li>
+        <li><b><a href="/projets-de-loi/52-43-3">Projet de loi n° 52</a></b> — Loi de 2026 portant affectation anticipée de crédits <span class="pr-meta">· Devenu loi le 25 mars 2026 (SM 2026, c. 1).</span></li>
+        <li><b><a href="/projets-de-loi/234-43-2">Projet de loi n° 234</a></b> — Loi sur le Mois de la fierté (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· Devenu loi le 6 novembre 2025 (SM 2025, c. 54).</span></li>
+        <li><b><a href="/projets-de-loi/225-43-2">Projet de loi n° 225</a></b> — Loi modifiant la Loi sur les écoles publiques (dépistage systématique des troubles d'apprentissage) <span class="pr-meta">· Devenu loi le 6 novembre 2025 (SM 2025, c. 53). Des amendements ont été adoptés avant l'adoption finale.</span></li>
+        <li><b><a href="/projets-de-loi/210-43-2">Projet de loi n° 210</a></b> — Loi sur la Journée des anciens combattants autochtones (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· Devenu loi le 6 novembre 2025 (SM 2025, c. 52).</span></li>
+        <li><b><a href="/projets-de-loi/208-43-2">Projet de loi n° 208</a></b> — Loi sur le Mois de la petite entreprise au Manitoba (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· Devenu loi le 6 novembre 2025 (SM 2025, c. 51).</span></li>
+        <li><b><a href="/projets-de-loi/52-43-2">Projet de loi n° 52</a></b> — Loi de 2025 portant affectation de crédits <span class="pr-meta">· Devenu loi le 6 novembre 2025 (SM 2025, c. 42).</span></li>
+        <li><b><a href="/projets-de-loi/51-43-2">Projet de loi n° 51</a></b> — Loi no 2 d'exécution du budget de 2025 et modifiant diverses dispositions législatives en matière de fiscalité <span class="pr-meta">· Devenu loi le 6 novembre 2025 (SM 2025, c. 50).</span></li>
+        <li><b><a href="/projets-de-loi/48-43-2">Projet de loi n° 48</a></b> — Loi sur la détention des personnes agissant sous l'influence d'une substance intoxicante aux fins de protection et de prestation de soins <span class="pr-meta">· Devenu loi le 6 novembre 2025 (SM 2025, c. 49).</span></li>
+        <li><b><a href="/projets-de-loi/46-43-2">Projet de loi n° 46</a></b> — Loi d'exécution du budget de 2025 et modifiant diverses dispositions législatives en matière de fiscalité <span class="pr-meta">· Devenu loi le 6 novembre 2025 (SM 2025, c. 48).</span></li>
+        <li><b><a href="/projets-de-loi/40-43-2">Projet de loi n° 40</a></b> — Loi sur les activités scolaires soulignant notamment l'« Ô Canada » et la reconnaissance des territoires et des traités (modification de la Loi sur l'administration scolaire et de la Loi sur les écoles publiques) <span class="pr-meta">· Devenu loi le 6 novembre 2025 (SM 2025, c. 47). Des amendements ont été adoptés avant l'adoption finale.</span></li>
+        <li><b><a href="/projets-de-loi/30-43-2">Projet de loi n° 30</a></b> — Loi modifiant la Loi sur le financement des élections et la Loi électorale <span class="pr-meta">· Devenu loi le 6 novembre 2025 (SM 2025, c. 46).</span></li>
+        <li><b><a href="/projets-de-loi/23-43-2">Projet de loi n° 23</a></b> — Loi visant à défendre l'expression sur des questions d'intérêt public <span class="pr-meta">· Devenu loi le 6 novembre 2025 (SM 2025, c. 45). Des amendements ont été adoptés avant l'adoption finale.</span></li>
+        <li><b><a href="/projets-de-loi/12-43-2">Projet de loi n° 12</a></b> — Loi modifiant la Loi sur la Société d'habitation et de rénovation <span class="pr-meta">· Devenu loi le 6 novembre 2025 (SM 2025, c. 44).</span></li>
+        <li><b><a href="/projets-de-loi/8-43-2">Projet de loi n° 8</a></b> — Loi modifiant la Loi sur la réglementation des alcools, des jeux et du cannabis <span class="pr-meta">· Devenu loi le 6 novembre 2025 (SM 2025, c. 43).</span></li>
+        <li><b><a href="/projets-de-loi/232-43-2">Projet de loi n° 232</a></b> — Loi sur la Journée de commémoration des victimes de conducteurs aux facultés affaiblies (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 41).</span></li>
+        <li><b><a href="/projets-de-loi/47-43-2">Projet de loi n° 47</a></b> — Loi sur le commerce équitable au Canada (reconnaissance mutuelle en matière de commerce intérieur) et modification de la Loi sur les journées, les semaines et les mois commémoratifs (Journée « Achetons manitobain, achetons canadien ») <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 40).</span></li>
+        <li><b><a href="/projets-de-loi/44-43-2">Projet de loi n° 44</a></b> — Loi sur le Cercle des matriarches et modification de la Loi sur les journées, les semaines et les mois commémoratifs (Journée de la jupe à rubans) <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 39).</span></li>
+        <li><b><a href="/projets-de-loi/43-43-2">Projet de loi n° 43</a></b> — Loi modifiant le Code des droits de la personne <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 38).</span></li>
+        <li><b><a href="/projets-de-loi/42-43-2">Projet de loi n° 42</a></b> — Loi sur l'achat au Canada (modification de la Loi sur les achats du gouvernement) <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 37).</span></li>
+        <li><b><a href="/projets-de-loi/41-43-2">Projet de loi n° 41</a></b> — Loi modifiant la Loi sur la présentation de rapports concernant les mesures de soutien destinées aux enfants survivants d'agression sexuelle (professionnels de la santé formés et trousses médicolégales) <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 36).</span></li>
+        <li><b><a href="/projets-de-loi/39-43-2">Projet de loi n° 39</a></b> — Loi modifiant la Loi sur les écoles publiques (financement des campagnes électorales pour les élections scolaires) <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 35).</span></li>
+        <li><b><a href="/projets-de-loi/38-43-2">Projet de loi n° 38</a></b> — Loi modifiant le Code de la route (mesures de sécurité routière) <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 34).</span></li>
+        <li><b><a href="/projets-de-loi/37-43-2">Projet de loi n° 37</a></b> — Loi sur l'Autorité des services financiers du Manitoba et modifiant diverses autres lois <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 33).</span></li>
+        <li><b><a href="/projets-de-loi/36-43-2">Projet de loi n° 36</a></b> — Loi modifiant la Loi sur les conducteurs et les véhicules et le Code de la route <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 32).</span></li>
+        <li><b><a href="/projets-de-loi/35-43-2">Projet de loi n° 35</a></b> — Loi modifiant la Loi sur la Société d'assurance publique du Manitoba <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 31).</span></li>
+        <li><b><a href="/projets-de-loi/34-43-2">Projet de loi n° 34</a></b> — Loi modifiant le Code de la route (réglementation des transporteurs routiers) <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 30).</span></li>
+        <li><b><a href="/projets-de-loi/33-43-2">Projet de loi n° 33</a></b> — Loi modifiant la Loi sur la santé publique <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 29).</span></li>
+        <li><b><a href="/projets-de-loi/32-43-2">Projet de loi n° 32</a></b> — Loi modifiant la Loi sur la location à usage d'habitation (mesures concernant les activités illégales) <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 28).</span></li>
+        <li><b><a href="/projets-de-loi/31-43-2">Projet de loi n° 31</a></b> — Loi sur les instruments de contrôle de biens-fonds visant des épiceries et des supermarchés (modification de diverses lois) <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 27).</span></li>
+        <li><b><a href="/projets-de-loi/29-43-2">Projet de loi n° 29</a></b> — Loi modifiant la Loi sur la sécurité et l'hygiène du travail <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 26).</span></li>
+        <li><b><a href="/projets-de-loi/28-43-2">Projet de loi n° 28</a></b> — Loi modifiant la Loi sur l'Hydro-Manitoba <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 25).</span></li>
+        <li><b><a href="/projets-de-loi/27-43-2">Projet de loi n° 27</a></b> — Loi modifiant la Loi de l'impôt sur le revenu <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 24).</span></li>
+        <li><b><a href="/projets-de-loi/26-43-2">Projet de loi n° 26</a></b> — Loi modifiant la Loi sur les statistiques de l'état civil <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 23).</span></li>
+        <li><b><a href="/projets-de-loi/25-43-2">Projet de loi n° 25</a></b> — Loi sur la transparence et la responsabilité en matière de partenariats public-privé <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 22). Des amendements ont été adoptés avant l'adoption finale.</span></li>
+        <li><b><a href="/projets-de-loi/24-43-2">Projet de loi n° 24</a></b> — Loi modifiant la Loi sur les accidents du travail <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 21). Des amendements ont été adoptés avant l'adoption finale.</span></li>
+        <li><b><a href="/projets-de-loi/22-43-2">Projet de loi n° 22</a></b> — Loi modifiant la Loi sur l'environnement et la Loi sur la réduction du volume et de la production des déchets <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 20).</span></li>
+        <li><b><a href="/projets-de-loi/21-43-2">Projet de loi n° 21</a></b> — Loi sur la protection des jeunes sportifs <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 19).</span></li>
+        <li><b><a href="/projets-de-loi/20-43-2">Projet de loi n° 20</a></b> — Loi modifiant la Loi sur la garde d'enfants et la Loi sur l'administration scolaire <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 18).</span></li>
+        <li><b><a href="/projets-de-loi/19-43-2">Projet de loi n° 19</a></b> — Loi modifiant la Loi sur les écoles publiques (milieu scolaire sûr) <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 17).</span></li>
+        <li><b><a href="/projets-de-loi/18-43-2">Projet de loi n° 18</a></b> — Loi modifiant la Loi sur les écoles publiques (enseignement en langue autochtone) <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 16).</span></li>
+        <li><b><a href="/projets-de-loi/17-43-2">Projet de loi n° 17</a></b> — Loi modifiant la Loi sur les écoles publiques (équité alimentaire pour un apprentissage durable) <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 15).</span></li>
+        <li><b><a href="/projets-de-loi/16-43-2">Projet de loi n° 16</a></b> — Loi modifiant la Loi sur les élections municipales et scolaires et la Loi sur les écoles publiques <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 14).</span></li>
+        <li><b><a href="/projets-de-loi/15-43-2">Projet de loi n° 15</a></b> — Loi modifiant la Loi sur les services immobiliers <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 13).</span></li>
+        <li><b><a href="/projets-de-loi/14-43-2">Projet de loi n° 14</a></b> — Loi modifiant la Loi sur les assurances <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 12).</span></li>
+        <li><b><a href="/projets-de-loi/13-43-2">Projet de loi n° 13</a></b> — Loi corrective de 2025 <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 11).</span></li>
+        <li><b><a href="/projets-de-loi/11-43-2">Projet de loi n° 11</a></b> — Loi modifiant la Loi sur le pétrole et le gaz naturel <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 10). Des amendements ont été adoptés avant l'adoption finale.</span></li>
+        <li><b><a href="/projets-de-loi/10-43-2">Projet de loi n° 10</a></b> — Loi no 2 modifiant la Loi sur la location à usage d'habitation <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 9).</span></li>
+        <li><b><a href="/projets-de-loi/9-43-2">Projet de loi n° 9</a></b> — Loi no 2 modifiant la Loi sur la réglementation des alcools, des jeux et du cannabis <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 8).</span></li>
+        <li><b><a href="/projets-de-loi/7-43-2">Projet de loi n° 7</a></b> — Loi modifiant la Loi sur les dons de tissus humains <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 7).</span></li>
+        <li><b><a href="/projets-de-loi/6-43-2">Projet de loi n° 6</a></b> — Loi modifiant la Loi sur les écoles publiques <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 6).</span></li>
+        <li><b><a href="/projets-de-loi/5-43-2">Projet de loi n° 5</a></b> — Loi modifiant le Code de la route (mesures en cas d'infractions de conduite avec facultés affaiblies) <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 5). Des amendements ont été adoptés avant l'adoption finale.</span></li>
+        <li><b><a href="/projets-de-loi/4-43-2">Projet de loi n° 4</a></b> — Loi modifiant la Loi sur l'aménagement du territoire <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 4).</span></li>
+        <li><b><a href="/projets-de-loi/3-43-2">Projet de loi n° 3</a></b> — Loi modifiant la Charte de la ville de Winnipeg et la Loi sur l'aménagement du territoire <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 3).</span></li>
+        <li><b><a href="/projets-de-loi/2-43-2">Projet de loi n° 2</a></b> — Loi modifiant la Loi sur la Cour provinciale <span class="pr-meta">· Devenu loi le 3 juin 2025 (SM 2025, c. 2).</span></li>
+        <li><b><a href="/projets-de-loi/45-43-2">Projet de loi n° 45</a></b> — Loi de 2025 portant affectation anticipée de crédits <span class="pr-meta">· Devenu loi le 25 mars 2025 (SM 2025, c. 1).</span></li>
+        <li><b><a href="/projets-de-loi/217-43-1">Projet de loi n° 217</a></b> — Loi sur la Semaine de sensibilisation à la santé mentale des hommes (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· Devenu loi le 7 novembre 2024 (SM 2024, c. 38).</span></li>
+        <li><b><a href="/projets-de-loi/43-43-1">Projet de loi n° 43</a></b> — Loi de 2024 portant affectation de crédits <span class="pr-meta">· Devenu loi le 7 novembre 2024 (SM 2024, c. 30).</span></li>
+        <li><b><a href="/projets-de-loi/39-43-1">Projet de loi n° 39</a></b> — Loi sur la réglementation des armes à lame longue <span class="pr-meta">· Devenu loi le 7 novembre 2024 (SM 2024, c. 37). Des amendements ont été adoptés avant l'adoption finale.</span></li>
+        <li><b><a href="/projets-de-loi/38-43-1">Projet de loi n° 38</a></b> — Loi concernant les services à l'enfant et à la famille (champ de compétence autochtone et autres modifications) <span class="pr-meta">· Devenu loi le 7 novembre 2024 (SM 2024, c. 36).</span></li>
+        <li><b><a href="/projets-de-loi/37-43-1">Projet de loi n° 37</a></b> — Loi d'exécution du budget de 2024 et modifiant diverses dispositions législatives en matière de fiscalité <span class="pr-meta">· Devenu loi le 7 novembre 2024 (SM 2024, c. 35). Des amendements ont été adoptés avant l'adoption finale.</span></li>
+        <li><b><a href="/projets-de-loi/21-43-1">Projet de loi n° 21</a></b> — Loi modifiant la Loi sur les écoles publiques <span class="pr-meta">· Devenu loi le 7 novembre 2024 (SM 2024, c. 34). Des amendements ont été adoptés avant l'adoption finale.</span></li>
+        <li><b><a href="/projets-de-loi/16-43-1">Projet de loi n° 16</a></b> — Loi sur la remise de rapports relativement à la responsabilisation en matière de réglementation et modification de la Loi sur les textes législatifs et réglementaires <span class="pr-meta">· Devenu loi le 7 novembre 2024 (SM 2024, c. 33).</span></li>
+        <li><b><a href="/projets-de-loi/9-43-1">Projet de loi n° 9</a></b> — Loi modifiant le Code des normes d'emploi <span class="pr-meta">· Devenu loi le 7 novembre 2024 (SM 2024, c. 32).</span></li>
+        <li><b><a href="/projets-de-loi/7-43-1">Projet de loi n° 7</a></b> — Loi abrogeant la Loi sur les projets de construction dans le secteur public (appels d'offres) <span class="pr-meta">· Devenu loi le 7 novembre 2024 (SM 2024, c. 31).</span></li>
+        <li><b><a href="/projets-de-loi/212-43-1">Projet de loi n° 212</a></b> — Loi sur le Mois du patrimoine asiatique (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 29).</span></li>
+        <li><b><a href="/projets-de-loi/211-43-1">Projet de loi n° 211</a></b> — Loi modifiant la Loi sur les conducteurs et les véhicules (plaques d'immatriculation des parcs du Manitoba) <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 28).</span></li>
+        <li><b><a href="/projets-de-loi/208-43-1">Projet de loi n° 208</a></b> — Loi sur la Journée de visibilité bispirituelle et transgenre (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 27).</span></li>
+        <li><b><a href="/projets-de-loi/207-43-1">Projet de loi n° 207</a></b> — Loi sur le Mois du patrimoine islamique (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 26).</span></li>
+        <li><b><a href="/projets-de-loi/202-43-1">Projet de loi n° 202</a></b> — Loi sur la Journée des fondations communautaires (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 25).</span></li>
+        <li><b><a href="/projets-de-loi/201-43-1">Projet de loi n° 201</a></b> — Loi modifiant la Loi sur les emblèmes du Manitoba (désignation de la pierre provinciale) <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 24).</span></li>
+        <li><b><a href="/projets-de-loi/36-43-1">Projet de loi n° 36</a></b> — Loi modifiant la Loi sur les professions de la santé réglementées <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 23).</span></li>
+        <li><b><a href="/projets-de-loi/34-43-1">Projet de loi n° 34</a></b> — Loi modifiant la Loi sur la réglementation des alcools, des jeux et du cannabis <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 22).</span></li>
+        <li><b><a href="/projets-de-loi/33-43-1">Projet de loi n° 33</a></b> — Loi no 3 modifiant la Loi sur le changement de nom <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 21).</span></li>
+        <li><b><a href="/projets-de-loi/31-43-1">Projet de loi n° 31</a></b> — Loi sur le stockage de carbone capté <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 20).</span></li>
+        <li><b><a href="/projets-de-loi/30-43-1">Projet de loi n° 30</a></b> — Loi sur les richesses inexpliquées (modification de la Loi sur la confiscation de biens obtenus ou utilisés criminellement et de la Loi sur les corporations) <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 19).</span></li>
+        <li><b><a href="/projets-de-loi/29-43-1">Projet de loi n° 29</a></b> — Loi modifiant la Loi sur le contrôle des gilets de protection balistique et des véhicules blindés <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 18).</span></li>
+        <li><b><a href="/projets-de-loi/24-43-1">Projet de loi n° 24</a></b> — Loi modifiant la Loi sur la protection des images intimes (distribution de fausses images intimes) <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 17).</span></li>
+        <li><b><a href="/projets-de-loi/23-43-1">Projet de loi n° 23</a></b> — Loi no 2 modifiant la Loi sur le changement de nom <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 16).</span></li>
+        <li><b><a href="/projets-de-loi/22-43-1">Projet de loi n° 22</a></b> — Loi sur la Journée de la célébration de l'indépendance du Nigeria (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 15).</span></li>
+        <li><b><a href="/projets-de-loi/20-43-1">Projet de loi n° 20</a></b> — Loi modifiant le Code de la route <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 14).</span></li>
+        <li><b><a href="/projets-de-loi/19-43-1">Projet de loi n° 19</a></b> — Loi modifiant la Loi sur les conducteurs et les véhicules <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 13).</span></li>
+        <li><b><a href="/projets-de-loi/18-43-1">Projet de loi n° 18</a></b> — Loi modifiant la Loi sur la garde d'enfants <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 12).</span></li>
+        <li><b><a href="/projets-de-loi/17-43-1">Projet de loi n° 17</a></b> — Loi modifiant la Loi sur la sécurité et l'hygiène du travail <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 11).</span></li>
+        <li><b><a href="/projets-de-loi/15-43-1">Projet de loi n° 15</a></b> — Loi modifiant la Loi sur les caisses populaires et les credit unions <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 10).</span></li>
+        <li><b><a href="/projets-de-loi/14-43-1">Projet de loi n° 14</a></b> — Loi corrective de 2024 <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 9).</span></li>
+        <li><b><a href="/projets-de-loi/13-43-1">Projet de loi n° 13</a></b> — Loi modifiant la Loi sur les interventions médicales d'urgence et le transport pour personnes sur civière <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 8).</span></li>
+        <li><b><a href="/projets-de-loi/11-43-1">Projet de loi n° 11</a></b> — Loi modifiant la Loi sur les textes législatifs et réglementaires et la Loi d'interprétation <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 7).</span></li>
+        <li><b><a href="/projets-de-loi/10-43-1">Projet de loi n° 10</a></b> — Loi modifiant la Loi sur l'administration de l'enseignement postsecondaire <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 6). Des amendements ont été adoptés avant l'adoption finale.</span></li>
+        <li><b><a href="/projets-de-loi/8-43-1">Projet de loi n° 8</a></b> — Loi sur l'accès sécuritaire aux services d'interruption volontaire de grossesse <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 5).</span></li>
+        <li><b><a href="/projets-de-loi/6-43-1">Projet de loi n° 6</a></b> — Loi modifiant la Loi sur les allocations d'aide du Manitoba <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 4).</span></li>
+        <li><b><a href="/projets-de-loi/5-43-1">Projet de loi n° 5</a></b> — Loi sur l'alphabétisation des adultes <span class="pr-meta">· Devenu loi le 4 juin 2024 (SM 2024, c. 3).</span></li>
+        <li><b><a href="/projets-de-loi/200-43-1">Projet de loi n° 200</a></b> — Loi sur la Journée de reconnaissance des pompiers (Loi modifiant la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· Devenu loi le 24 avril 2024 (SM 2024, c. 2).</span></li>
+        <li><b><a href="/projets-de-loi/25-43-1">Projet de loi n° 25</a></b> — Loi de 2024 portant affectation anticipée de crédits <span class="pr-meta">· Devenu loi le 14 mars 2024 (SM 2024, c. 1).</span></li>
+        <li><b><a href="/projets-de-loi/4-43-1">Projet de loi n° 4</a></b> — Loi modifiant le Code des normes d'emploi et la Loi d'interprétation (Journée du chandail orange) <span class="pr-meta">· Devenu loi le 7 décembre 2023 (SM 2023, c. 50).</span></li>
+        <li><b><a href="/projets-de-loi/3-43-1">Projet de loi n° 3</a></b> — Loi modifiant la Loi de la taxe sur les carburants (période d'exonération de la taxe sur les carburants) <span class="pr-meta">· Devenu loi le 7 décembre 2023 (SM 2023, c. 49). Des amendements ont été adoptés avant l'adoption finale.</span></li>
+        <li><b><a href="/projets-de-loi/2-43-1">Projet de loi n° 2</a></b> — Loi sur Louis Riel <span class="pr-meta">· Devenu loi le 7 décembre 2023 (SM 2023, c. 48).</span></li>
+        <li><b><a href="/projets-de-loi/228-43-4">Projet de loi n° 228</a></b> — Loi sur la Journée de la Campagne Moose Hide (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/227-43-4">Projet de loi n° 227</a></b> — Loi sur le Mois de lutte contre les changements climatiques (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/226-43-4">Projet de loi n° 226</a></b> — Loi sur la Journée de la célébration de l'indépendance des Philippines (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/225-43-4">Projet de loi n° 225</a></b> — Loi modifiant le Code de la route (mesures en cas d'infractions de conduite avec facultés affaiblies) <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/224-43-4">Projet de loi n° 224</a></b> — Loi sur la Semaine des écoles catholiques (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/223-43-4">Projet de loi n° 223</a></b> — Loi sur la période de résidence donnant le droit de participer à des élections (modification de diverses lois) <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/222-43-4">Projet de loi n° 222</a></b> — Loi modifiant la Loi sur les élections municipales et scolaires <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/221-43-4">Projet de loi n° 221</a></b> — Loi modifiant la Loi sur la conservation de la faune <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/220-43-4">Projet de loi n° 220</a></b> — Loi modifiant la Loi sur la gouvernance et l'obligation redditionnelle au sein du système de santé (communication de renseignements en cas d'impossibilité de fournir des soins en temps opportun) <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/219-43-4">Projet de loi n° 219</a></b> — Loi sur la présentation de rapports concernant les temps d'attente pour la consultation de spécialistes <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/218-43-4">Projet de loi n° 218</a></b> — Loi modifiant le Code de la route (limites de vitesse sur les routes provinciales secondaires) <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/217-43-4">Projet de loi n° 217</a></b> — Loi modifiant le Code de la route (peines accrues en cas de dépassement d'autobus scolaire) <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/216-43-4">Projet de loi n° 216</a></b> — Loi sur les ceintures de sécurité dans les autobus scolaires <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/215-43-4">Projet de loi n° 215</a></b> — Loi modifiant la Loi sur la responsabilité financière et la protection des contribuables <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/214-43-4">Projet de loi n° 214</a></b> — Loi modifiant la Loi sur l'évaluation municipale <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/213-43-4">Projet de loi n° 213</a></b> — Loi modifiant la Loi sur les accidents du travail (distribution des fonds excédentaires) <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/212-43-4">Projet de loi n° 212</a></b> — Loi modifiant la Loi sur l'Hydro-Manitoba (ententes de facturation nette) <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/211-43-4">Projet de loi n° 211</a></b> — Loi modifiant la Loi de la taxe sur les ventes au détail (numéro d'identification d'agriculteur) <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/210-43-4">Projet de loi n° 210</a></b> — Loi modifiant la Loi sur les conducteurs et les véhicules (mention du statut d'ancien combattant sur les permis de conduire et les cartes d'identité) <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/209-43-4">Projet de loi n° 209</a></b> — Loi modifiant la Loi sur les bâtiments (avis sur le radon) <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/208-43-4">Projet de loi n° 208</a></b> — Loi modifiant la Loi sur les pharmacies <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/207-43-4">Projet de loi n° 207</a></b> — Loi sur le Mois du patrimoine chrétien (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/206-43-4">Projet de loi n° 206</a></b> — Loi sur la Semaine de sensibilisation à la surdité et la Journée des langues des signes (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/205-43-4">Projet de loi n° 205</a></b> — Loi modifiant le Code de la route (mesures en cas de harcèlement criminel) <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/204-43-4">Projet de loi n° 204</a></b> — Loi sur les intrus criminels et modification de la Loi sur la responsabilité des occupants <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/201-43-4">Projet de loi n° 201</a></b> — Loi modifiant la Loi sur les conflits d'intérêts des députés et des ministres <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/200-43-4">Projet de loi n° 200</a></b> — Loi modifiant la Loi sur les personnes disparues (alerte indigo) <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/7-43-4">Projet de loi n° 7</a></b> — Loi modifiant la Loi sur les accidents du travail <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/6-43-4">Projet de loi n° 6</a></b> — Loi modifiant la Loi sur l'exploitation sexuelle d'enfants et la traite de personnes et la Loi sur la violence familiale et le harcèlement criminel <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/5-43-4">Projet de loi n° 5</a></b> — Loi modifiant la Loi sur la location à usage d’habitation <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/4-43-4">Projet de loi n° 4</a></b> — Loi modifiant la Loi sur la Société Recherche Manitoba <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/3-43-4">Projet de loi n° 3</a></b> — Loi modifiant la Loi sur les détectives privés et les gardiens de sécurité <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/2-43-4">Projet de loi n° 2</a></b> — Loi modifiant la Loi sur les animaux de ferme et leurs produits <span class="pr-meta">· Déposé pendant la session en cours. L'étape exacte n'est pas affichée ici : l'Assemblée ne publie l'état daté des projets de loi que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</span></li>
+        <li><b><a href="/projets-de-loi/1-43-4">Projet de loi n° 1</a></b> — Loi sur la prestation des serments d'entrée en fonction — PROJET DE LOI RÉGLEMENTAIRE (non imprimé) <span class="pr-meta">· Projet de loi de forme, déposé à l'ouverture de la session. L'Assemblée le classe « FORMAL BILL » : son texte n'est pas publié et il n'a pas reçu la sanction royale.</span></li>
+        <li><b><a href="/projets-de-loi/242-43-3">Projet de loi n° 242</a></b> — Loi modifiant la Loi sur les conducteurs et les véhicules (mention du statut d'ancien combattant sur les permis de conduire et les cartes d'identité) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/241-43-3">Projet de loi n° 241</a></b> — Loi modifiant la Loi sur les bâtiments (avis sur le radon) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/240-43-3">Projet de loi n° 240</a></b> — Loi modifiant la Loi sur les pharmacies <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/237-43-3">Projet de loi n° 237</a></b> — Loi modifiant la Loi sur les centres de réception des communications d'urgence pour le service 911 <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/236-43-3">Projet de loi n° 236</a></b> — Loi modifiant la Loi sur les écoles publiques (rapport sur l'absentéisme chronique) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/235-43-3">Projet de loi n° 235</a></b> — Loi modifiant la Loi sur la responsabilité financière et la protection des contribuables <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/233-43-3">Projet de loi n° 233</a></b> — Loi modifiant la Loi sur l'évaluation municipale <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/230-43-3">Projet de loi n° 230</a></b> — Loi sur la Journée de la Campagne Moose Hide (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/229-43-3">Projet de loi n° 229</a></b> — Loi sur le Mois du patrimoine chrétien (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/228-43-3">Projet de loi n° 228</a></b> — Loi modifiant la Loi sur les accidents du travail (distribution des fonds excédentaires) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/227-43-3">Projet de loi n° 227</a></b> — Loi modifiant le Code de la route (mesures en cas d'infractions de conduite avec facultés affaiblies) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/226-43-3">Projet de loi n° 226</a></b> — Loi sur la Semaine des écoles catholiques (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/225-43-3">Projet de loi n° 225</a></b> — Loi sur la Semaine de sensibilisation à la surdité et la Journée des langues des signes (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/224-43-3">Projet de loi n° 224</a></b> — Loi sur la période de résidence donnant le droit de participer à des élections (modification de diverses lois) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/223-43-3">Projet de loi n° 223</a></b> — Loi modifiant la Loi sur les élections municipales et scolaires <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/222-43-3">Projet de loi n° 222</a></b> — Loi modifiant le Code de la route (limites de vitesse sur les routes provinciales secondaires) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/221-43-3">Projet de loi n° 221</a></b> — Loi modifiant le Code de la route (peines accrues en cas de dépassement d'autobus scolaire) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/220-43-3">Projet de loi n° 220</a></b> — Loi sur les ceintures de sécurité dans les autobus scolaires <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/218-43-3">Projet de loi n° 218</a></b> — Loi sur le Mois de lutte contre les changements climatiques (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/217-43-3">Projet de loi n° 217</a></b> — Loi sur la Journée de la célébration de l'indépendance des Philippines (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/216-43-3">Projet de loi n° 216</a></b> — Loi modifiant la Loi électorale (jour du scrutin fixé à un samedi) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/215-43-3">Projet de loi n° 215</a></b> — Loi modifiant la Loi sur la conservation de la faune <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/214-43-3">Projet de loi n° 214</a></b> — Loi de 2025 modifiant la Loi sur le temps réglementaire <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/213-43-3">Projet de loi n° 213</a></b> — Loi sur l'abaissement du seuil d'admissibilité au dépistage systématique du cancer du sein <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/212-43-3">Projet de loi n° 212</a></b> — Loi modifiant le Code de la route (mesures en cas de harcèlement criminel) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/211-43-3">Projet de loi n° 211</a></b> — Loi sur la participation du public quant aux lois budgétaires <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/210-43-3">Projet de loi n° 210</a></b> — Loi sur les intrus criminels et modification de la Loi sur la responsabilité des occupants <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/209-43-3">Projet de loi n° 209</a></b> — Loi modifiant la Loi sur l'Hydro-Manitoba (ententes de facturation nette) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/208-43-3">Projet de loi n° 208</a></b> — Loi modifiant la Loi de la taxe sur les ventes au détail (numéro d'identification d'agriculteur) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/207-43-3">Projet de loi n° 207</a></b> — Loi modifiant la Loi sur la gouvernance et l'obligation redditionnelle au sein du système de santé (communication de renseignements en cas d'impossibilité de fournir des soins en temps opportun) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/206-43-3">Projet de loi n° 206</a></b> — Loi sur la présentation de rapports concernant les temps d'attente pour la consultation de spécialistes <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/205-43-3">Projet de loi n° 205</a></b> — Loi modifiant la Loi sur le contrôle du prix du lait <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/204-43-3">Projet de loi n° 204</a></b> — Loi sur la construction de logements résidentiels en temps opportun <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/203-43-3">Projet de loi n° 203</a></b> — Loi modifiant la Loi sur les services correctionnels <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/202-43-3">Projet de loi n° 202</a></b> — Loi modifiant la Loi sur la gestion des finances publiques <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/201-43-3">Projet de loi n° 201</a></b> — Loi modifiant le Code des normes d'emploi (droit d'accommodement pour observance religieuse) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/59-43-3">Projet de loi n° 59</a></b> — Loi no 2 modifiant la Loi sur la location à usage d’habitation <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/1-43-3">Projet de loi n° 1</a></b> — Loi sur la prestation des serments d'entrée en fonction — PROJET DE LOI RÉGLEMENTAIRE (non imprimé) <span class="pr-meta">· Projet de loi de forme, déposé à l'ouverture de la session. L'Assemblée le classe « FORMAL BILL » : son texte n'est pas publié et il n'a pas reçu la sanction royale.</span></li>
+        <li><b><a href="/projets-de-loi/300-43-2">Projet de loi n° 300</a></b> — Loi modifiant la Loi sur la Fondation dénommée « The Winnipeg Foundation » <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/236-43-2">Projet de loi n° 236</a></b> — Loi modifiant le Code de la route (mesures en cas de harcèlement criminel) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/233-43-2">Projet de loi n° 233</a></b> — Loi sur le Mois de sensibilisation à la maladie de Lyme et aux autres maladies transmises par les tiques (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/230-43-2">Projet de loi n° 230</a></b> — Loi sur la prévention du gaspillage alimentaire dans les épiceries <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/229-43-2">Projet de loi n° 229</a></b> — Loi modifiant le Code des droits de la personne (accords de confidentialité) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/228-43-2">Projet de loi n° 228</a></b> — Loi modifiant la Loi de la taxe sur les ventes au détail (numéro d'identification d'agriculteur) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/227-43-2">Projet de loi n° 227</a></b> — Loi sur le libre-échange et la mobilité au Canada <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/226-43-2">Projet de loi n° 226</a></b> — Loi modifiant la Loi sur la gouvernance et l'obligation redditionnelle au sein du système de santé (communication de renseignements en cas d'impossibilité de fournir des soins en temps opportun) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/224-43-2">Projet de loi n° 224</a></b> — Loi sur la participation du public quant à la loi budgétaire <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/223-43-2">Projet de loi n° 223</a></b> — Loi de 2025 modifiant la Loi sur le temps réglementaire <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/222-43-2">Projet de loi n° 222</a></b> — Loi sur les intrus criminels et modification de la Loi sur la responsabilité des occupants <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/221-43-2">Projet de loi n° 221</a></b> — Loi modifiant la Loi sur la conservation de la faune <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/220-43-2">Projet de loi n° 220</a></b> — Loi modifiant la Loi sur la confiscation de biens obtenus ou utilisés criminellement <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/219-43-2">Projet de loi n° 219</a></b> — Loi modifiant la Loi sur les services de police (intervention et signalement obligatoires en cas d'acte répréhensible commis par un autre agent de police) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/218-43-2">Projet de loi n° 218</a></b> — Loi sur le Mois de lutte contre les changements climatiques (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/217-43-2">Projet de loi n° 217</a></b> — Loi sur la présentation de rapports sur l'efficacité énergétique <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/216-43-2">Projet de loi n° 216</a></b> — Loi modifiant la Loi sur la gouvernance et l'obligation redditionnelle au sein du système de santé (plébiscites sur la fermeture permanente de salles d'urgence) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/215-43-2">Projet de loi n° 215</a></b> — Loi sur la présentation de rapports concernant les temps d'attente pour la consultation de spécialistes <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/214-43-2">Projet de loi n° 214</a></b> — Loi sur la parité et la diversité au sein des conseils d'administration <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/213-43-2">Projet de loi n° 213</a></b> — Loi modifiant le Code des normes d'emploi (accords de non-concurrence) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/212-43-2">Projet de loi n° 212</a></b> — Loi modifiant la Loi sur la location à usage d'habitation <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/211-43-2">Projet de loi n° 211</a></b> — Loi sur l'admissibilité des électeurs aux élections locales (modification de diverses lois) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/209-43-2">Projet de loi n° 209</a></b> — Loi sur la Journée de la célébration de l'indépendance des Philippines (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/207-43-2">Projet de loi n° 207</a></b> — Loi modifiant la Loi sur les écoles publiques (expérience des directeurs en enseignement) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/206-43-2">Projet de loi n° 206</a></b> — Loi sur la protection des propriétaires contre les offres d'achat non sollicitées <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/205-43-2">Projet de loi n° 205</a></b> — Loi sur la publication de rapports concernant les répercussions des mesures budgétaires <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/204-43-2">Projet de loi n° 204</a></b> — Loi modifiant le Code de la route (obligation de motiver tout ordre d'arrêt) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/203-43-2">Projet de loi n° 203</a></b> — Loi sur l'abaissement du seuil d'admissibilité au dépistage systématique du cancer du sein <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/202-43-2">Projet de loi n° 202</a></b> — Loi modifiant la Loi sur l'Hydro-Manitoba (ententes de facturation nette) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/201-43-2">Projet de loi n° 201</a></b> — Loi modifiant la Loi sur la réglementation des alcools, des jeux et du cannabis et la Loi sur la Société manitobaine des alcools et des loteries (vente au détail d'une gamme élargie de boissons alcoolisées) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/50-43-2">Projet de loi n° 50</a></b> — Loi modifiant la Loi sur les questions constitutionnelles <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/49-43-2">Projet de loi n° 49</a></b> — Loi no 2 modifiant la Loi sur la Société d'assurance publique du Manitoba <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/1-43-2">Projet de loi n° 1</a></b> — Loi sur la prestation des serments d'entrée en fonction — PROJET DE LOI RÉGLEMENTAIRE (non imprimé) <span class="pr-meta">· Projet de loi de forme, déposé à l'ouverture de la session. L'Assemblée le classe « FORMAL BILL » : son texte n'est pas publié et il n'a pas reçu la sanction royale.</span></li>
+        <li><b><a href="/projets-de-loi/300-43-1">Projet de loi n° 300</a></b> — Loi modifiant la Loi sur la Fondation dénommée « The Winnipeg Foundation » <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/223-43-1">Projet de loi n° 223</a></b> — Loi sur la Journée des anciens combattants autochtones (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/221-43-1">Projet de loi n° 221</a></b> — Loi sur l'abaissement du seuil d'admissibilité au dépistage systématique du cancer du sein <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/218-43-1">Projet de loi n° 218</a></b> — Loi sur la Journée de la célébration de l'indépendance des Philippines (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/216-43-1">Projet de loi n° 216</a></b> — Loi sur le Mois de la petite entreprise au Manitoba (modification de la Loi sur les journées, les semaines et les mois commémoratifs) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/214-43-1">Projet de loi n° 214</a></b> — Loi modifiant la Loi sur l'Hydro-Manitoba (ententes de facturation nette) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/213-43-1">Projet de loi n° 213</a></b> — Loi modifiant la Loi sur la réglementation des alcools, des jeux et du cannabis et la Loi sur la Société manitobaine des alcools et des loteries (vente au détail d'une gamme élargie de boissons alcoolisées) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/210-43-1">Projet de loi n° 210</a></b> — Loi sur la protection des propriétaires contre les offres d'achat non sollicitées <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/209-43-1">Projet de loi n° 209</a></b> — Loi modifiant la Loi sur la Cour provinciale (formation accrue des juges et des juges de paix judiciaires) <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/203-43-1">Projet de loi n° 203</a></b> — Loi modifiant la Loi sur la responsabilité des occupants <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/42-43-1">Projet de loi n° 42</a></b> — Loi modifiant la Loi sur l'aménagement du territoire <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/41-43-1">Projet de loi n° 41</a></b> — Loi modifiant la Loi sur la Cour provinciale <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/40-43-1">Projet de loi n° 40</a></b> — Loi modifiant la Charte de la ville de Winnipeg et la Loi sur l'aménagement du territoire <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/26-43-1">Projet de loi n° 26</a></b> — Loi modifiant la Loi sur la location à usage d'habitation <span class="pr-meta">· N'a pas abouti : la session a pris fin sans que ce projet soit sanctionné.</span></li>
+        <li><b><a href="/projets-de-loi/1-43-1">Projet de loi n° 1</a></b> — Loi sur la prestation des serments d'entrée en fonction — PROJET DE LOI RÉGLEMENTAIRE (non imprimé) <span class="pr-meta">· Projet de loi de forme, déposé à l'ouverture de la session. L'Assemblée le classe « FORMAL BILL » : son texte n'est pas publié et il n'a pas reçu la sanction royale.</span></li>
       </ul>
-      <p class="pr-note">Les 141 projets de loi, du plus récemment actif au plus ancien. Texte intégral de chacun : <a href="https://www.assembly.ab.ca/" rel="noopener">assembly.ab.ca</a>.<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript></p>
+      <p class="pr-note">Les 272 projets de loi, du plus récemment actif au plus ancien. Texte intégral de chacun : <a href="https://web2.gov.mb.ca/bills/" rel="noopener">web2.gov.mb.ca</a>.<noscript> Les filtres, la recherche et le détail de chaque fiche demandent JavaScript.</noscript></p>
     </div>
 
 
@@ -448,27 +570,16 @@ function goToFederal(evt){
   </section>
 
   <!-- MINISTRES & DÉPUTÉS -->
-  
+  <!-- La vue MINISTRES est retirée le 4 déc. 2026, avec celle des VOTES : le Conseil des
+       ministres, les député·e·s et les votes nominatifs du Manitoba ne sont publiés que sur
+       www.gov.mb.ca, qui nous interdit tout le site dans son robots.txt. Les deux sections
+       étaient encore là, invisibles mais pré-rendues dans ministres.html et votes.html.
+       Leur contenu est dans git (commit 0096667 et ses parents). -->
 
   <!-- PROJETS DE LOI -->
   
 
   <!-- VOTES -->
-  
-
-  <!-- L'ABONNEMENT FACULTATIF (retiré le 27 sept. 2026, remis le 21 oct. 2026). Le texte du site et
-       le suivi restent gratuits ; l'abonnement vend des outils en plus, aucun municipal. Chaque outil
-       porte son état : « Disponible » seulement s'il est réellement livré. La zone #abEtat (s'abonner,
-       gérer, annuler) est remplie par renderAbonnement (commun/dq.js) depuis /api/abonnement. -->
-  <!-- N.-B. (Martin, 7 nov. 2026) : vue de l'abonnement retirée pour l'instant (à reprendre de DossierQuébec). -->
-
-  <!-- REPRÉSENTEZ VOTRE VILLE (Martin, 9 novembre 2026). Jusqu'ici la pastille « Villes »
-       envoyait vers le formulaire de DossierQuébec, avec une liste de villes québécoises :
-       quelqu'un de Bathurst n'y trouvait rien. DossierAlberta a maintenant la sienne, avec les
-       quinze villes de la province et l'état de chacune, relevé le 8 novembre 2026.
-       Les textes vivent en double (.fr-txt / .en-txt) : c'est une page à part, qui ne sert
-       qu'ici, et scripts/build-en.js en tire la version anglaise. Le formulaire poste sur
-       /api/represente, qui envoie le tout par courriel. -->
   
 
   <!-- ARCHIVES (N.-B., Martin, 9 nov. 2026) : copiée de DQ. Les législatures terminées, une carte
@@ -520,9 +631,7 @@ function goToFederal(evt){
 <footer>
   <nav class="footer-nav" aria-label="Plan du site">
     <a href="/" data-i18n="nav.apercu">Aperçu</a>
-    <a href="/ministres" data-i18n="nav.ministres">Ministres</a>
     <a href="/projets-de-loi" data-i18n="nav.projets">Projets de loi</a>
-    <a href="/votes" data-i18n="nav.votes">Votes</a>
     <a href="/archives" data-i18n="nav.archives">Archives</a>
     <a href="/lexique" data-i18n="nav.lexique">Lexique</a>
     <a href="/sources" data-i18n="fil.bd">Mises à jour du site</a>
@@ -532,11 +641,11 @@ function goToFederal(evt){
     </span>
   </nav>
   <div class="footer-inner">
-  <span class="footer-left-line"><span id="footerLeft">Site non officiel — données publiques de l'Assemblée législative de l’Alberta ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
+  <span class="footer-left-line"><span id="footerLeft">Site non officiel — données publiques de l’Assemblée législative du Manitoba ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
   <span class="footer-right-group">
     <a class="footer-gh" href="/regles" data-i18n="footer.regles">Les règles</a>
     <!-- N.-B. (Martin, 7 nov. 2026) : abonnement, café, flux RSS des abonné·e·s et crédit Flaticon retirés pour l'instant. -->
-    <a class="footer-gh" href="https://github.com/GrandFFormat/dossieralberta" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a>
+    <a class="footer-gh" href="https://github.com/GrandFFormat/dossiermanitoba" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a>
   </span>
   </div>
 </footer>

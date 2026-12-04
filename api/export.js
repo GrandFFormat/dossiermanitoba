@@ -26,7 +26,7 @@ import { utilisateurDe, ligneAbonnement, estActive } from './_stripe.js';
 import { chargerConsultations, consultationsAVenir, memoiresDe } from './_consultations.js';
 import { indexOrganismes, chercherOrganismes, organisme, ORGANISMES_MAX, CLE_MAX } from './_organismes.js';
 
-const SITE = process.env.PUBLIC_SITE_URL || 'https://dossierquebec.ca';
+const SITE = process.env.PUBLIC_SITE_URL || 'https://dossiermanitoba.ca';
 const lire = async (chemin) => {
   const r = await fetch(`${SITE}${chemin}`);
   if (!r.ok) throw new Error(`${chemin} → ${r.status}`);
@@ -144,7 +144,7 @@ export default async function handler(req, res) {
     const fichier = await fabriquer(jeu, mois);
     const jour = mois;
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-    res.setHeader('Content-Disposition', `attachment; filename="dossierquebec-${jeu}-${jour}.csv"`);
+    res.setHeader('Content-Disposition', `attachment; filename="dossiermanitoba-${jeu}-${jour}.csv"`);
     res.setHeader('Cache-Control', 'no-store');
     return res.status(200).send(fichier);
   } catch (e) {

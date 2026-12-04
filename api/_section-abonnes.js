@@ -22,7 +22,7 @@ const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 
 const nomMois = (aaaamm) => { const [a, m] = aaaamm.split('-').map(Number); return `${MOIS[m - 1]} ${a}`; };
 const e = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const SITE = 'https://dossierquebec.ca';
+const SITE = 'https://dossiermanitoba.ca';
 const POLICE = "font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 const ENCRE = '#16191D';
 const GRIS = '#5B6470';
@@ -154,7 +154,7 @@ function entete(mois) {
     <td style="${POLICE};font-size:21px;font-weight:800;color:${ENCRE};padding:0 10px 0 0">Pour les abonné·e·s</td>
     <td style="${POLICE};font-size:12px;font-weight:700;color:${ENCRE};background:${OR};border-radius:999px;padding:3px 10px;white-space:nowrap">Abonné·e</td>
   </tr></table></td></tr>
-  ${phrase(`<span style="color:${GRIS}">Ce que ${e(nomMois(mois))} a apporté à l'Assemblée nationale, en chiffres et en liens. Source : Assemblée nationale du Québec.</span>`)}`;
+  ${phrase(`<span style="color:${GRIS}">Ce que ${e(nomMois(mois))} a apporté à l'Assemblée législative du Manitoba, en chiffres et en liens. Source : Assemblée législative du Manitoba.</span>`)}`;
 }
 // Un tableau autonome (pas une rangée) : il se glisse aussi bien dans une cellule que dans un div.
 const enveloppe = (contenu) => `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:660px;margin:8px 0 18px;text-align:left">${contenu}</table>`;

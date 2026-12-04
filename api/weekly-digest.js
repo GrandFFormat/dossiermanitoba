@@ -113,7 +113,7 @@ function billNote(r) {
     return `🔥 On a passé le <b>cap des 500</b> — on est rendu à <b>${fr(r.count)}</b> demandes. À ${fr(PETITION_THRESHOLD)}, on lance une pétition.`;
   }
   if (r.crossed === PETITION_THRESHOLD) {
-    return `🔥 <b>Cap des ${fr(PETITION_THRESHOLD)} franchi</b> — ${fr(r.count)} demandes ! On passe à l'action : démarche pour une <b>pétition</b> à l'Assemblée nationale.`;
+    return `🔥 <b>Cap des ${fr(PETITION_THRESHOLD)} franchi</b> — ${fr(r.count)} demandes ! On passe à l'action : démarche pour une <b>pétition</b> à l'Assemblée législative du Manitoba.`;
   }
   if (r.crossed) {
     return `🔥 <b>Cap des ${fr(r.crossed)} franchi</b> — ${fr(r.count)} demandes. La pression monte !`;
@@ -128,7 +128,7 @@ function digestHtml(reports, siteUrl, unsubUrl) {
   ).join('');
   return `
     <div style="font-family:Arial,sans-serif; max-width:560px; color:#16213E; line-height:1.5;">
-      <h2 style="font-size:18px;">DossierQuébec — des nouvelles de vos demandes</h2>
+      <h2 style="font-size:18px;">DossierManitoba — des nouvelles de vos demandes</h2>
       <p>Voici où en sont les projets de loi sur lesquels vous avez demandé une explication :</p>
       <ul style="padding-left:18px;">${rows}</ul>
       <p style="font-size:13px; color:#5C6270;">Vous recevez ce courriel parce que vous avez demandé des explications sur ces projets de loi.
@@ -164,7 +164,7 @@ export default async function handler(req, res) {
   try {
     // 1. Comptes actuels par projet + état des projets (CSV) + état de campagne.
     const counts = new Map(
-      (await supaFetch('/rest/v1/rpc/ab_flag_counts_all', { method: 'POST', body: {} }))
+      (await supaFetch('/rest/v1/rpc/mb_flag_counts_all', { method: 'POST', body: {} }))
         .map((r) => [Number(r.bill_id), Number(r.cnt)])
     );
     if (counts.size === 0) return res.status(200).json({ ok: true, emailsSent: 0, reason: 'no flags' });
@@ -172,7 +172,7 @@ export default async function handler(req, res) {
     const csv = await (await fetch(CSV_URL)).text();
     const billInfo = computeCurrentBills(parse(csv, { columns: true, skip_empty_lines: true }));
 
-    const campaignRows = await supaFetch('/rest/v1/ab_bill_campaign?select=bill_id,last_count,threshold,escalation_pending,terminal_notified');
+    const campaignRows = await supaFetch('/rest/v1/mb_bill_campaign?select=bill_id,last_count,threshold,escalation_pending,terminal_notified');
     const campaign = new Map(campaignRows.map((r) => [Number(r.bill_id), r]));
 
     // 2. Pour chaque projet flaggé : y a-t-il une « nouvelle » depuis le dernier digest ?
@@ -209,7 +209,7 @@ export default async function handler(req, res) {
       };
     });
     if (upsert.length) {
-      await supaFetch('/rest/v1/ab_bill_campaign?on_conflict=bill_id', {
+      await supaFetch('/rest/v1/mb_bill_campaign?on_conflict=bill_id', {
         method: 'POST',
         headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
         body: upsert,
@@ -220,7 +220,7 @@ export default async function handler(req, res) {
 
     // 4. Qui a demandé quoi (bill_flags) — seulement les projets avec une nouvelle.
     const newsIds = [...reportByBill.keys()];
-    const flags = await supaFetch(`/rest/v1/ab_bill_flags?select=user_id,bill_id&bill_id=in.(${newsIds.join(',')})`);
+    const flags = await supaFetch(`/rest/v1/mb_bill_flags?select=user_id,bill_id&bill_id=in.(${newsIds.join(',')})`);
     const userBills = new Map(); // user_id -> [billId]
     for (const f of flags) {
       if (!userBills.has(f.user_id)) userBills.set(f.user_id, []);
@@ -231,7 +231,7 @@ export default async function handler(req, res) {
     // 5. Désabonnées + courriels.
     const optedOut = new Set((await supaFetch('/rest/v1/email_optout?select=user_id')).map((r) => r.user_id));
     const emailById = await getAllUserEmails();
-    const siteUrl = process.env.PUBLIC_SITE_URL || 'https://dossierquebec.ca';
+    const siteUrl = process.env.PUBLIC_SITE_URL || 'https://dossiermanitoba.ca';
 
     let sent = 0;
     for (const [uid, billIds] of userBills) {
@@ -241,7 +241,7 @@ export default async function handler(req, res) {
       const reports = billIds.map((id) => reportByBill.get(id)).filter(Boolean);
       if (reports.length === 0) continue;
       const unsubUrl = `${siteUrl}/api/unsubscribe?token=${encodeURIComponent(unsubscribeToken(uid))}`;
-      await sendEmail(email, 'DossierQuébec — des nouvelles de vos demandes', digestHtml(reports, siteUrl, unsubUrl));
+      await sendEmail(email, 'DossierManitoba — des nouvelles de vos demandes', digestHtml(reports, siteUrl, unsubUrl));
       sent++;
     }
 
