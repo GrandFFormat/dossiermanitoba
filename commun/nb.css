@@ -544,7 +544,7 @@ html[data-theme="dark"] .hero-h1 .hero-sujet{color:#8fa2ff;}
 
 /* Le sombre : le rouge du drapeau passe sous le seuil de lecture sur le bleu nuit, on prend
    sa version claire pour les petits textes (numéros d'onglet)  */
-html[data-theme="dark"] nav.tabs a .n{color:#8fa2ff;}
+html[data-theme="dark"] nav.tabs a .n{color:var(--nb-rouge-encre);}
 html[data-theme="dark"] .hero-h1-md, html[data-theme="dark"] .section-head{border-bottom-color:var(--gold);}
 
 /* dq.css fait défiler la barre d'onglets à l'horizontale ; la liste des villes, qui s'ouvre
@@ -1085,3 +1085,29 @@ html.etroit .nb-ligne-etape{white-space:normal;}
    vide à sa droite — jusqu'à 270 px de vide sur une fenêtre de 638 px. Elle se cale à droite,
    comme elle le fait déjà sur l'en-tête à deux rangées des écrans plus larges. */
 @media (max-width:640px){ #dq-topbar .header-ctrls{margin-left:auto;} }
+
+/* ==========================================================================================
+   LE MENU DU TÉLÉPHONE : DES RANGÉES PLEINE LARGEUR (Martin, 4 déc. 2026)
+   Le panneau du hamburger prend tout l'écran, mais ses cinq liens gardaient la mise en page
+   de la barre d'onglets : hauts de 32 px et cliquables seulement sur la largeur du texte —
+   de 70 à 115 px dans un panneau de 375. À côté d'un lien, le doigt tombait dans le vide.
+   Chaque rangée prend maintenant toute la largeur et 44 px de haut, le minimum pour un pouce,
+   avec un filet entre elles pour qu'on voie où l'une finit. Portée au panneau OUVERT seulement
+   (nav.tabs.open), donc la barre d'onglets des grandes largeurs ne bouge pas.
+   ========================================================================================== */
+@media (max-width:640px){
+  /* dq.css centre les onglets de la barre avec justify-content:center. Le panneau du
+     téléphone, lui, est une COLONNE : la même ligne y centrait tout verticalement, et le
+     « Fermer » flottait au milieu de l'écran avec 310 px de vide au-dessus. */
+  #dq-topbar nav.tabs.open{justify-content:flex-start; gap:0; padding:16px 0 40px;}
+  nav.tabs.open a{
+    display:flex; align-items:center; width:100%; box-sizing:border-box;
+    min-height:44px; padding:11px 20px; font-size:16px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  nav.tabs.open a:first-of-type{border-top:1px solid var(--line-soft);}
+  nav.tabs.open a.active{background:var(--gold-soft); color:var(--gold);}
+  nav.tabs.open a .n{font-size:12px; margin-right:8px;}
+  /* « Fermer », au-dessus de la liste : une cible de 44 px elle aussi. */
+  nav.tabs.open .close-menu{width:100%; box-sizing:border-box; min-height:44px; align-items:center; justify-content:flex-end; padding:0 20px 8px;}
+}
