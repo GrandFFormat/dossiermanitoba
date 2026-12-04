@@ -956,3 +956,132 @@ html[lang="en"] .nb-boite.promo-accueil::after{top:-10px; right:-10px; width:92p
   -webkit-mask:none; mask:none; background:var(--nb-ecu) center / contain no-repeat;}
 @media (max-width:900px){ html[lang="en"] #view-apercu .hero-h1{padding-bottom:96px;}
   html[lang="en"] #view-apercu .hero-h1::after{width:70px; height:84px; right:16px; bottom:10px;} }
+
+/* ==========================================================================================
+   4 DÉCEMBRE 2026 — CE QUI BOUGEAIT SELON LA LARGEUR (audit de Clara, demandé par Martin).
+   Tout a été mesuré dans un vrai navigateur, de 300 à 1920 px, au pas de 1 px autour des
+   seuils (340, 375, 420, 641, 780, 901 et le passage à une rangée), en français comme en
+   anglais, en clair
+   et en sombre, et au bouton A+ à 80, 100, 120 et 150 %.
+   Rien ici ne change une couleur ni un texte.
+   ========================================================================================== */
+
+/* 1. LE TITRE DE L'AFFICHE SE FAISAIT TRANCHER AU ZOOM A+.
+   Sa taille était clamp(38px, 5vw, 64px). L'unité vw mesure la FENÊTRE, qui ne rétrécit pas
+   quand A+ rapetisse la mise en page : à 120 % et plus, entre 1000 et 1440 px de fenêtre,
+   « L'ASSEMBLÉE » et « LÉGISLATIVE » étaient coupés net au bord de la colonne verte, que
+   overflow:hidden découpe. #view-apercu est déjà déclaré conteneur (container-type:inline-size),
+   alors cqw suit la largeur RÉELLEMENT disponible, zoom compris.
+   Sous 901 px, l'affiche prend toute la largeur et le titre n'a jamais été coupé, même à
+   150 % : on y laisse 5vw, pour que A+ continue d'y grossir le texte. Au-dessus de 901 px, la
+   colonne du titre vaut le tiers du conteneur moins 88 px de marges. Le coefficient redonne la
+   taille actuelle à 100 % : identique à partir de 1280 px, 3 % plus petit vers 1000 px, et plus
+   petit de 8 % à 901 px, où l'ancienne taille frôlait déjà le bord. */
+@media (min-width:901px){
+  #view-apercu .hero-h1{font-size:clamp(30px, calc(7.15cqw - 18.9px), 64px);}
+}
+
+/* 2. LA BANDE D'ÉTAT ÉLARGISSAIT LA PAGE EN FRANÇAIS SOUS 340 px.
+   « Le drapeau franco-manitobain ↗ » est en white-space:nowrap dans une rangée qui ne passe
+   pas à la ligne : de 300 à 339 px, la page gagnait jusqu'à 41 px de défilement horizontal.
+   L'anglais, plus court, passait au travers. La rangée passe à la ligne et le lien aussi. */
+#view-apercu .calendar-box.nb-etat{flex-wrap:wrap; row-gap:6px;}
+#view-apercu .calendar-box .hero-drapeau, #view-apercu .calendar-box > a{white-space:normal;}
+
+/* 3. LA RANGÉE DES ONGLETS SORTAIT DE LA PAGE.
+   Au-dessus de 640 px, les onglets ne défilent plus (voir plus haut : la liste des villes y
+   était coupée) — mais rien ne les faisait passer à la ligne non plus. Quand ils ne tenaient
+   pas sur leur rangée (fenêtre de 641 à 780 px au zoom 150 %), « Mon dossier » dépassait du
+   bord droit et toute la page gagnait une barre de défilement horizontale. Ils reviennent à
+   la ligne. Sur une rangée, commun/dq.js garantit déjà qu'ils tiennent : rien ne change. */
+@media (min-width:641px){ #dq-topbar nav.tabs{flex-wrap:wrap; row-gap:2px;} }
+
+/* 4. L'EN-TÊTE PASSAIT À TROIS RANGÉES ENTRE 641 ET 644 px.
+   À 641 px le menu du téléphone s'efface et l'en-tête passe à deux rangées, mais le logo et
+   les boutons réclamaient 589 px là où il n'en restait que 586 : les boutons tombaient sur
+   une rangée à eux, l'en-tête grimpait de 104 à 140 px puis redescendait à 645 px. Dans cette
+   plage l'en-tête est toujours sur deux rangées, et l'écart entre le logo et les boutons ne se
+   voit pas : une marge automatique pousse déjà les boutons au bord droit. On le met donc à
+   zéro — 12 px gagnés, il en manquait 3, et rien ne bouge à l'écran.
+   ⚠️ Cette règle ne doit JAMAIS dépendre de .entete-deux-rangees : commun/dq.js lit cet écart
+   pour décider du nombre de rangées, et la classe se serait mise à clignoter d'un pixel à
+   l'autre — essayé, l'en-tête sautait de 61 à 104 px à chaque pixel autour de 1100. */
+@media (min-width:641px) and (max-width:780px){ #dq-topbar header.top{column-gap:0;} }
+
+/* 5. LES BOUTONS DE PARTAGE DES PROJETS SIGNALÉS élargissaient la page eux aussi. Ils passaient
+   déjà à la ligne, mais seulement sous 480 px de FENÊTRE — pas au zoom A+, qui rétrécit la mise
+   en page sans toucher à la fenêtre. Ils passent à la ligne dès qu'ils ne tiennent pas. */
+.ch-share{flex-wrap:wrap;}
+
+/* 6. LES BOUTONS DE L'EN-TÊTE SUR TÉLÉPHONE : 44 px.
+   Même correctif que DossierQuébec le 4 décembre 2026. Les carrés du zoom faisaient 28 px, le
+   thème 30, Reddit et la main 26 : trop petits pour un pouce. Ils montent à 44 px.
+   Pourquoi à partir de 375 px et pas plus bas : à 44 px, les six contrôles plus leurs écarts
+   réclament 336 px, et un écran de 360 px n'en offre que 324 une fois les marges enlevées — la
+   rangée se cassait en deux et la barre collante passait de 115 à 181 px de haut. Sous 375 px,
+   on garde donc les contrôles compacts d'avant. */
+@media (min-width:375px) and (max-width:640px){
+  :root{--h-ctrl:44px;}
+  .header-ctrls{flex-wrap:wrap; justify-content:flex-end; gap:1px; max-width:100%;}
+  .header-ctrls > :is(.lien-reddit,.lien-benevoles){width:44px; height:44px;}
+  .font-size-ctrl{gap:0; padding:0;}
+  .font-size-ctrl button{width:44px; min-width:44px; height:44px; min-height:44px; padding:0;}
+  .font-size-ctrl #fontPct{line-height:44px;}
+  .theme-toggle{width:44px; height:44px;}
+  .lang-toggle{min-height:44px; height:44px; padding:0 4px;}
+  .hamburger{width:44px; height:44px;}
+  #dq-topbar .brand .maple-flip{min-width:44px; min-height:44px; display:inline-flex; align-items:center; justify-content:center;}
+}
+
+/* 7. FILET DE SÛRETÉ POUR LE TITRE DE L'AFFICHE.
+   Au-dessus de 901 px de fenêtre, la maquette passe à trois colonnes — mais c'est la FENÊTRE
+   qui déclenche ce passage, pas la place réellement disponible. À 150 %, une fenêtre de 910 px
+   n'offre plus que 105 px de colonne : aucune taille de titre ne peut y faire tenir
+   « LÉGISLATIVE ». Plutôt que de laisser overflow:hidden trancher le mot, on autorise la
+   coupure — elle ne se déclenche que lorsqu'un mot ne tient pas seul sur sa ligne, donc
+   jamais aux tailles normales. */
+#view-apercu .hero-h1{overflow-wrap:break-word;}
+
+/* 8. LA LISTE DES VILLES SORTAIT DE LA PAGE À DROITE.
+   Elle s'alignait sur le bord GAUCHE de la pastille et ne revenait à droite que sous 480 px
+   de fenêtre : au zoom A+, la fenêtre reste large et la règle ne s'appliquait pas, si bien que
+   le panneau dépassait le bord droit entre 550 et 640 px à 150 %. La pastille vit à gauche de
+   l'en-tête : sur les fenêtres étroites, le panneau se cale sur son bord droit et reste dans la
+   page. Au-dessus de 700 px il garde son alignement d'origine, à gauche de la pastille. */
+@media (max-width:700px){ #dq-topbar .brand .villes-menu ul{left:auto; right:0;} }
+
+/* 9. LES LIENS DE LA LISTE DES VILLES sur téléphone : 44 px eux aussi. */
+@media (max-width:640px){
+  #dq-topbar .villes-menu ul a{display:flex; align-items:center; min-height:44px;}
+}
+
+/* 10. TRÈS PETITE LARGEUR UTILE (téléphone au zoom A+ : un écran de 375 px à 150 % ne laisse
+   que 250 px à la mise en page). Les trois chiffres côte à côte réclamaient 291 px pour 200 :
+   le « 4 » des sessions sortait de l'écran et la page gagnait jusqu'à 137 px de défilement
+   horizontal. On les empile. La classe .etroit est posée par commun/dq.js d'après la largeur
+   RÉELLE, zoom compris : une media query, elle, ne verrait que la fenêtre. */
+html.etroit #view-apercu .stat-band{grid-template-columns:1fr; gap:10px;}
+html.etroit #view-apercu .stat-cell + .stat-cell{border-left:0; border-top:1px solid rgba(255,255,255,.35); padding-left:0; padding-top:12px;}
+
+/* 11. ET LA LISTE DES VILLES, à ces largeurs-là, ne peut plus s'aligner sur la pastille du tout :
+   elle est plus large que la place qui reste à sa gauche, et plus large que l'écran si elle part
+   vers la droite. Sous 420 px de largeur utile, elle descend donc sous la barre et se cale sur le
+   bord droit de la barre, pas sur la pastille. #dq-topbar est collant, donc il sert d'ancrage. */
+html.entete-etroite #dq-topbar .brand .villes-menu{position:static;}
+html.entete-etroite #dq-topbar .brand .villes-menu ul{top:calc(100% + 4px); left:auto; right:16px;}
+
+/* 12. LA PASTILLE D'ÉTAPE DES PROJETS DE LOI est en une seule ligne, insécable. En dessous de
+   360 px de largeur utile (un écran de 320 px au zoom A+, par exemple), « SANCTIONNÉ LE … » est
+   plus large que l'écran et élargissait la page. Elle passe à la ligne à ces largeurs-là. */
+html.etroit .nb-ligne-etape{white-space:normal;}
+
+/* 13. LES TITRES DES PROJETS DE LOI dans la liste de l'accueil. Les noms anglais sont longs
+   (« The Indigenous Heritage Month Act ») et, à très petite largeur utile, un seul mot
+   dépassait sa colonne et élargissait toute la page. La coupure ne se déclenche que lorsqu'un
+   mot ne tient pas seul sur sa ligne : rien ne change aux largeurs normales. */
+.nb-ligne-titre{min-width:0; overflow-wrap:break-word;}
+
+/* 14. SUR TÉLÉPHONE, LA RANGÉE DES BOUTONS tombait collée à gauche, sous le logo, avec un grand
+   vide à sa droite — jusqu'à 270 px de vide sur une fenêtre de 638 px. Elle se cale à droite,
+   comme elle le fait déjà sur l'en-tête à deux rangées des écrans plus larges. */
+@media (max-width:640px){ #dq-topbar .header-ctrls{margin-left:auto;} }
