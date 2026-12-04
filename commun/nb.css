@@ -36,16 +36,21 @@
 @font-face{font-family:'Barlow Condensed'; font-weight:600 900; font-style:normal; font-display:swap; src:url(/commun/polices/barlow-condensed-600.woff2) format('woff2');}
 
 /* ---------- 2. LA PALETTE ----------
-   ALBERTA (Martin, 3 déc. 2026) : le design du N.-B., couleurs changées seulement. Français =
-   drapeau franco-albertain (bleu #030e84, rose #ca3766) ; le rôle « jaune » prend l'or officiel
-   de l'Alberta (#feba35). Anglais (plus bas) = drapeau de l'Alberta : bleu officiel #0d3692 et or.
-   Le drapeau : le bleu porte, le rouge signale, le jaune appelle à l'action. Mêmes jetons
-   que dq.css, nouvelles valeurs ; --nb-* pour ce que DQ n'a pas. */
+   MANITOBA (Martin, 4 déc. 2026) : le design du N.-B., couleurs changées seulement. Chaque langue
+   prend son drapeau. FRANÇAIS = le drapeau franco-manitobain (Cyril Parent, 1980) : fond blanc,
+   vert #06622f pour la plante en « F », or #f7cd05 pour le blé, rouge #9b0010 pour la rivière
+   Rouge. ANGLAIS (plus bas) = le drapeau du Manitoba : le rouge #c8102e du champ et le bleu
+   #012169 de l'Union Jack. Les deux relevés dans les fichiers officiels de Wikimedia Commons,
+   dans le domaine public.
+   Les rôles ne changent pas : le jeton --nb-bleu PORTE (l'affiche, la marque), --nb-rouge SIGNALE,
+   --nb-jaune APPELLE À L'ACTION. Ils gardent leurs noms de couleur du N.-B. ; ici le « bleu » est
+   vert en français et rouge en anglais. Mêmes jetons que dq.css, nouvelles valeurs ;
+   --nb-* pour ce que DQ n'a pas. */
 :root{
-  --nb-bleu:#030e84;
-  --nb-bleu-fonce:#020a5e;
-  --nb-bleu-nuit:#01063f;
-  --nb-rouge:#2546c8;   /* Alberta FR : un 2e bleu, plus vif (Martin : « bleu blanc ») */
+  --nb-bleu:#06622f;        /* la plante du drapeau franco-manitobain */
+  --nb-bleu-fonce:#044a24;
+  --nb-bleu-nuit:#02331a;
+  --nb-rouge:#9b0010;   /* la bande rouge du drapeau : la rivière Rouge */
   /* Le rouge quand il sert d’ENCRE (un lien, un chiffre, un filet) et non de fond plein : les
      deux usages ne peuvent pas partager un jeton, puisqu’en thème sombre l’encre doit
      s’éclaircir et le fond rester profond. */
@@ -54,20 +59,24 @@
      replis #5B6570 et #fff, les mêmes dans les deux thèmes. */
   --muted:var(--slate);
   --bg:var(--card);
-  --nb-rouge-fonce:#1a2f95;
-  --nb-jaune:#ffffff;   /* Alberta FR : le blanc du drapeau */
-  --nb-surligne:#d6ddf8;   /* le surligneur et la sélection */
+  --nb-rouge-fonce:#74000c;
+  --nb-jaune:#f7cd05;   /* la bande jaune du drapeau : le blé */
+  --nb-surligne:#fdf0b0;   /* le surligneur et la sélection */
   --nb-filet:rgba(29,31,32,.16);
   --nb-titre:'Barlow Condensed', system-ui, sans-serif;
-  /* ALBERTA (Martin, 3 déc. 2026) : la fleur de lys du drapeau franco-albertain remplace l'étoile
-     acadienne ; la rose sauvage remplace les vagues du N.-B. en anglais. Fleur de lys et rose découpées dans le drapeau franco-albertain officiel ; Rocheuses : dessin maison. Anglais (Martin) : les Rocheuses. */
-  --nb-lys:url("/commun/lys-franco-albertain.png");   /* découpée dans le drapeau officiel (alberta.ca) */
-  --nb-roc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 100'%3E%3Cpath d='M0,35 40,12 75,24 90,35 155,5 200,26 220,37 252,25 262,27 277,37 317,20 360,30 L360,100 L0,100 Z' fill='%23fff' fill-opacity='.38'/%3E%3Cg fill='%23fff'%3E%3Cpolygon points='8,30 40,12 75,24 88,34 74,37 68,31 57,33 52,41 42,38 37,46 29,40 19,44 13,38'/%3E%3Cpolygon points='98,41 155,5 200,26 184,31 176,30 170,40 161,35 151,47 141,41 127,51 119,45 105,49'/%3E%3Cpolygon points='224,38 252,25 262,27 271,34 259,36 251,43 241,38'/%3E%3Cpolygon points='283,42 317,20 357,31 342,40 327,36 319,48 306,44 295,52'/%3E%3C/g%3E%3Cpath d='M0 66C70 50 130 52 190 68S310 72 360 54V100H0Z' fill='%23082566'/%3E%3C/svg%3E");
-  /* Français : la rose dans l'affiche, la fleur de lys dans la boîte et devant le nom (les 2 fleurs du drapeau). */
-  --nb-hero-symbole:none;   /* la rose en couleur : voir la fin du fichier */
-  --nb-hero-couleur:transparent;
-  --nb-boite-symbole:var(--nb-lys);
+  /* MANITOBA (Martin, 4 déc. 2026). Deux symboles, un par langue, tous deux découpés dans un
+     drapeau officiel — rien de dessiné à la main. Français : la plante en « F » du drapeau
+     franco-manitobain. Anglais : l'écu du drapeau du Manitoba, la croix de saint Georges au-dessus
+     du bison. --nb-plante sert de MASQUE (seule sa silhouette compte, la couleur vient du CSS) ;
+     --nb-ecu s'affiche en couleur, tel quel. */
+  --nb-plante:url("/commun/plante-franco-manitobaine.png");   /* drapeau franco-manitobain, Wikimedia Commons, domaine public */
+  --nb-ecu:url("/commun/ecu-manitoba.png");                   /* drapeau du Manitoba, Wikimedia Commons, domaine public */
+  /* Français : la plante partout — dans l'affiche, dans la boîte et devant le nom du site. */
+  --nb-hero-symbole:var(--nb-plante);
+  --nb-hero-couleur:#ffffff;
+  --nb-boite-symbole:var(--nb-plante);
   --nb-boite-couleur:#ffffff;
+  --nb-marque:var(--nb-plante);   /* la petite marque devant « DossierManitoba » */
 
   --ink:#1d1f20;
   --ink-2:#424244;
@@ -77,48 +86,50 @@
   --line:#1d1f20;
   --line-soft:#e1e1e4;
   --slate:#5d5d60;
-  --sur-clair:#01063f;   /* le texte sur le « jaune » (bleu pâle en français) : bleu nuit */
+  --sur-clair:#1d1f20;   /* le texte sur le « jaune » (l'or du blé) : l'encre, pas du blanc */
   --sur-fonce:#ffffff;
-  --gold:#030e84;
-  --gold-soft:#e7e8f6;
-  --gold-bg:#030e84;
-  --gold-hover:#020a5e;
-  --gold-pale:#b6b9e6;
-  --gold-paler:#e7e8f6;
-  --ink-bg:#01063f;
-  --yellow:#e3e8fb;
-  --green:#1f7a3f;
+  --gold:#06622f;
+  --gold-soft:#e2efe7;
+  --gold-bg:#06622f;
+  --gold-hover:#044a24;
+  --gold-pale:#a9cdb8;
+  --gold-paler:#e2efe7;
+  --ink-bg:#02331a;
+  --yellow:#fdf0b0;
+  /* « Devenu loi » et « N'a pas abouti » gardent leurs couleurs d'état. Le vert de l'état est
+     plus clair que le vert du drapeau qui porte le site : les deux ne se confondent pas. */
+  --green:#1b6c38;
   --green-soft:#d3ecdc;
-  --red:#ca3766;
-  --red-soft:#fbe6ee;
+  --red:#b3001b;
+  --red-soft:#f9e3e6;
   --shadow:0 1px 2px rgba(43,43,45,.14);
   --shadow-sm:0 1px 2px rgba(43,43,45,.14);
   --shadow-lg:0 3px 10px rgba(43,43,45,.16);
 }
 /* Le sombre du cahier : un bleu nuit, pas un gris. */
 html[data-theme="dark"]{
-  --nb-rouge-encre:#8fa2ff;
+  --nb-rouge-encre:#ff9aa6;
   --nb-filet:rgba(255,255,255,.18);
   --ink:#f1f1f3;
   --ink-2:#c9cbd1;
-  --paper:#060b2e;
-  --paper-2:#0a1038;
-  --card:#0f1645;
+  --paper:#05190d;
+  --paper-2:#082313;
+  --card:#0c3019;
   --line:#f1f1f3;
-  --line-soft:#1f2766;
-  --slate:#9a9ea8;
-  --gold:#aab3ff;
-  --gold-soft:#141c63;
-  --gold-bg:#030e84;
-  --gold-hover:#020a5e;
-  --gold-pale:#b6b9e6;
-  --gold-paler:#e7e8f6;
-  --ink-bg:#01063f;
-  --yellow:#e3e8fb;
+  --line-soft:#2a7246;
+  --slate:#9ba79f;
+  --gold:#7fd6a0;
+  --gold-soft:#0d3a21;
+  --gold-bg:#06622f;
+  --gold-hover:#044a24;
+  --gold-pale:#a9cdb8;
+  --gold-paler:#e2efe7;
+  --ink-bg:#02331a;
+  --yellow:#fdf0b0;
   --green:#5fcb8a;
   --green-soft:#123a26;
-  --red:#ff8fb3;
-  --red-soft:#4a1024;
+  --red:#ff9aa6;
+  --red-soft:#4a0a12;
   --shadow:0 1px 2px rgba(0,0,0,.5);
   --shadow-sm:0 1px 2px rgba(0,0,0,.5);
   --shadow-lg:0 3px 10px rgba(0,0,0,.6);
@@ -128,11 +139,11 @@ html[data-theme="dark"]{
 html[data-theme="dark"] .band-yellow{
   --ink:#1d1f20; --ink-2:#424244; --line:#1d1f20; --line-soft:#e1e1e4;
   --slate:#5d5d60; --card:#ffffff; --paper:#f2f2f3; --paper-2:#f8f8f9;
-  --gold:#030e84; --gold-soft:#e7e8f6;
-  --green:#1f7a3f; --green-soft:#d3ecdc; --red:#ca3766; --red-soft:#fbe6ee;
+  --gold:#06622f; --gold-soft:#e2efe7;
+  --green:#1b6c38; --green-soft:#d3ecdc; --red:#b3001b; --red-soft:#f9e3e6;
   --nb-filet:rgba(29,31,32,.16);
 }
-html[data-theme="dark"] .band-blue{ --slate:#c8cbee; --gold:#b6b9e6; }
+html[data-theme="dark"] .band-blue{ --slate:#c3dbcd; --gold:#a9cdb8; }
 
 /* ---------- 3. LES FILETS ---------- */
 /* ==== FILETS : début (généré par scripts/nb-filets.js, ne pas modifier à la main) ==== */
@@ -341,10 +352,10 @@ h1, h2, h3, .hero-h1, .section-head h2, .view h2, .stat-cell b{
 .brand-text .brand-title{font-family:var(--nb-titre); font-weight:600; font-size:22px; letter-spacing:.02em; text-transform:none; white-space:nowrap;}
 .brand-blue{color:var(--nb-rouge-encre);}
 html[data-theme="dark"] .brand-blue{color:#8fa2ff;}
-/* La fleur de lys dorée devant le nom (Alberta, 3 déc. 2026 ; avant, l'étoile du N.-B.), à la place de la feuille d'érable de DQ (Martin,
+/* La plante du drapeau franco-manitobain devant le nom (Martin, 4 déc. 2026), à la place de la feuille d'érable de DQ (Martin,
    7 nov. 2026). Décor seulement. La feuille d'érable reste après le nom : c'est la passerelle
    vers DossierCanada (Martin, 8 nov. 2026). */
-.brand-text .brand-title::before{content:''; display:inline-block; width:.85em; height:.85em; vertical-align:-.08em; background:var(--gold); margin-right:8px; -webkit-mask:var(--nb-lys) center / contain no-repeat; mask:var(--nb-lys) center / contain no-repeat;}
+.brand-text .brand-title::before{content:''; display:inline-block; width:.85em; height:.85em; vertical-align:-.08em; background:var(--gold); margin-right:8px; -webkit-mask:var(--nb-marque) center / contain no-repeat; mask:var(--nb-marque) center / contain no-repeat;}
 
 /* Les onglets : numérotés, le numéro en rouge ; l'onglet courant en bleu, sans pastille. */
 nav.tabs a{font-family:var(--nb-titre); font-weight:600; font-size:14px; padding:6px 6px; border-color:transparent;}
@@ -420,7 +431,7 @@ nav.tabs a, .nav-villes{padding:6px 5px;}
   padding:0 44px 56px; font-size:clamp(38px, 5vw, 64px); line-height:.98; letter-spacing:.01em;
 }
 #view-apercu .hero-session[hidden] + .hero-h1{grid-row:1 / 3; padding-top:56px;}
-/* Le symbole (fleur de lys en français, rose sauvage en anglais), en bas à droite du bloc bleu : décor seulement. */
+/* Le symbole (la plante du drapeau en français, l'écu en anglais), en bas à droite de l'affiche : décor seulement. */
 #view-apercu .hero-h1::after{
   content:''; position:absolute; right:-45px; bottom:-45px; width:240px; height:240px;
   background:var(--nb-hero-couleur); opacity:.95; pointer-events:none;
@@ -661,7 +672,7 @@ html[data-theme="dark"] #band-mission .compare-col:last-child .tag{color:var(--g
 .nb-ligne > summary::-webkit-details-marker{display:none;}
 .nb-ligne-num{font-family:var(--nb-titre); font-weight:600; font-size:24px; color:var(--nb-bleu); white-space:nowrap;}
 .nb-ligne-titre{font-size:16px; font-weight:500; line-height:1.45; color:var(--ink);}
-.nb-ligne-etape{font-size:11px; padding:3px 10px; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; background:#e7e8f6; color:#020a5e;}
+.nb-ligne-etape{font-size:11px; padding:3px 10px; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; background:var(--gold-paler); color:var(--nb-bleu-nuit);}
 .nb-ligne-etape sup{font-size:.75em; line-height:0; text-transform:none;}
 .nb-ligne-sanctionne{background:#1d1f20; color:#fff;}
 .nb-ligne-arret{background:#fbe6ee; color:#9c2049;}
@@ -689,8 +700,11 @@ html[data-theme="dark"] .nb-ligne-num, html[data-theme="dark"] .nb-ligne-fleche,
 
 /* La feuille d'érable collée au nom, à la même distance que l'étoile (Martin, 8 nov. 2026). */
 #dq-topbar .brand .maple-flip{margin-left:-6px;}
-/* Alberta FR (bleu et blanc) : la feuille prend le bleu vif, le « jaune » de DQ étant ici un bleu pâle. */
+/* Manitoba FR : la feuille d'érable prend le rouge du drapeau, le « jaune » de DQ étant ici l'or du blé. */
 html:not([lang="en"]) .maple-flip:not(.is-red){color:var(--nb-rouge-encre);}
+/* En anglais, le « jaune » du drapeau du Manitoba est du blanc : la feuille y disparaissait sur le
+   fond clair de l'en-tête. Elle prend le rouge du champ du drapeau. */
+html[lang="en"] .maple-flip:not(.is-red){color:var(--nb-bleu);}
 html.entete-etroite #dq-topbar .brand .maple-flip,
 html.etroit #dq-topbar .brand .maple-flip{margin-left:0;}
 
@@ -748,8 +762,8 @@ html.etroit #dq-topbar .brand .maple-flip{margin-left:0;}
 
 
 /* ---------- LA BASCULE DE LANGUE EN DRAPEAUX (Martin, 9 nov. 2026) ----------
-   Une case, celle de l'autre langue (posée par commun/dq.js) : FR = drapeau franco-albertain,
-   EN = drapeau de l'Alberta (Alberta, 3 déc. 2026). */
+   Une case, celle de l'autre langue (posée par commun/dq.js) : FR = drapeau franco-manitobain,
+   EN = drapeau du Manitoba (Martin, 4 déc. 2026). */
 .lang-toggle.lang-drapeaux{display:inline-flex; align-items:stretch; gap:0; padding:0; border:1px solid var(--nb-filet); background:transparent;}
 .lang-toggle.lang-drapeaux:hover{background:transparent;}
 .lang-drapeaux .lg{display:inline-flex; align-items:center; gap:4px; padding:4px 8px; color:var(--ink);}
@@ -759,51 +773,53 @@ html.etroit #dq-topbar .brand .maple-flip{margin-left:0;}
 .lang-drapeaux:hover .lg{color:var(--gold);}
 
 
-/* ---------- LE DESIGN ANGLAIS : LE DRAPEAU DU NOUVEAU-BRUNSWICK (Martin, 9 nov. 2026) ----------
-   ALBERTA : l'anglais prend le bleu (#0d3692) et l'or (#feba35) officiels du drapeau de
-   l'Alberta ; les jetons --nb-rouge* portent aussi le bleu. Tout passe par html[lang="en"], que dq.js
-   tient à jour. Les jetons --nb-bleu* gardent leur nom : ici, ils portent le rouge. */
+/* ---------- LE DESIGN ANGLAIS : LE DRAPEAU DU MANITOBA (Martin, 4 déc. 2026) ----------
+   L'anglais prend les trois couleurs du drapeau du Manitoba : le rouge du champ (#c8102e) PORTE,
+   le bleu de l'Union Jack (#012169) SIGNALE, le blanc APPELLE. Les jetons gardent leurs noms du
+   N.-B. : ici --nb-bleu porte le rouge et --nb-rouge porte le bleu. Tout passe par html[lang="en"],
+   que dq.js tient à jour. */
 html[lang="en"]{
-  --nb-rouge-encre:#0d3692;
-  --nb-bleu:#0d3692;
-  --nb-bleu-fonce:#0a2a72;
-  --nb-bleu-nuit:#061a4a;
-  --nb-rouge:#0d3692;
-  --nb-rouge-fonce:#0a2a72;
-  --nb-jaune:#feba35;
-  --yellow:#feba35;
+  --nb-rouge-encre:#012169;
+  --nb-bleu:#c8102e;
+  --nb-bleu-fonce:#a00d25;
+  --nb-bleu-nuit:#6e0919;
+  --nb-rouge:#012169;
+  --nb-rouge-fonce:#011a52;
+  --nb-jaune:#ffffff;
+  --yellow:#ffffff;
   --sur-clair:#1d1f20;
-  --gold:#0d3692;
-  --gold-soft:#fff1d4;
-  --gold-bg:#0d3692;
-  --gold-hover:#0a2a72;
-  --gold-pale:#b4c1e4;
-  --gold-paler:#e7ecf7;
-  --ink-bg:#061a4a;
-  --nb-surligne:#feba35;
-  --nb-hero-symbole:var(--nb-roc);
-  --nb-hero-couleur:#ffffff;
-  --nb-boite-symbole:var(--nb-roc);
-  --nb-boite-couleur:#ffffff;
+  --gold:#c8102e;
+  --gold-soft:#fbe4e8;
+  --gold-bg:#c8102e;
+  --gold-hover:#a00d25;
+  --gold-pale:#eeaab6;
+  --gold-paler:#fbe4e8;
+  --ink-bg:#6e0919;
+  --nb-surligne:#f6d9de;
+  /* L'écu s'affiche en couleur : pas de masque (voir la fin du fichier). */
+  --nb-hero-symbole:none;
+  --nb-hero-couleur:transparent;
+  --nb-boite-symbole:none;
+  --nb-boite-couleur:transparent;
 }
 html[lang="en"][data-theme="dark"]{
-  --nb-rouge-encre:#9db4ff;
+  --nb-rouge-encre:#8fa8e8;
   --paper:#232425;
   --paper-2:#2a2b2d;
   --card:#323336;
   --line-soft:#46484b;
   --slate:#a6a8ab;
   --nb-filet:rgba(255,255,255,.18);
-  --gold:#9db4ff;
+  --gold:#ff8f9e;
   --gold-soft:#44464a;
-  --gold-bg:#0d3692;
-  --gold-hover:#0a2a72;
+  --gold-bg:#c8102e;
+  --gold-hover:#a00d25;
   --ink-bg:#1c1d1f;
   --nb-bleu-nuit:#1c1d1f;
-  --red-soft:#14295e;
+  --red-soft:#4a1018;
 }
-html[lang="en"][data-theme="dark"] .band-yellow{--gold:#0d3692; --gold-soft:#fff1d4;}
-html[lang="en"][data-theme="dark"] .band-blue{--gold:#feba35;}
+html[lang="en"][data-theme="dark"] .band-yellow{--gold:#c8102e; --gold-soft:#fbe4e8;}
+html[lang="en"][data-theme="dark"] .band-blue{--gold:#ffffff;}
 
 /* L'en-tête : pas de fleur de lys devant le nom. */
 html[lang="en"] .brand-text .brand-title::before{content:none;}
@@ -812,14 +828,16 @@ html[lang="en"] .brand-text .brand-title::before{content:none;}
 html[lang="en"] #view-apercu .hero-h1::after{right:-6px; bottom:-2px; width:250px; height:125px;}
 html[lang="en"] .nb-boite.promo-accueil::after{top:-6px; right:-10px; width:130px; height:65px;}
 html[lang="en"] #view-apercu .hero-manifesto p b{background:none; padding:0; color:var(--ink);}
-html[lang="en"] #view-apercu .stat-band{background:var(--nb-jaune); color:#1d1f20;}
-html[lang="en"] #view-apercu .stat-cell + .stat-cell{border-color:rgba(29,31,32,.22);}
+/* Le drapeau du Manitoba n'a pas de jaune : la bande des chiffres prend le bleu de l'Union Jack,
+   texte blanc, plutôt que le blanc du jeton « jaune », qui l'aurait effacée. */
+html[lang="en"] #view-apercu .stat-band{background:var(--nb-rouge); color:#fff;}
+html[lang="en"] #view-apercu .stat-cell + .stat-cell{border-color:rgba(255,255,255,.26);}
 html[lang="en"] #view-apercu .stat-cell b,
-html[lang="en"] #view-apercu .stat-cell span{color:#1d1f20;}
+html[lang="en"] #view-apercu .stat-cell span{color:#fff;}
 
 /* Le bandeau d'état : jaune pâle, texte rouge foncé. */
 html[lang="en"] #view-apercu .calendar-box.nb-etat,
-html[lang="en"] #view-apercu .calendar-box.nb-etat .status{color:#0a2a72;}
+html[lang="en"] #view-apercu .calendar-box.nb-etat .status{color:var(--nb-bleu-fonce);}
 html[lang="en"][data-theme="dark"] #view-apercu .calendar-box.nb-etat{background:#44464a;}
 html[lang="en"][data-theme="dark"] #view-apercu .calendar-box.nb-etat,
 html[lang="en"][data-theme="dark"] #view-apercu .calendar-box.nb-etat .status{color:#f0f0f1;}
@@ -831,7 +849,7 @@ html[lang="en"] .nb-ligne-sanctionne{background:#1d1f20; color:#fff;}
 /* Les deux boîtes : la commandite en or. */
 html[lang="en"] .nb-boite.promo-accueil .promo-compte .account-btn{background:transparent;}
 html[lang="en"] .nb-boite.nb-commandite{background:var(--nb-jaune); color:#1d1f20;}
-html[lang="en"] .nb-boite.nb-commandite .promo-sur{color:#0a2a72;}
+html[lang="en"] .nb-boite.nb-commandite .promo-sur{color:var(--nb-bleu-fonce);}
 html[lang="en"] .nb-boite.nb-commandite h2,
 html[lang="en"] .nb-boite.nb-commandite .promo-texte,
 html[lang="en"] .nb-commandite-villes{color:#1d1f20;}
@@ -910,28 +928,31 @@ html[data-theme="dark"] #view-apercu .ch-badge.ch-rang{color:var(--gold);}
 #band-actu .nb-motion-corps p.nb-motion-source{display:inline-block; background:var(--nb-jaune); color:var(--nb-bleu); padding:2px 6px; font-size:13px;}
 #band-actu .nb-motion-source a{color:var(--nb-bleu);}
 
-/* Alberta FR, thème sombre : le surligneur passe au bleu vif, texte blanc (le bleu pâle manquait de contraste). */
-html[data-theme="dark"]:not([lang="en"]){--nb-surligne:#2546c8;}
-html[data-theme="dark"]:not([lang="en"]) #view-apercu .hero-manifesto p b{color:#fff;}
+/* Manitoba FR, thème sombre : le surligneur garde l'or du blé, mais le texte dessus reste
+   l'encre foncée — du blanc sur ce jaune tomberait sous 2:1. */
+html[data-theme="dark"]:not([lang="en"]){--nb-surligne:#f7cd05;}
+html[data-theme="dark"]:not([lang="en"]) #view-apercu .hero-manifesto p b{color:#1d1f20;}
 
-/* Alberta FR (Martin, 3 déc. 2026) : la fleur de lys blanche dans l'affiche bleue ; la rose sauvage
-   (découpée dans le drapeau franco-albertain) dans le bloc bleu des chiffres, à droite. */
-html:not([lang="en"]) #view-apercu .hero-h1::after{background:#fff; opacity:1; right:36px; bottom:36px; width:118px; height:171px;
-  -webkit-mask:var(--nb-lys) center / contain no-repeat; mask:var(--nb-lys) center / contain no-repeat;}
-html:not([lang="en"]) #view-apercu .stat-band{position:relative; overflow:hidden;}
-html:not([lang="en"]) #view-apercu .stat-band > *{position:relative; z-index:1;}
-html:not([lang="en"]) #view-apercu .stat-band::after{
-  content:''; position:absolute; right:32px; bottom:32px; width:150px; height:148px; pointer-events:none;
-  background:url("/commun/rose-franco-albertain.png") center / contain no-repeat;
-}
-@media (max-width:900px){ html:not([lang="en"]) #view-apercu .stat-band::after{width:70px; height:69px; right:16px; bottom:16px;}
-  html:not([lang="en"]) #view-apercu .hero-h1::after{width:70px; height:102px; right:16px; bottom:16px;} }
+/* Manitoba FR (Martin, 4 déc. 2026) : la plante du drapeau franco-manitobain, blanche, dans
+   l'affiche verte. Elle est posée en filigrane (opacité .4) : à pleine opacité, du blanc sur du
+   blanc, elle avalait la fin de « qui vote quoi ».
+   La bande des chiffres reste nette. Le drapeau franco-manitobain n'a qu'un symbole, pas deux
+   comme celui de l'Alberta ; la rose qui remplissait ce coin passait par-dessus
+   « SESSIONS COUVERTES ». */
+html:not([lang="en"]) #view-apercu .hero-h1::after{background:#fff; opacity:.4; right:30px; bottom:30px; width:104px; height:144px;
+  -webkit-mask:var(--nb-plante) center / contain no-repeat; mask:var(--nb-plante) center / contain no-repeat;}
+@media (max-width:900px){ html:not([lang="en"]) #view-apercu .hero-h1::after{width:62px; height:86px; right:16px; bottom:16px;} }
 
-/* Alberta EN (Martin, 3 déc. 2026) : les Rocheuses redessinées d'après l'écu de l'Alberta (sommets
-   enneigés, roc, colline devant), en couleur ; la chaîne court sur toute la largeur du bas de l'affiche. */
-html[lang="en"] #view-apercu .hero-h1{padding-bottom:150px;}
-html[lang="en"] #view-apercu .hero-h1::after{left:0; right:0; bottom:0; width:auto; height:auto; aspect-ratio:360 / 100;
-  -webkit-mask:none; mask:none; opacity:1; background:var(--nb-roc) center bottom / 100% auto no-repeat;}
-html[lang="en"] .nb-boite.promo-accueil::after{top:10px; right:10px; width:150px; height:42px;
-  -webkit-mask:none; mask:none; background:var(--nb-roc) center / contain no-repeat;}
-@media (max-width:900px){ html[lang="en"] #view-apercu .hero-h1{padding-bottom:100px;} }
+/* Manitoba EN (Martin, 4 déc. 2026) : l'écu du drapeau du Manitoba — la croix de saint Georges
+   au-dessus du bison — en couleur, en bas à droite de l'affiche rouge. Pas de masque : l'écu
+   s'affiche tel qu'il est sur le drapeau. */
+/* L'affiche anglaise se creuse par le bas : l'écu s'affiche en couleur, pas en filigrane, donc il
+   ne peut pas passer derrière le texte comme la plante française. Sans cette réserve, il couvrait
+   « who legislates, who votes what ». */
+html[lang="en"] #view-apercu .hero-h1{padding-bottom:140px;}
+html[lang="en"] #view-apercu .hero-h1::after{right:28px; bottom:16px; width:104px; height:124px;
+  -webkit-mask:none; mask:none; opacity:1; background:var(--nb-ecu) center / contain no-repeat;}
+html[lang="en"] .nb-boite.promo-accueil::after{top:-10px; right:-10px; width:92px; height:110px;
+  -webkit-mask:none; mask:none; background:var(--nb-ecu) center / contain no-repeat;}
+@media (max-width:900px){ html[lang="en"] #view-apercu .hero-h1{padding-bottom:96px;}
+  html[lang="en"] #view-apercu .hero-h1::after{width:70px; height:84px; right:16px; bottom:10px;} }

@@ -86,6 +86,9 @@ export function construirePagesAnglaises() {
 
     const $ = cheerio.load(source, { decodeEntities: false });
     $('html').attr('lang', 'en');
+    // La barre du navigateur sur téléphone suit le drapeau de la langue : vert franco-manitobain
+    // en français (posé dans gabarit.html), rouge du drapeau du Manitoba en anglais.
+    $('meta[name="theme-color"]').attr('content', '#c8102e');
     // Les textes fixes, puis les blocs propres à la page (qui portent déjà leur texte anglais).
     $('[data-i18n]').each((_, e) => { const t = en[$(e).attr('data-i18n')]; if (t !== undefined) $(e).html(t); });
     $('[data-i18n-placeholder]').each((_, e) => { const t = en[$(e).attr('data-i18n-placeholder')]; if (t !== undefined) $(e).attr('placeholder', t); });

@@ -702,16 +702,18 @@ function applyAssemblyState(){
     : 'L\'Assemblée a été dissoute le 27 août 2026 : ces 125 personnes ne sont plus députées — ce sont les sortant·e·s de la 43e législature. Les personnes élues le 5 octobre paraîtront ici à l\'ouverture de la nouvelle Assemblée, le 17 novembre. Leur bilan de votes ci-dessous reste celui de cette législature.';
 }
 
-/* ALBERTA : LA BASCULE DE LANGUE EN DRAPEAUX (reprise du N.-B., Martin, 3 déc. 2026).
-   Une seule case, celle de l'AUTRE langue : FR porte le drapeau franco-albertain, EN le drapeau
-   du Manitoba. Les deux images viennent des fichiers officiels de manitoba.ca (Manitoba emblems),
-   réduites sans retouche. applyLanguage appelle cette fonction avant que le reste du fichier soit lu. */
+/* LA BASCULE DE LANGUE EN DRAPEAUX (reprise du N.-B. ; Manitoba, Martin, 4 déc. 2026).
+   Une seule case, celle de l'AUTRE langue : en français elle montre le drapeau du Manitoba et
+   mène à l'anglais, en anglais le drapeau franco-manitobain et mène au français. Les deux images
+   sont rendues à partir des fichiers de Wikimedia Commons (Flag of Manitoba, Flag of the
+   Franco-Manitobains), tous deux dans le domaine public, réduites sans retouche.
+   applyLanguage appelle cette fonction avant que le reste du fichier soit lu. */
 function poserBasculeLangue(b){
-  const ab = '<img class="lg-drapeau" src="/commun/drapeau-ab.png" alt="" width="28" height="14">';
-  const franco = '<img class="lg-drapeau" src="/commun/drapeau-franco-albertain.png" alt="" width="23" height="14">';
+  const mb = '<img class="lg-drapeau" src="/commun/drapeau-mb.png" alt="" width="28" height="14">';
+  const franco = '<img class="lg-drapeau" src="/commun/drapeau-franco-manitobain.png" alt="" width="28" height="14">';
   const fr = currentLang !== 'en';
   b.classList.add('lang-drapeaux');
-  b.innerHTML = fr ? '<span class="lg" lang="en">' + ab + '<b>EN</b></span>'
+  b.innerHTML = fr ? '<span class="lg" lang="en">' + mb + '<b>EN</b></span>'
                   : '<span class="lg" lang="fr">' + franco + '<b>FR</b></span>';
   const t = fr ? 'English version' : 'Version française';
   b.setAttribute('aria-label', t);

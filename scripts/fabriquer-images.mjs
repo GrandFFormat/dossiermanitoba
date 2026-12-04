@@ -6,9 +6,10 @@
 //   dossiermanitoba-partage.png        l'image de partage, 1200 × 630 (format exact de Facebook, Reddit, X ;
 //                                        )
 //
-// Même mise en page que l'image de partage de DossierQuébec. Alberta (3 déc. 2026) : la fleur de lys
-// blanche du drapeau franco-albertain (commun/lys-franco-albertain.png, découpée dans le drapeau officiel)
-// sur le bleu du drapeau, comme l'affiche de la version française.
+// Même mise en page que l'image de partage de DossierQuébec. Manitoba (4 déc. 2026) : la plante en
+// « F » du drapeau franco-manitobain (commun/plante-franco-manitobaine.png, rendue à partir du
+// fichier de Wikimedia Commons, domaine public), blanche sur le vert du drapeau, comme l'affiche de
+// la version française.
 //
 // Usage : node scripts/fabriquer-images.mjs
 
@@ -16,11 +17,13 @@ import { writeFileSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 
-const BLEU = '#030e84', BLEU2 = '#2546c8', OR = '#feba35', ENCRE = '#131313', PAPIER = '#f2f0ea';
-const LYS = `data:image/png;base64,${readFileSync('commun/lys-franco-albertain.png').toString('base64')}`;
+// Les trois couleurs du drapeau franco-manitobain : le vert de la plante, l'or du blé, le rouge de
+// la rivière Rouge. Les noms restent ceux du N.-B. pour ne pas toucher au reste du fichier.
+const BLEU = '#06622f', BLEU2 = '#9b0010', OR = '#f7cd05', ENCRE = '#131313', PAPIER = '#f2f0ea';
+const LYS = `data:image/png;base64,${readFileSync('commun/plante-franco-manitobaine.png').toString('base64')}`;
 
-// L'icône : la fleur de lys blanche sur la tuile bleue, coins carrés comme le monogramme de DQ.
-// (258 × 374 : la lys est plus haute que large ; 34 × 49 dans une tuile de 64.)
+// L'icône : la plante blanche sur la tuile verte, coins carrés comme le monogramme de DQ.
+// (la plante est plus haute que large ; 34 × 49 dans une tuile de 64.)
 const ICONE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DossierManitoba">
   <rect width="64" height="64" fill="${BLEU}"/>
   <image href="${LYS}" x="15" y="7.5" width="34" height="49"/>
@@ -42,8 +45,8 @@ const COUVERTURE = `<!doctype html><html><head><meta charset="utf-8"><style>
   h2{font-weight:700;font-size:52px;letter-spacing:-.01em;color:${ENCRE};text-transform:uppercase}
   h2 span{color:transparent;-webkit-text-stroke:2px ${ENCRE}}
   .bas{position:absolute;left:60px;bottom:54px;max-width:470px;line-height:1.35;font-weight:600;font-size:22px;letter-spacing:.06em;color:#555;text-transform:uppercase}
-  .adresse{position:absolute;right:60px;bottom:48px;background:#e3e8fb;border:4px solid ${ENCRE};box-shadow:10px 10px 0 ${ENCRE};padding:12px 24px;font-weight:700;font-size:30px;letter-spacing:.06em;color:${ENCRE}}
-  .drapeau{position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,${BLEU} 0 50%,${BLEU2} 50%)}
+  .adresse{position:absolute;right:60px;bottom:48px;background:#e2efe7;border:4px solid ${ENCRE};box-shadow:10px 10px 0 ${ENCRE};padding:12px 24px;font-weight:700;font-size:30px;letter-spacing:.06em;color:${ENCRE}}
+  .drapeau{position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,${BLEU} 0 34%,${OR} 34% 67%,${BLEU2} 67%)}
 </style></head><body><div class="carte">
   <div class="drapeau"></div>
   <h1><span>DOSSIER<b>MANITOBA</b></span><img src="${LYS}" alt=""></h1>
