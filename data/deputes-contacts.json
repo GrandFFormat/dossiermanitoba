@@ -1,0 +1,438 @@
+{
+  "source": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly",
+  "scrapedAt": "2026-12-03T11:15:11.771Z",
+  "note": "Courriels de circonscription publiés sur la fiche officielle de chaque député·e (assembly.ab.ca).",
+  "count": 86,
+  "contacts": [
+    {
+      "name": "Nagwan Al-Guneid",
+      "email": "Calgary.Glenmore@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0984&legl=31&from=mla_home"
+    },
+    {
+      "name": "Mickey Amery",
+      "email": "Calgary.Cross@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0913&legl=31&from=mla_home"
+    },
+    {
+      "name": "Brooks Arcand-Paul",
+      "email": "Edmonton.WestHenday@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0955&legl=31&from=mla_home"
+    },
+    {
+      "name": "Jackie Armstrong-Homeniuk",
+      "email": "FortSaskatchewan.Vegreville@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0914&legl=31&from=mla_home"
+    },
+    {
+      "name": "Diana Batten",
+      "email": "Calgary.Acadia@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0983&legl=31&from=mla_home"
+    },
+    {
+      "name": "Andrew Boitchenko",
+      "email": "DraytonValley.Devon@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0973&legl=31&from=mla_home"
+    },
+    {
+      "name": "Parmeet Singh Boparai",
+      "email": "Calgary.Falconridge@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0956&legl=31&from=mla_home"
+    },
+    {
+      "name": "Eric Bouchard",
+      "email": "Calgary.Lougheed@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0974&legl=31&from=mla_home"
+    },
+    {
+      "name": "Gurtej Singh Brar",
+      "email": "Edmonton.Ellerslie@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0988&legl=31&from=mla_home"
+    },
+    {
+      "name": "Gurinder Brar",
+      "email": "Calgary.NorthEast@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0957&legl=31&from=mla_home"
+    },
+    {
+      "name": "Jodi Calahoo Stonehouse",
+      "email": "Edmonton.Rutherford@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0958&legl=31&from=mla_home"
+    },
+    {
+      "name": "Kyle Campbell",
+      "email": "Calgary.Shaw@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0989&legl=31&from=mla_home"
+    },
+    {
+      "name": "Joe Ceci",
+      "email": "Calgary.Buffalo@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0838&legl=31&from=mla_home"
+    },
+    {
+      "name": "Amanda Chapman",
+      "email": "Calgary.Beddington@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0959&legl=31&from=mla_home"
+    },
+    {
+      "name": "Scott Cyr",
+      "email": "Bonnyville.ColdLake.StPaul@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0886&legl=31&from=mla_home"
+    },
+    {
+      "name": "Lorne Dach",
+      "email": "Edmonton.McClung@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0842&legl=31&from=mla_home"
+    },
+    {
+      "name": "Chantelle de Jonge",
+      "email": "Chestermere.Strathmore@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0975&legl=31&from=mla_home"
+    },
+    {
+      "name": "Jasvir Deol",
+      "email": "Edmonton.Meadows@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0909&legl=31&from=mla_home"
+    },
+    {
+      "name": "Devin Dreeshen",
+      "email": "Innisfail.SylvanLake@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0908&legl=31&from=mla_home"
+    },
+    {
+      "name": "Nolan Dyck",
+      "email": "GrandePrairie@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0976&legl=31&from=mla_home"
+    },
+    {
+      "name": "David Eggen",
+      "email": "Edmonton.Northwest@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0757&legl=31&from=mla_home"
+    },
+    {
+      "name": "Court Ellingson",
+      "email": "Calgary.Foothills@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0960&legl=31&from=mla_home"
+    },
+    {
+      "name": "Mike Ellis",
+      "email": "Calgary.West@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0832&legl=31&from=mla_home"
+    },
+    {
+      "name": "Sarah Elmeligi",
+      "email": "Banff.Kananaskis@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0961&legl=31&from=mla_home"
+    },
+    {
+      "name": "Janet Eremenko",
+      "email": "Calgary.Currie@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0962&legl=31&from=mla_home"
+    },
+    {
+      "name": "Tanya Fir",
+      "email": "Calgary.Peigan@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0916&legl=31&from=mla_home"
+    },
+    {
+      "name": "Kathleen Ganley",
+      "email": "Calgary.MountainView@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0846&legl=31&from=mla_home"
+    },
+    {
+      "name": "Nate Glubish",
+      "email": "Strathcona.Sherwoodpark@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0919&legl=31&from=mla_home"
+    },
+    {
+      "name": "Nicole Goehring",
+      "email": "Edmonton.Castledowns@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0847&legl=31&from=mla_home"
+    },
+    {
+      "name": "Christina Gray",
+      "email": "Edmonton.Millwoods@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0848&legl=31&from=mla_home"
+    },
+    {
+      "name": "Pete Guthrie",
+      "email": "Airdrie.Cochrane@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0920&legl=31&from=mla_home"
+    },
+    {
+      "name": "Sharif Haji",
+      "email": "Edmonton.Decore@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0963&legl=31&from=mla_home"
+    },
+    {
+      "name": "Julia Hayter",
+      "email": "Calgary.Edgemont@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0964&legl=31&from=mla_home"
+    },
+    {
+      "name": "Sarah Hoffman",
+      "email": "Edmonton.Glenora@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0850&legl=31&from=mla_home"
+    },
+    {
+      "name": "Nate Horner",
+      "email": "Drumheller.Stettler@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0921&legl=31&from=mla_home"
+    },
+    {
+      "name": "Rhiannon Hoyle",
+      "email": "Edmonton.South@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0965&legl=31&from=mla_home"
+    },
+    {
+      "name": "Grant Hunter",
+      "email": "Taber.Warner@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0889&legl=31&from=mla_home"
+    },
+    {
+      "name": "Nathan Ip",
+      "email": "Edmonton.SouthWest@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0966&legl=31&from=mla_home"
+    },
+    {
+      "name": "Janis Irwin",
+      "email": "Edmonton.HighlandsNorwood@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0910&legl=31&from=mla_home"
+    },
+    {
+      "name": "Brian M. Jean",
+      "email": "FortMcMurray.LacLaBiche@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0882&legl=31&from=mla_home"
+    },
+    {
+      "name": "Jennifer Johnson",
+      "email": "Lacombe.Ponoka@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0972&legl=31&from=mla_home"
+    },
+    {
+      "name": "Matt Jones",
+      "email": "Calgary.SouthEast@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0923&legl=31&from=mla_home"
+    },
+    {
+      "name": "Kyle Kasawski",
+      "email": "Sherwood.Park@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0967&legl=31&from=mla_home"
+    },
+    {
+      "name": "Samir Kayande",
+      "email": "Calgary.Elbow@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0968&legl=31&from=mla_home"
+    },
+    {
+      "name": "Adriana LaGrange",
+      "email": "RedDeer.North@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0924&legl=31&from=mla_home"
+    },
+    {
+      "name": "Todd Loewen",
+      "email": "CentralPeace.Notley@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0890&legl=31&from=mla_home"
+    },
+    {
+      "name": "Martin Long",
+      "email": "West.Yellowhead@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0925&legl=31&from=mla_home"
+    },
+    {
+      "name": "Jackie Lovely",
+      "email": "Camrose@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0926&legl=31&from=mla_home"
+    },
+    {
+      "name": "Brandon Lunty",
+      "email": "Leduc.Beaumont@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0977&legl=31&from=mla_home"
+    },
+    {
+      "name": "Myles McDougall",
+      "email": "Calgary.FishCreek@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0978&legl=31&from=mla_home"
+    },
+    {
+      "name": "Ric McIver",
+      "email": "Calgary.Hays@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0808&legl=31&from=mla_home"
+    },
+    {
+      "name": "Luanne Metz",
+      "email": "Calgary.Varsity@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0969&legl=31&from=mla_home"
+    },
+    {
+      "name": "Rob Miyashiro",
+      "email": "Lethbridge.West@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0985&legl=31&from=mla_home"
+    },
+    {
+      "name": "Dale Nally",
+      "email": "Morinville.StAlbert@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0929&legl=31&from=mla_home"
+    },
+    {
+      "name": "Naheed K. Nenshi",
+      "email": "Edmonton.Strathcona@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0987&legl=31&from=mla_home"
+    },
+    {
+      "name": "Nathan Neudorf",
+      "email": "Lethbridge.East@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0930&legl=31&from=mla_home"
+    },
+    {
+      "name": "Demetrios Nicolaides",
+      "email": "Calgary.Bow@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0931&legl=31&from=mla_home"
+    },
+    {
+      "name": "Jason Nixon",
+      "email": "Rimbey.RockyMountainhouse.Sundre@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0892&legl=31&from=mla_home"
+    },
+    {
+      "name": "Rakhi Pancholi",
+      "email": "Edmonton.Whitemud@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0911&legl=31&from=mla_home"
+    },
+    {
+      "name": "Chelsae Petrovic",
+      "email": "Livingstone.Macleod@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0979&legl=31&from=mla_home"
+    },
+    {
+      "name": "Angela Pitt",
+      "email": "Airdrie.East@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0894&legl=31&from=mla_home"
+    },
+    {
+      "name": "Marie Renaud",
+      "email": "St.Albert@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0869&legl=31&from=mla_home"
+    },
+    {
+      "name": "Garth Rowswell",
+      "email": "Vermilion.Lloydminster.Wainwright@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0937&legl=31&from=mla_home"
+    },
+    {
+      "name": "Irfan Sabir",
+      "email": "Calgary.Bhullar.McCall@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0871&legl=31&from=mla_home"
+    },
+    {
+      "name": "Rajan Sawhney",
+      "email": "Calgary.Northwest@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0940&legl=31&from=mla_home"
+    },
+    {
+      "name": "Tara Sawyer",
+      "email": "OldsDidsbury.ThreeHills@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0986&legl=31&from=mla_home"
+    },
+    {
+      "name": "Marlin Schmidt",
+      "email": "Edmonton.Goldbar@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0872&legl=31&from=mla_home"
+    },
+    {
+      "name": "Joseph Schow",
+      "email": "Cardston.Siksika@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0941&legl=31&from=mla_home"
+    },
+    {
+      "name": "David Shepherd",
+      "email": "Edmonton.CityCentre@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0874&legl=31&from=mla_home"
+    },
+    {
+      "name": "R.J. Sigurdson",
+      "email": "Highwood@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0945&legl=31&from=mla_home"
+    },
+    {
+      "name": "Lori Sigurdson",
+      "email": "Edmonton.Riverview@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0875&legl=31&from=mla_home"
+    },
+    {
+      "name": "Scott Sinclair",
+      "email": "Lesser.SlaveLake@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0980&legl=31&from=mla_home"
+    },
+    {
+      "name": "Peter Singh",
+      "email": "Calgary.East@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0946&legl=31&from=mla_home"
+    },
+    {
+      "name": "Danielle Smith",
+      "email": "Brooks.MedicineHat@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0814&legl=31&from=mla_home"
+    },
+    {
+      "name": "Jason Stephan",
+      "email": "RedDeer.South@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0947&legl=31&from=mla_home"
+    },
+    {
+      "name": "Heather Sweet",
+      "email": "Edmonton.Manning@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0877&legl=31&from=mla_home"
+    },
+    {
+      "name": "Lizette Tejada",
+      "email": "Calgary.Klein@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0970&legl=31&from=mla_home"
+    },
+    {
+      "name": "Searle Turton",
+      "email": "SpruceGrove.StonyPlain@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0950&legl=31&from=mla_home"
+    },
+    {
+      "name": "Glenn van Dijken",
+      "email": "Athabasca.Barrhead.Westlock@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0898&legl=31&from=mla_home"
+    },
+    {
+      "name": "Ron Wiebe",
+      "email": "GrandePrairie.Wapiti@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0981&legl=31&from=mla_home"
+    },
+    {
+      "name": "Dan Williams",
+      "email": "Peace.River@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0952&legl=31&from=mla_home"
+    },
+    {
+      "name": "Rick Wilson",
+      "email": "Maskwacis.Wetaskiwin@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0953&legl=31&from=mla_home"
+    },
+    {
+      "name": "Peggy Wright",
+      "email": "Edmonton.BeverlyClareview@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0971&legl=31&from=mla_home"
+    },
+    {
+      "name": "Justin Wright",
+      "email": "Cypress.MedicineHat@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0982&legl=31&from=mla_home"
+    },
+    {
+      "name": "Tany Yao",
+      "email": "FortMcMurray.WoodBuffalo@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0899&legl=31&from=mla_home"
+    },
+    {
+      "name": "Muhammad Yaseen",
+      "email": "Calgary.North@assembly.ab.ca",
+      "fiche": "https://www.assembly.ab.ca/members/members-of-the-legislative-assembly/member-information?mid=0954&legl=31&from=mla_home"
+    }
+  ]
+}

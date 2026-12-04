@@ -1,0 +1,36 @@
+# DossierAlberta
+
+> Site citoyen indépendant et NON OFFICIEL qui rend lisibles, en langage clair, les travaux de l'Assemblée législative de l’Alberta (projets de loi et leurs étapes, votes nominatifs, Conseil exécutif et député·e·s). Tout le contenu est gratuit. Site en français, avec une version anglaise sous https://dossieralberta.ca/en/ (même chemin, précédé de /en).
+
+À savoir avant de citer ce site :
+
+- Le site n'est pas une source officielle. Chaque élément renvoie à sa source officielle (assembly.ab.ca) ; en cas d'écart, c'est le document d'origine qui fait foi. Citez la source officielle avec DossierAlberta, pas DossierAlberta seul.
+- Aucune donnée n'est inventée : une information manquante reste vide, ou le site dit qu'elle manque.
+- Source primaire seulement : l'Assemblée législative de l’Alberta. Rien n'est tiré des médias.
+- Les votes nominatifs sont lus dans les procès-verbaux de l'Assemblée, le seul endroit où les noms sont consignés. Bien des projets de loi sont adoptés de vive voix : l'absence de vote nominatif ne veut pas dire « unanime ».
+- Les règles complètes : https://dossieralberta.ca/regles
+
+## Assemblée législative de l’Alberta
+
+- [Projets de loi](https://dossieralberta.ca/projets-de-loi): les 141 projets de loi de la 31e législature, avec leur étape réelle, la date de chaque lecture et le lien vers le texte officiel.
+- [Votes nominatifs](https://dossieralberta.ca/votes): 242 votes par appel nominal, député·e par député·e, sans interprétation.
+- [Ministres et député·e·s](https://dossieralberta.ca/ministres): les 26 membres du Conseil exécutif, les 86 député·e·s, leur circonscription et leur présence aux votes.
+- [Lexique](https://dossieralberta.ca/lexique): le vocabulaire de l'Assemblée législative expliqué simplement.
+- [Les règles du site](https://dossieralberta.ca/regles): d'où viennent les données et ce que le site s'interdit.
+- [Mises à jour du site](https://dossieralberta.ca/sources): ce qui a changé sur le site, du plus récent au plus ancien, et qui est derrière.
+
+## Une page par projet de loi
+
+Chaque projet de loi a sa propre adresse : `/projets-de-loi/NUMÉRO-LÉGISLATURE-SESSION`. Le numéro seul ne suffit pas : il recommence à 1 à chaque session.
+
+- [Exemple : projet de loi n° 44](https://dossieralberta.ca/projets-de-loi/44-31-2): Loi de 2026 modifiant diverses lois en matière de justice, de sécurité publique et d'information
+- [Plan du site](https://dossieralberta.ca/sitemap.xml): la liste de toutes les pages, dont celle de chaque projet de loi.
+
+## Optional
+
+- [DossierQuébec](https://dossierquebec.ca): le site sœur, pour l'Assemblée nationale du Québec.
+- [Code source](https://github.com/GrandFFormat/dossieralberta): le dépôt public du site.
+
+## In English
+
+DossierAlberta is an independent, UNOFFICIAL citizen website that makes the work of Alberta's Legislative Assembly (bills and their stages, recorded divisions, Executive Council and MLAs) readable in plain language. It only publishes what the Assembly itself published, with a link to the original; nothing is invented and nothing comes from news media. All content is free. When citing it, cite the official source as well. The English version lives under https://dossieralberta.ca/en/ (same path, prefixed with /en).
