@@ -91,6 +91,25 @@ jobs:
           if git diff --cached --quiet; then
             echo "Aucun changement — rien à committer."
           else
+            # LE GARDE-FOU DES HORODATAGES (Martin, 5 déc. 2026). Un matin sans nouvelle change
+            # quand même trois lignes : les deux "scrapedAt" (data/bills.json et le brut des
+            # archives) et le "Généré le" en tête de gabarit.html. Les committer ferait pousser
+            # le robot TOUS les matins, et dès que le projet Vercel sera branché ça vaudrait une
+            # construction facturée par jour pour trois lignes que personne ne voit.
+            # On relit donc le diff en retirant ces lignes-là : s'il ne reste plus rien, c'est
+            # qu'il ne s'est rien passé à l'Assemblée, et on remet l'arbre comme il était.
+            # Si jamais le filtre rate (encodage, ligne renommée), il ne retire rien et le robot
+            # committe comme avant : la panne va du bon côté.
+            SUBSTANCE=$(git diff --cached -U0 \
+              | grep -E '^[+-]' \
+              | grep -Ev '^(\+\+\+|---)' \
+              | grep -Evc '"scrapedAt"|Généré le' || true)
+            if [ "${SUBSTANCE:-0}" -eq 0 ]; then
+              echo "Rien de neuf à l'Assemblée : seuls les horodatages ont bougé."
+              echo "Pas de commit, pas de poussée, pas de construction."
+              git reset --hard   # remet les trois horodatages comme ils étaient
+              exit 0
+            fi
             # Le sitemap est daté par scripts/build-section-pages.js : seules les pages dont le
             # HTML a vraiment changé prennent la date du jour. Le dater ici avancerait TOUTES les
             # dates chaque matin — et Google finit par ignorer un lastmod faux.
