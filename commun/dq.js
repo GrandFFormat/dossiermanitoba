@@ -354,13 +354,22 @@ const translations = {
     'sujet.benevoles':"DossierManitoba's volunteers",
     'benevoleshero.l1':"Volunteers,",
     'benevoleshero.l2':"pick up a pen.",
-    'benevoleshero.sub':"The summaries shown are the Assembly's official explanatory note, written by its drafters — accurate, but not always clear. The goal is to add, one bill at a time, summaries <b>written and reviewed by people.</b>",
+    'benevoleshero.sub':"Want to give DossierManitoba a hand? There are several ways. <b>The easiest is Reddit.</b>",
+    'benevoles.reddit.h':"The easiest: r/DossierCanada",
+    'benevoles.reddit.p':"On <a href=\"https://www.reddit.com/r/DossierCanada/\" target=\"_blank\" rel=\"noopener\">r/DossierCanada</a>, you can ask a question about a bill, report an error in a summary or propose your own summary. A Reddit account is all you need.",
+    'benevoles.autres.h':"Other ways to get involved",
+    'benevoles.autres.1':"<b>Your city</b>: raise your hand on the <a href=\"/en/represente-ta-ville\">Represent your city</a> page so we cover your city council.",
+    'benevoles.autres.2':"<b>Spread the word</b>: every bill has a Share button. Send it to someone it affects.",
+    'saut.contenu':"Skip to content",
+    'legend.s1':"First reading",
+    'legend.s2':"Second reading & committee",
+    'legend.s3':"Third reading / Assent",
     'benevoles.1.h':"Pick a bill",
     'benevoles.1.p':"Choose a bill you care about from the <a href=\"/en/projets-de-loi\">list of bills</a> and read its official text.",
-    'benevoles.2.h':"Propose your summary",
-    'benevoles.2.p':"Post your summary or correction on <a href=\"https://www.reddit.com/r/DossierCanada/\" target=\"_blank\" rel=\"noopener\">r/DossierCanada</a> with a link to the bill. A few short bullet points are enough. Say what the bill changes and who it affects, without saying whether it is a good idea.",
+    'benevoles.2.h':"Make a post on r/DossierCanada",
+    'benevoles.2.p':"Put the province and the bill number in the title, for example “Manitoba – Bill 12”. In the post, write your summary or correction in a few short bullet points. Say what the bill changes and who it affects, without saying whether it is a good idea.",
     'benevoles.3.h':"We check it, then publish it",
-    'benevoles.3.p':"Your text is compared with the official bill and reviewed by a person. It then replaces the AI summary on the site, with your username.",
+    'benevoles.3.p':"Your text is checked by AI: every statement is compared with the official text of the bill. If it is accurate, it replaces the current summary on the site, with your username.",
     'benevoles.cta':"Go to r/DossierCanada",
     'benevoles.liste.h':"The volunteers",
     'benevoles.liste.p':"No names yet. The first accepted summary will start this list. Volunteers write in their own name and do not speak for the site. You can have your name removed at any time.",
@@ -3600,7 +3609,7 @@ function renderDeputes(filter){
       .sort((a, b) => ((CHEFS_OPPOSITION.indexOf(a.name) + 1 || 99) - (CHEFS_OPPOSITION.indexOf(b.name) + 1 || 99)) || a.name.localeCompare(b.name, 'fr')) }))
     .filter(g => g.members.length);
   const nameLabel = isEn ? 'Name' : 'Nom';
-  const ridingLabel = isEn ? 'Riding — region' : 'Circonscription — région';
+  const ridingLabel = deputes.some(d => d.region) ? (isEn ? 'Riding — region' : 'Circonscription — région') : (isEn ? 'Riding' : 'Circonscription');
   const followColLabel = isEn ? 'Follow' : 'Suivre';
   const seatWord = isEn ? 'shown' : 'affiché·e·s';
   el.innerHTML = `<div class="dep-table">
@@ -3630,7 +3639,7 @@ function renderDeputes(filter){
             <a class="dep-mail" href="${mailHref}" ${email ? '' : 'target="_blank" rel="noopener"'}>✉ ${mailText}</a>
           </div>
           <div>
-            <div class="dep-riding">${d.riding} — ${d.region}</div>
+            <div class="dep-riding">${[d.riding, d.region].filter(Boolean).join(' — ')}</div>
             <div class="dep-att">${attNote}</div>
           </div>
           <div class="dep-actions">${partageBouton(d.name)}${wikiBouton(d.name)}${finBouton(d.name)}
@@ -4399,8 +4408,9 @@ function toggleBillSummary(domId, evt){
   // fermer le résumé du dessus fait remonter la page et laissait le titre hors écran.
   if(willOpen){
     const carte = el.closest('.bill');
-    const entete = document.querySelector('header');
-    const haut = entete && getComputedStyle(entete).position.match(/sticky|fixed/) ? entete.offsetHeight : 0;
+    // Audit de Clara (5 déc. 2026, repris de l'Alberta) : c'est #dq-topbar qui colle en haut, pas <header>.
+    const entete = [document.getElementById('dq-topbar'), document.querySelector('header')].find(e => e && /sticky|fixed/.test(getComputedStyle(e).position));
+    const haut = entete ? entete.offsetHeight : 0;
     if(carte) window.scrollTo({ top: carte.getBoundingClientRect().top + scrollY - haut - 12, behavior: 'smooth' });
   }
 }
@@ -5687,6 +5697,27 @@ document.getElementById('hamburgerBtn')?.addEventListener('click', ()=>{
   isOpen ? closeMobileMenu() : openMobileMenu();
 });
 document.getElementById('closeMenuBtn')?.addEventListener('click', closeMobileMenu);
+
+// Téléphone (≤ 640 px) : A− A+, thème, English et S'impliquer passent dans le menu ☰ pour que
+// l'en-tête tienne sur une rangée (repris de DQ et de l'Alberta, audit de Clara, 5 déc. 2026).
+// On DÉPLACE les vrais boutons, sans copie : leurs id et leurs écouteurs restent valides.
+(function(){
+  const ctrls = document.querySelector('.header-ctrls'), nav = document.querySelector('nav.tabs');
+  if(!ctrls || !nav) return;
+  const sel = ['.lien-benevoles','.font-size-ctrl','.theme-toggle','.lang-toggle'];
+  const items = sel.map(s => ctrls.querySelector(':scope > ' + s)).filter(Boolean);
+  if(!items.length) return;
+  const boite = document.createElement('div');
+  boite.className = 'menu-reglages';
+  const mq = matchMedia('(max-width:640px)');
+  const hamb = document.getElementById('hamburgerBtn');
+  function placer(){
+    if(mq.matches){ items.forEach(el => boite.appendChild(el)); if(!boite.parentNode) nav.appendChild(boite); }
+    else { items.forEach(el => ctrls.insertBefore(el, hamb)); boite.remove(); }
+  }
+  placer();
+  mq.addEventListener ? mq.addEventListener('change', placer) : mq.addListener(placer);
+})();
 
 const backToTopBtn = document.getElementById('backToTop');
 window.addEventListener('scroll', ()=>{
