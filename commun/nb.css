@@ -704,7 +704,6 @@ html[data-theme="dark"] .nb-ligne-num, html[data-theme="dark"] .nb-ligne-fleche,
 html:not([lang="en"]) .maple-flip:not(.is-red){color:var(--nb-rouge-encre);}
 /* En anglais, le « jaune » du drapeau du Manitoba est du blanc : la feuille y disparaissait sur le
    fond clair de l'en-tête. Elle prend le rouge du champ du drapeau. */
-html[lang="en"] .maple-flip:not(.is-red){color:var(--nb-bleu);}
 html.entete-etroite #dq-topbar .brand .maple-flip,
 html.etroit #dq-topbar .brand .maple-flip{margin-left:0;}
 
@@ -773,53 +772,21 @@ html.etroit #dq-topbar .brand .maple-flip{margin-left:0;}
 .lang-drapeaux:hover .lg{color:var(--gold);}
 
 
-/* ---------- LE DESIGN ANGLAIS : LE DRAPEAU DU MANITOBA (Martin, 4 déc. 2026) ----------
-   L'anglais prend les trois couleurs du drapeau du Manitoba : le rouge du champ (#c8102e) PORTE,
-   le bleu de l'Union Jack (#012169) SIGNALE, le blanc APPELLE. Les jetons gardent leurs noms du
-   N.-B. : ici --nb-bleu porte le rouge et --nb-rouge porte le bleu. Tout passe par html[lang="en"],
-   que dq.js tient à jour. */
+/* ---------- LE DESIGN ANGLAIS : L'ÉCU, ET RIEN D'AUTRE (Martin, 5 déc. 2026) ----------
+   Martin : « on peut mettre les couleurs du français dans les 2 langues, mais on va garder l'icône
+   du drapeau de chaque, respectivement. » L'anglais n'a donc PLUS de palette à lui : il hérite de
+   :root et de html[data-theme="dark"], c'est-à-dire du drapeau franco-manitobain — vert de la
+   plante, or du blé, rouge de la rivière Rouge.
+   Le drapeau du Manitoba reste présent, mais en IMAGE : l'écu (croix de saint Georges au-dessus du
+   bison) s'affiche en couleur dans l'affiche et dans la boîte. Les quatre jetons ci-dessous ne font
+   que couper le masque, puisqu'un masque n'aurait gardé que la silhouette. La bascule de langue
+   continue d'afficher le drapeau de l'autre langue, et le français garde sa plante en « F ». */
 html[lang="en"]{
-  --nb-rouge-encre:#012169;
-  --nb-bleu:#c8102e;
-  --nb-bleu-fonce:#a00d25;
-  --nb-bleu-nuit:#6e0919;
-  --nb-rouge:#012169;
-  --nb-rouge-fonce:#011a52;
-  --nb-jaune:#ffffff;
-  --yellow:#ffffff;
-  --sur-clair:#1d1f20;
-  --gold:#c8102e;
-  --gold-soft:#fbe4e8;
-  --gold-bg:#c8102e;
-  --gold-hover:#a00d25;
-  --gold-pale:#eeaab6;
-  --gold-paler:#fbe4e8;
-  --ink-bg:#6e0919;
-  --nb-surligne:#f6d9de;
-  /* L'écu s'affiche en couleur : pas de masque (voir la fin du fichier). */
   --nb-hero-symbole:none;
   --nb-hero-couleur:transparent;
   --nb-boite-symbole:none;
   --nb-boite-couleur:transparent;
 }
-html[lang="en"][data-theme="dark"]{
-  --nb-rouge-encre:#8fa8e8;
-  --paper:#232425;
-  --paper-2:#2a2b2d;
-  --card:#323336;
-  --line-soft:#46484b;
-  --slate:#a6a8ab;
-  --nb-filet:rgba(255,255,255,.18);
-  --gold:#ff8f9e;
-  --gold-soft:#44464a;
-  --gold-bg:#c8102e;
-  --gold-hover:#a00d25;
-  --ink-bg:#1c1d1f;
-  --nb-bleu-nuit:#1c1d1f;
-  --red-soft:#4a1018;
-}
-html[lang="en"][data-theme="dark"] .band-yellow{--gold:#c8102e; --gold-soft:#fbe4e8;}
-html[lang="en"][data-theme="dark"] .band-blue{--gold:#ffffff;}
 
 /* L'en-tête : pas de fleur de lys devant le nom. */
 html[lang="en"] .brand-text .brand-title::before{content:none;}
@@ -827,38 +794,10 @@ html[lang="en"] .brand-text .brand-title::before{content:none;}
 /* L'affiche : chiffres sur l'or, chapô sans surligneur (la rose vient de --nb-symbole). */
 html[lang="en"] #view-apercu .hero-h1::after{right:-6px; bottom:-2px; width:250px; height:125px;}
 html[lang="en"] .nb-boite.promo-accueil::after{top:-6px; right:-10px; width:130px; height:65px;}
-html[lang="en"] #view-apercu .hero-manifesto p b{background:none; padding:0; color:var(--ink);}
-/* Le drapeau du Manitoba n'a pas de jaune : la bande des chiffres prend le bleu de l'Union Jack,
-   texte blanc, plutôt que le blanc du jeton « jaune », qui l'aurait effacée. */
-html[lang="en"] #view-apercu .stat-band{background:var(--nb-rouge); color:#fff;}
-html[lang="en"] #view-apercu .stat-cell + .stat-cell{border-color:rgba(255,255,255,.26);}
-html[lang="en"] #view-apercu .stat-cell b,
-html[lang="en"] #view-apercu .stat-cell span{color:#fff;}
 
-/* Le bandeau d'état : jaune pâle, texte rouge foncé. */
-html[lang="en"] #view-apercu .calendar-box.nb-etat,
-html[lang="en"] #view-apercu .calendar-box.nb-etat .status{color:var(--nb-bleu-fonce);}
-html[lang="en"][data-theme="dark"] #view-apercu .calendar-box.nb-etat{background:#44464a;}
-html[lang="en"][data-theme="dark"] #view-apercu .calendar-box.nb-etat,
-html[lang="en"][data-theme="dark"] #view-apercu .calendar-box.nb-etat .status{color:#f0f0f1;}
 
-/* Les étapes des projets récents : pastille jaune pâle. */
-html[lang="en"] .nb-ligne-etape{background:#fff1d4; color:#6b4a00;}
-html[lang="en"] .nb-ligne-sanctionne{background:#1d1f20; color:#fff;}
 
-/* Les deux boîtes : la commandite en or. */
-html[lang="en"] .nb-boite.promo-accueil .promo-compte .account-btn{background:transparent;}
-html[lang="en"] .nb-boite.nb-commandite{background:var(--nb-jaune); color:#1d1f20;}
-html[lang="en"] .nb-boite.nb-commandite .promo-sur{color:var(--nb-bleu-fonce);}
-html[lang="en"] .nb-boite.nb-commandite h2,
-html[lang="en"] .nb-boite.nb-commandite .promo-texte,
-html[lang="en"] .nb-commandite-villes{color:#1d1f20;}
-html[lang="en"] #view-apercu .nb-boite.nb-commandite .hero-cta{background:var(--nb-rouge); color:#fff;}
-html[lang="en"] #view-apercu .nb-boite.nb-commandite .hero-cta:hover{background:var(--nb-rouge-fonce); color:#fff;}
 
-/* Le pied : filet rouge à gauche, jaune à droite. */
-html[lang="en"] footer::before{background:linear-gradient(90deg, var(--nb-rouge) 0 33.333%, transparent 33.333% 66.666%, var(--nb-jaune) 66.666%);}
-html[lang="en"][data-theme="dark"] .nb-ligne-sur{color:#9db4ff;}
 
 /* « Cities » à côté du nom, en anglais : la pastille rouge, plus grosse (Martin). */
 html[lang="en"] .brand .city-flip{height:32px; padding:0 16px; border-radius:16px !important; font-size:13px; gap:7px;}
