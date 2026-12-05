@@ -7,7 +7,14 @@
 # 10 Go du forfait gratuit). Comparé au dernier déploiement réussi ; si git ne le trouve pas
 # (clone partiel), git échoue et on déploie par prudence.
 
-git diff --quiet "${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}" HEAD -- . \
+# PREMIER DÉPLOIEMENT DU PROJET (dossiermanitoba, 5 déc. 2026). Vercel ne donne pas de SHA
+# précédent tant qu'aucun déploiement n'a réussi. L'ancienne solution de rechange comparait
+# HEAD^ à HEAD : si le dernier commit ne touchait que des scripts ou un workflow, le tout
+# premier déploiement était sauté et le projet neuf restait sans une seule page servie, sans
+# rien qui l'explique dans Vercel. Rien en ligne, donc rien à comparer : on déploie.
+[ -z "$VERCEL_GIT_PREVIOUS_SHA" ] && exit 1
+
+git diff --quiet "$VERCEL_GIT_PREVIOUS_SHA" HEAD -- . \
   ':(exclude,glob)**/*.md' \
   ':(exclude,glob)**/scripts/**' \
   ':(exclude,glob)**/scrapers/**' \
