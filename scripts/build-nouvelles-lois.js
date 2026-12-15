@@ -91,7 +91,7 @@ function aLEtude(bills) {
       <div class="nl-etude-liste">
 ${liste.map((b) => {
       const fiche = `/projets-de-loi/${b.num}-${b.legislature}-${b.introSession}`;
-      return `        <details class="nl-etude-carte">
+      return `        <details class="nl-etude-carte" name="nl-etude-projet">
           <summary>
             <span class="nl-etude-num">${deux(`Projet de loi ${h(b.num)}`, `Bill ${h(b.num)}`)}</span>
             <span class="nl-etude-nom">${deux(h(b.title), h(b.titleEn || b.title))}</span>
