@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-15",
+    "volet": "villes",
+    "fr": {
+      "titre": "Représentez votre ville : Steinbach, Winkler et Morden reviennent en rouge",
+      "texte": "Les trois villes dont le site refuse la lecture automatique reviennent dans le tableau, marquées « Bloquée ». On écrit à leur greffe pour demander l’accès."
+    },
+    "en": {
+      "titre": "Represent your city: Steinbach, Winkler and Morden back in red",
+      "texte": "The three cities whose website refuses automated reading are back in the table, marked “Blocked”. We are writing to their clerks to ask for access."
+    }
+  },
+  {
+    "date": "2026-12-15",
     "volet": "site",
     "fr": {
       "titre": "Loi + : les 33 projets à l’étude, rangés par sujet et par couleur",
