@@ -167,8 +167,9 @@
          loi, et /votes reste lié du pied de page et de la page des projets. -->
     <!-- N.-B. : l'onglet Archives, comme chez DQ (Martin, 9 nov. 2026), même avant la première
          législature terminée. Toujours pas de page Promesses : aucune promesse du N.-B. -->
-    <a href="/archives" data-view="archives"><span class="n">03</span><span data-i18n="nav.archives">Archives</span></a>
-    <a href="/lexique" data-view="lexique"><span class="n">04</span><span data-i18n="nav.lexique">Lexique</span></a>
+    <a href="/nouvelles-lois" data-view="nouvelles-lois"><span class="n">03</span><span data-i18n="nav.nouvelleslois">Loi +</span></a>
+    <a href="/archives" data-view="archives"><span class="n">04</span><span data-i18n="nav.archives">Archives</span></a>
+    <a href="/lexique" data-view="lexique"><span class="n">05</span><span data-i18n="nav.lexique">Lexique</span></a>
     <a href="/mon-dossier" data-view="mondossier" class="nav-mondossier"><span class="n">★</span><span data-i18n="nav.mondossier">Mon dossier</span></a>
     <!-- Le menu des villes a quitté la barre d'onglets le 9 novembre 2026 : il est redevenu la
          pastille à côté du nom du site, comme chez DossierQuébec. Voir .brand plus haut. -->
@@ -271,6 +272,8 @@ function goToFederal(evt){
       <ol class="maj-liste" id="journalListe" aria-live="polite"></ol>
     <div class="prerendu" data-prerendu="journal">
       <ul aria-label="Mises à jour du site">
+        <li><span class="pr-meta">14 décembre 2026 —</span> <b>Loi + : les nouvelles lois de 2026, mois par mois</b> Un nouvel onglet, Loi +, résume en quelques phrases chaque loi sanctionnée depuis janvier 2026, mois par mois. Chaque boîte dit ce qui s’applique déjà et ce qui reste à venir, avec un lien vers le texte officiel. Pour commencer : 57 lois.</li>
+        <li><span class="pr-meta">14 décembre 2026 —</span> <b>Ce que le site n’a pas, dit à l’accueil</b> Sous les projets de loi récents, une légende dit ce que DossierManitoba ne peut pas montrer : les votes nominatifs, le Hansard, les député·e·s, le Conseil des ministres, les motions, les pétitions et le calendrier. Le Manitoba ne les publie que sur un site qui interdit à nos robots de le lire.</li>
         <li><span class="pr-meta">4 décembre 2026 —</span> <b>Premiers pas de DossierManitoba</b> Les 272 projets de loi des quatre sessions de la 43e législature sont en place, avec leurs titres officiels en français et en anglais, les lois sanctionnées et leur date de sanction. Ce que le site n'a pas : les votes nominatifs, les député·e·s et le Conseil des ministres — le Manitoba ne les publie que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.</li>
       </ul>
       <p class="pr-note">Du plus récent au plus ancien.</p>
@@ -296,6 +299,9 @@ function goToFederal(evt){
        chacune (projets de loi, votes), dessinées par commun/dq.js (renderArchives) depuis
        data/archives/index.json. La 61e y entrera seule à l'ouverture de la 62e ; d'ici là, la
        page le dit. Pas de promesses ni d'anciens ministres, contrairement à DQ. -->
+  <!-- LES NOUVELLES LOIS (14 déc. 2026, repris de DossierQuébec) : scripts/build-nouvelles-lois.js. -->
+  
+
   
 
   <!-- LEXIQUE (fusion : personnes, lexique, apropos) -->
@@ -343,6 +349,7 @@ function goToFederal(evt){
     <a href="/" data-i18n="nav.apercu">Aperçu</a>
     <a href="/projets-de-loi" data-i18n="nav.projets">Projets de loi</a>
     <a href="/archives" data-i18n="nav.archives">Archives</a>
+    <a href="/nouvelles-lois" data-i18n="fil.nouvelleslois">Nouvelles lois</a>
     <a href="/lexique" data-i18n="nav.lexique">Lexique</a>
     <a href="/sources" data-i18n="fil.bd">Mises à jour du site</a>
     <a href="/mon-dossier" data-i18n="nav.mondossier">Mon dossier</a>

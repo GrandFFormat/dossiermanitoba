@@ -180,8 +180,9 @@
          loi, et /votes reste lié du pied de page et de la page des projets. -->
     <!-- N.-B. : l'onglet Archives, comme chez DQ (Martin, 9 nov. 2026), même avant la première
          législature terminée. Toujours pas de page Promesses : aucune promesse du N.-B. -->
-    <a href="/archives" data-view="archives"><span class="n">03</span><span data-i18n="nav.archives">Archives</span></a>
-    <a href="/lexique" data-view="lexique"><span class="n">04</span><span data-i18n="nav.lexique">Lexique</span></a>
+    <a href="/nouvelles-lois" data-view="nouvelles-lois"><span class="n">03</span><span data-i18n="nav.nouvelleslois">Loi +</span></a>
+    <a href="/archives" data-view="archives"><span class="n">04</span><span data-i18n="nav.archives">Archives</span></a>
+    <a href="/lexique" data-view="lexique"><span class="n">05</span><span data-i18n="nav.lexique">Lexique</span></a>
     <a href="/mon-dossier" data-view="mondossier" class="nav-mondossier"><span class="n">★</span><span data-i18n="nav.mondossier">Mon dossier</span></a>
     <!-- Le menu des villes a quitté la barre d'onglets le 9 novembre 2026 : il est redevenu la
          pastille à côté du nom du site, comme chez DossierQuébec. Voir .brand plus haut. -->
@@ -329,6 +330,8 @@ function goToFederal(evt){
     </div>
     </div>
     <p class="nb-recents-source" data-i18n="apercu.source">Source officielle : <a href="https://web2.gov.mb.ca/bills/" target="_blank" rel="noopener">web2.gov.mb.ca</a></p>
+    <!-- Légende demandée par Martin le 14 déc. 2026 : dire sur l'aperçu ce que le site n'a pas, et pourquoi. -->
+    <p class="nb-recents-source nb-manque"><span class="fr-txt"><b>Ce que le site n’a pas :</b> les votes nominatifs, le Hansard (le compte rendu des débats), les fiches des député·e·s, le Conseil des ministres, les motions, les pétitions, le calendrier des séances et les étapes datées des projets de la session en cours. Le Manitoba ne les publie que sur www.gov.mb.ca, dont le fichier robots.txt interdit aux robots de ce site de le lire. On s’en tient donc à web2.gov.mb.ca, qui publie les projets de loi et les lois. <a href="/regles">Pourquoi on respecte cette interdiction</a></span><span class="en-txt"><b>What this site does not have:</b> recorded votes, Hansard (the record of debates), MLA profiles, the Cabinet, motions, petitions, the sitting calendar and the dated stages of bills in the current session. Manitoba publishes them only on www.gov.mb.ca, whose robots.txt file forbids this site’s robots from reading it. So we stick to web2.gov.mb.ca, which publishes bills and Acts. <a href="/regles">Why we respect this ban</a></span></p>
     </div>
 
     <aside class="nb-recents-cote">
@@ -412,6 +415,9 @@ function goToFederal(evt){
        chacune (projets de loi, votes), dessinées par commun/dq.js (renderArchives) depuis
        data/archives/index.json. La 61e y entrera seule à l'ouverture de la 62e ; d'ici là, la
        page le dit. Pas de promesses ni d'anciens ministres, contrairement à DQ. -->
+  <!-- LES NOUVELLES LOIS (14 déc. 2026, repris de DossierQuébec) : scripts/build-nouvelles-lois.js. -->
+  
+
   
 
   <!-- LEXIQUE (fusion : personnes, lexique, apropos) -->
@@ -459,6 +465,7 @@ function goToFederal(evt){
     <a href="/" data-i18n="nav.apercu">Aperçu</a>
     <a href="/projets-de-loi" data-i18n="nav.projets">Projets de loi</a>
     <a href="/archives" data-i18n="nav.archives">Archives</a>
+    <a href="/nouvelles-lois" data-i18n="fil.nouvelleslois">Nouvelles lois</a>
     <a href="/lexique" data-i18n="nav.lexique">Lexique</a>
     <a href="/sources" data-i18n="fil.bd">Mises à jour du site</a>
     <a href="/mon-dossier" data-i18n="nav.mondossier">Mon dossier</a>
