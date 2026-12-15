@@ -16,6 +16,7 @@
 // Usage : node scripts/build-section-pages.js   (appelé par scripts/refresh.js)
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { nouvellesLois } from './build-nouvelles-lois.js';
 import { slugMinistre } from './build-minister-pages.js';
 import { PAGES_EN } from './pages-en.js';
 
@@ -223,6 +224,15 @@ const PAGES = [
     fil: 'Représentez votre ville', cle: 'fil.rtv', frequence: 'monthly', priorite: '0.6',
   },
   {
+    // Les lois sanctionnées depuis janvier 2026, mois par mois (14 déc. 2026, repris de DossierQuébec) :
+    // scripts/build-nouvelles-lois.js et data/nouvelles-lois.json. Onglet « Loi + ».
+    fichier: 'nouvelles-lois.html', vue: 'nouvelles-lois', onglet: 'nouvelles-lois', url: '/nouvelles-lois',
+    donnees: [],
+    title: "Nouvelles lois du Manitoba, mois par mois — DossierManitoba",
+    desc: "Chaque loi du Manitoba sanctionnée depuis janvier 2026, mois par mois : ce qu'elle change, ce qui est déjà en vigueur et ce qui reste à venir.",
+    fil: "Nouvelles lois", cle: 'fil.nouvelleslois', frequence: 'weekly', priorite: '0.8',
+  },
+  {
     // Les législatures terminées (N.-B., 9 nov. 2026, comme chez DQ) : leurs projets de loi et leurs
     // votes. La liste se dessine depuis data/archives/index.json ; vide jusqu'à la 62e législature.
     fichier: 'archives.html', vue: 'archives', onglet: 'archives', url: '/archives',
@@ -390,6 +400,7 @@ function prerendus(valeurs, en = false) {
     return s ? `<a href="/projets-de-loi/${s}">${sujet}</a>` : sujet;
   };
   return {
+    nouvellesLois: nouvellesLois(valeurs.bills),
     apercuBills: bloc('apercuBills', en ? 'Recently active bills' : 'Projets de loi récemment actifs', bills.slice(0, 4).map((b) => projet(b, en)),
       `${source}${en ? ":" : " :"} ${ASSNAT}.`),
     // ministresGrid, deputesList, votesList et newsList sont retirées le 4 déc. 2026 avec leurs vues :
@@ -808,6 +819,7 @@ const EN = {
   "/": ["Manitoba’s Legislative Assembly in plain language — DossierManitoba", "Manitoba’s bills in plain language: the official title in both languages, the explanatory note by the Assembly’s own drafters, and the laws given assent."],
   "/projets-de-loi": ["Manitoba bills — DossierManitoba", "Bills before Manitoba’s Legislative Assembly, session by session: the official title in English and French, the laws given assent, and a link to the official text."],
   "/represente-ta-ville": ["Represent your city — DossierManitoba", "Put your city council’s decisions in plain language on DossierManitoba: how it works, what it costs, and the price for every Manitoba city."],
+  "/nouvelles-lois": ["New laws in Manitoba, month by month — DossierManitoba", "Every Manitoba law given Royal Assent since January 2026, month by month: what it changes, what is already in force and what is still to come."],
   "/archives": ["Legislative Assembly archives — DossierManitoba", "Past legislatures of Manitoba’s Legislative Assembly: their bills as they stood at the end of the last session."],
   "/lexique": ["Legislative Assembly glossary — DossierManitoba", "First reading, royal assent, bill of form: the vocabulary of Manitoba’s Legislative Assembly explained simply, with sources."],
   "/benevoles": ["Volunteers: bill summaries — DossierManitoba", "Help pair the official explanatory note of Manitoba’s bills with summaries written and reviewed by people, on r/DossierCanada."],

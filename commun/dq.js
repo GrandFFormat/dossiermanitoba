@@ -181,6 +181,7 @@ function renderArchives(){
 /* ---------------- I18N ---------------- */
 const translations = {
   fr: {
+    'fil.nouvelleslois':"Nouvelles lois",'nav.nouvelleslois':"Loi +",'sujet.nouvelleslois':"Les nouvelles lois du Manitoba",'nlhero.l1':"Ce qui a changé,",'nlhero.l2':"mois par mois.",'nlhero.sub':"<b>Chaque loi du Manitoba sanctionnée depuis janvier 2026, en quelques phrases.</b> Une loi sanctionnée n’est pas toujours en vigueur : chaque boîte dit ce qui s’applique déjà et ce qui reste à venir.",
     'nav.close':"Fermer",'nav.villes':"Villes",'nav.rtv':"Représentez votre ville",'nav.apercu':"Aperçu",'nav.ministres':"Ministres",'nav.projets':"Projets de loi",
     'nav.votes':"Votes",'nav.archives':"Archives",'nav.quoideneuf':"Quoi de neuf",'nav.compte':"Compte & à propos",'nav.trouve':"Trouvez votre député",
     'nav.lexique':"Lexique",'nav.personnes':"Qui gravite autour",'nav.petitions':"Pétitions",'nav.apropos':"D'où viennent ces données",
@@ -208,6 +209,7 @@ const translations = {
     'footer.source':"Code source",
   },
   en: {
+    'fil.nouvelleslois':"New laws",'nav.nouvelleslois':"Law +",'sujet.nouvelleslois':"Manitoba's new laws",'nlhero.l1':"What changed,",'nlhero.l2':"month by month.",'nlhero.sub':"<b>Every Manitoba law given Royal Assent since January 2026, in a few sentences.</b> A law that has received Royal Assent is not always in force: each box says what already applies and what is still to come.",
     // 225 lignes retirées le 4 déc. 2026 : des clés anglaises que plus aucune page n'appelle.
     // C'était le texte de DossierQuébec — l'Assemblée nationale, les 125 député·e·s, le
     // Carrefour Lobby Québec, les promesses des partis québécois — plus les pages retirées
@@ -5592,8 +5594,8 @@ async function rtvEnvoyer(f){
   }
 }
 
-const VIEW_SLUGS = { apercu:'/', projets:'/projets-de-loi', archives:'/archives', ancien:'/archives', lexique:'/lexique', represente:'/represente-ta-ville', promesses:'/promesses', bd:'/sources', mondossier:'/mon-dossier', regles:'/regles', benevoles:'/benevoles', abonnement:'/abonnement' };
-const SLUG_VIEWS = { '':'apercu', 'projets-de-loi':'projets', 'archives':'archives', 'archives/':'ancien', 'lexique':'lexique', 'represente-ta-ville':'represente', 'promesses':'promesses', 'sources':'bd', 'mon-dossier':'mondossier', 'regles':'regles', 'benevoles':'benevoles', 'abonnement':'abonnement' };
+const VIEW_SLUGS = { apercu:'/', projets:'/projets-de-loi', 'nouvelles-lois':'/nouvelles-lois', archives:'/archives', ancien:'/archives', lexique:'/lexique', represente:'/represente-ta-ville', promesses:'/promesses', bd:'/sources', mondossier:'/mon-dossier', regles:'/regles', benevoles:'/benevoles', abonnement:'/abonnement' };
+const SLUG_VIEWS = { '':'apercu', 'projets-de-loi':'projets', 'nouvelles-lois':'nouvelles-lois', 'archives':'archives', 'archives/':'ancien', 'lexique':'lexique', 'represente-ta-ville':'represente', 'promesses':'promesses', 'sources':'bd', 'mon-dossier':'mondossier', 'regles':'regles', 'benevoles':'benevoles', 'abonnement':'abonnement' };
 // Titres ANGLAIS seulement : le français vient du <title> de la page (voir syncTitle).
 const PAGE_META = {
   bd:        { en:"Site updates — DossierManitoba" },
@@ -5602,6 +5604,7 @@ const PAGE_META = {
   lexique:   { en:"Legislative Assembly glossary — DossierManitoba" },
   represente:{ en:"Represent your city — DossierManitoba" },
   archives:  { en:"Legislative Assembly archives — DossierManitoba" },   // N.-B.
+  'nouvelles-lois': { en:"New laws in Manitoba, month by month — DossierManitoba" },
   // La page existe, ses données sont vides : rien n'a été relevé pour le Manitoba.
   promesses: { en:"Election promises — DossierManitoba" },
   mondossier:{ en:"My file — DossierManitoba" },
