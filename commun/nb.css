@@ -1152,3 +1152,21 @@ html.etroit .city-flip{padding:0 6px;}
 .nl-liens a.nl-fiche:hover{background:#131313; color:var(--yellow);}
 .nl-accueil{display:grid; gap:28px; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); margin:0 0 34px;}
 .nl-prive{padding:2px 8px; border:2px solid var(--line-soft); color:var(--slate);}
+
+/* ÉTAPE INCONNUE — un projet déposé dont l'Assemblée ne publie pas l'état daté.
+   Fond gris et trait pointillé : le lecteur voit d'un coup d'œil qu'on ne suit pas
+   son cheminement, au lieu de le déduire d'une pastille. La pastille suit, sinon
+   l'or dirait « on sait où il est rendu ». Jetons seulement, le thème sombre suit. */
+.bill.bill-etape-inconnue{
+  /* Pas --line-soft : en thème sombre ce jeton est un vert, pas un gris, et la boîte
+     devenait verte. Un mélange de la couleur de la carte et du gris du texte reste
+     terne dans les deux thèmes sans jeton de plus. */
+  background:color-mix(in srgb, var(--slate) 12%, var(--card));
+  border-style:dashed;
+  border-color:var(--slate);
+}
+.bill.bill-etape-inconnue .status-pill.status-encours{
+  background:transparent; color:var(--slate);
+  border:2px dashed var(--slate);
+}
+.bill.bill-etape-inconnue .num{color:var(--slate);}

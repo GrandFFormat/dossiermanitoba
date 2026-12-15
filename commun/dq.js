@@ -4184,10 +4184,18 @@ function billCard(b, ctx){
       <span class="bill-share-label">${isEn ? 'Share:' : 'Partager :'}</span>
       ${shareCtrls}
     </div>${boiteAbonnement(isEn)}`;
+  // Un projet en cours dont on ne connaît pas l'étape : l'Assemblée ne publie pas
+  // d'état daté qu'on puisse lire. La carte le dit visuellement (fond gris, trait
+  // pointillé) au lieu de laisser croire qu'on suit son cheminement. Là où les
+  // étapes sont connues (Alberta, Saskatchewan, N.-B.), step est un nombre et rien
+  // ne change. On se fie à step plutôt qu'à etapesConnues, qui n'est pas repris dans
+  // data/site/bills.json : même résultat, zéro octet de plus à télécharger.
+  const etapeInconnue = b.status === 'encours' && (b.step === null || b.step === undefined);
+
   // Les votes ne sont plus affichés sur les cartes de projets de loi — le
   // détail complet (décomptes + qui a voté quoi) vit dans l'onglet Votes.
   return `
-    <div class="bill" onclick="toggleBillSummary('${domId}', event)">
+    <div class="bill${etapeInconnue ? ' bill-etape-inconnue' : ''}" onclick="toggleBillSummary('${domId}', event)">
       <div class="head">
         <span class="num">${billLabel}</span>
         <div class="bill-head-main">
