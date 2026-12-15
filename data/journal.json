@@ -3,12 +3,12 @@
     "date": "2026-12-15",
     "volet": "site",
     "fr": {
-      "titre": "Loi + : un dépliant pour les 33 projets à l’étude, juste avant les lois",
-      "texte": "Un dépliant fermé s’ouvre sur les projets déposés à l’Assemblée qui ne sont pas encore adoptés, en boîtes grises à contour pointillé, chacune menant à sa fiche. Il est posé entre le menu des mois et la première série de lois, pour que la page montre d’abord ce qui a changé. Le contour pointillé les distingue du gris plein de « Pas encore en vigueur », qui désigne une loi déjà adoptée."
+      "titre": "Loi + : les 33 projets à l’étude, avec leur résumé, juste avant les lois",
+      "texte": "Un dépliant fermé s’ouvre sur les projets déposés à l’Assemblée qui ne sont pas encore adoptés, en boîtes grises à contour pointillé. Chaque boîte s’ouvre à son tour sur le résumé en langage clair du projet, sans quitter la page ; le lien vers la fiche complète reste au bas. Le tout est posé entre le menu des mois et la première série de lois. Le contour pointillé distingue ces projets du gris plein de « Pas encore en vigueur », qui désigne une loi déjà adoptée."
     },
     "en": {
-      "titre": "Law +: a drop-down for the 33 bills under study, just before the laws",
-      "texte": "A closed drop-down opens onto the bills introduced in the Assembly that have not yet passed, in grey boxes with a dashed outline, each one linking to its own page. It sits between the month menu and the first batch of laws, so the page shows what changed first. The dashed outline sets them apart from the solid grey of “Not yet in force”, which marks a law that has already passed."
+      "titre": "Law +: the 33 bills under study, with their summaries, just before the laws",
+      "texte": "A closed drop-down opens onto the bills introduced in the Assembly that have not yet passed, in grey boxes with a dashed outline. Each box opens in turn onto the bill’s plain-language summary, without leaving the page; the link to the full page stays at the bottom. The whole thing sits between the month menu and the first batch of laws. The dashed outline sets these bills apart from the solid grey of “Not yet in force”, which marks a law that has already passed."
     }
   },
   {

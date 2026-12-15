@@ -57,6 +57,18 @@ function carte(l, b, jour) {
         <p class="nl-sanction">${deux(`Sanctionnée le ${date(l.sanction, 'fr')}${fr ? ` · ${h(fr)}` : ''}`, `Royal Assent on ${date(l.sanction, 'en')}${en ? ` · ${h(en)}` : ''}`)}</p>
       </article>`;
 }
+// Les résumés en langage clair ne sont pas dans data/site/bills.json : ils vivent à part,
+// dans data/bills-resumes-{fr,en}.json, indexés par id de projet, et sont déjà du HTML de
+// liste fabriqué par nous. On les reprend tels quels. Pas de résumé = rien ne sort.
+// Les deux langues passent par des <div> : un <ul> dans un <span> n'est pas du HTML valide.
+const deuxBloc = (fr, en) => `<div class="fr-txt" lang="fr">${fr}</div><div class="en-txt" lang="en">${en}</div>`;
+const RESUMES = (f) => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return {}; } };
+const RES_FR = RESUMES('data/bills-resumes-fr.json'), RES_EN = RESUMES('data/bills-resumes-en.json');
+function puces(id) {
+  const a = String(RES_FR[id] || '').trim(), b = String(RES_EN[id] || '').trim();
+  if (!a && !b) return '';
+  return deuxBloc(a, b);
+}
 
 // LES PROJETS À L'ÉTUDE — un dépliant FERMÉ, posé juste au-dessus du premier mois (Martin,
 // 15 déc. 2026). Ouvert, 33 boîtes faisaient onze rangées avant « Octobre 2026 », et sur un
@@ -77,10 +89,22 @@ function aLEtude(bills) {
         "Déposés à l'Assemblée, pas encore adoptés. L'étape exacte de chacun est inconnue : l'Assemblée ne publie l'état daté des projets que sur un site fermé à nos outils. Les lois qui suivent, elles, sont sanctionnées.",
         'Introduced in the Assembly, not yet passed. The exact stage of each one is unknown: the Assembly publishes dated bill status only on a site closed to our tools. The laws below have received Royal Assent.')}</p>
       <div class="nl-etude-liste">
-${liste.map((b) => `        <a class="nl-etude-carte" href="/projets-de-loi/${b.num}-${b.legislature}-${b.introSession}">
-          <span class="nl-etude-num">${deux(`Projet de loi ${h(b.num)}`, `Bill ${h(b.num)}`)}</span>
-          <span class="nl-etude-nom">${deux(h(b.title), h(b.titleEn || b.title))}</span>
-        </a>`).join('\n')}
+${liste.map((b) => {
+      const fiche = `/projets-de-loi/${b.num}-${b.legislature}-${b.introSession}`;
+      return `        <details class="nl-etude-carte">
+          <summary>
+            <span class="nl-etude-num">${deux(`Projet de loi ${h(b.num)}`, `Bill ${h(b.num)}`)}</span>
+            <span class="nl-etude-nom">${deux(h(b.title), h(b.titleEn || b.title))}</span>
+          </summary>
+          <div class="nl-etude-corps">
+            ${puces(b.id)}
+            <p class="nl-etude-src">${deux(
+              `Source : ${h(b.summarySource || "note explicative officielle de l'Assemblée")}.`,
+              `Source: ${h(b.summarySourceEn || b.summarySource || 'official explanatory note from the Assembly')}.`)}</p>
+            <p class="nl-etude-lien"><a href="${fiche}">${deux('Voir la fiche complète →', 'See the full page →')}</a></p>
+          </div>
+        </details>`;
+    }).join('\n')}
       </div>
     </details>
 `;
