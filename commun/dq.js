@@ -197,7 +197,7 @@ const translations = {
     'h.personnes':"Qui gravite autour de l'Assemblée",
     'h.petitions':"Pétitions à l'Assemblée législative",
     'h.apropos':"D'où viennent ces données, et comment aller plus loin",
-    'ph.searchBills':"Numéro, titre ou mot-clé…",
+    'ph.searchBills':"Numéro, titre, parrain ou mot-clé…",
     // Voir la note du côté anglais : la bande « C'est quoi, challenger ? » change de deuxième
     // ligne pendant la dissolution. Le français a besoin de SA clé, sinon applyLanguage
     // retombe sur le texte écrit dans le HTML — celui qui promet une pétition.
@@ -230,7 +230,7 @@ const translations = {
     'h.personnes':"Who's involved around the Assembly",
     'h.petitions':"Petitions to the Legislative Assembly",
     'h.apropos':"Where this data comes from, and how to go further",
-    'ph.searchBills':"Number, title or keyword…",
+    'ph.searchBills':"Number, title, sponsor or keyword…",
     // Refonte brutaliste — heroes de vues et bandes explicatives
     'hero.l1':"Who sits,",
     'hero.l2':"who legislates,",
