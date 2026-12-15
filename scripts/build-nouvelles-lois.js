@@ -57,6 +57,25 @@ function carte(l, b, jour) {
         <p class="nl-sanction">${deux(`Sanctionnée le ${date(l.sanction, 'fr')}${fr ? ` · ${h(fr)}` : ''}`, `Royal Assent on ${date(l.sanction, 'en')}${en ? ` · ${h(en)}` : ''}`)}</p>
       </article>`;
 }
+// LES SUJETS. Sept groupes, faits à la main en lisant le titre de chaque projet : chacun
+// est rangé d'après LA LOI QU'IL MODIFIE, pas d'après ce qu'on devine de son intention.
+// Ce classement est le nôtre, pas celui de l'Assemblée, et la page le dit. Un numéro absent
+// de la liste sort sans sujet et garde le gris : on n'invente pas un groupe pour le remplir.
+const SUJETS = {
+  justice: { nums: [3, 6, 200, 204], fr: 'Justice et sécurité', en: 'Justice and safety' },
+  logement: { nums: [5, 209], fr: 'Logement et bâtiment', en: 'Housing and buildings' },
+  route: { nums: [205, 210, 216, 217, 218, 225], fr: 'Route et transport', en: 'Roads and transport' },
+  sante: { nums: [7, 208, 213, 219, 220], fr: 'Santé et travail', en: 'Health and work' },
+  argent: { nums: [201, 211, 214, 215, 222, 223], fr: 'Argent public et démocratie', en: 'Public money and democracy' },
+  dates: { nums: [206, 207, 224, 226, 227, 228], fr: 'Journées commémoratives', en: 'Commemorative days' },
+  terre: { nums: [2, 4, 212, 221], fr: 'Terre, énergie et recherche', en: 'Land, energy and research' },
+};
+function sujet(num) {
+  const n = Number(num);
+  for (const [cle, v] of Object.entries(SUJETS)) if (v.nums.includes(n)) return { cle, ...v };
+  return null;
+}
+
 // Les résumés en langage clair ne sont pas dans data/site/bills.json : ils vivent à part,
 // dans data/bills-resumes-{fr,en}.json, indexés par id de projet, et sont déjà du HTML de
 // liste fabriqué par nous. On les reprend tels quels. Pas de résumé = rien ne sort.
@@ -88,12 +107,17 @@ function aLEtude(bills) {
       <p class="nl-etude-note">${deux(
         "Déposés à l'Assemblée, pas encore adoptés. L'étape exacte de chacun est inconnue : l'Assemblée ne publie l'état daté des projets que sur un site fermé à nos outils. Les lois qui suivent, elles, sont sanctionnées.",
         'Introduced in the Assembly, not yet passed. The exact stage of each one is unknown: the Assembly publishes dated bill status only on a site closed to our tools. The laws below have received Royal Assent.')}</p>
+      <p class="nl-etude-note nl-etude-note2">${deux(
+        'Les couleurs regroupent les projets par sujet, selon la loi que chacun modifie. Ce classement est le nôtre, pas celui de l’Assemblée.',
+        'The colours group the bills by subject, based on the act each one amends. This grouping is ours, not the Assembly’s.')}</p>
       <div class="nl-etude-liste">
 ${liste.map((b) => {
       const fiche = `/projets-de-loi/${b.num}-${b.legislature}-${b.introSession}`;
-      return `        <details class="nl-etude-carte" name="nl-etude-projet">
+      const su = sujet(b.num);
+      return `        <details class="nl-etude-carte${su ? ` th-${su.cle}` : ''}" name="nl-etude-projet">
           <summary>
-            <span class="nl-etude-num">${deux(`Projet de loi ${h(b.num)}`, `Bill ${h(b.num)}`)}</span>
+            <span class="nl-etude-num">${deux(`Projet de loi ${h(b.num)}`, `Bill ${h(b.num)}`)}${
+              su ? `<span class="nl-etude-sujet">${deux(h(su.fr), h(su.en))}</span>` : ''}</span>
             <span class="nl-etude-nom">${deux(h(b.title), h(b.titleEn || b.title))}</span>
           </summary>
           <div class="nl-etude-corps">
