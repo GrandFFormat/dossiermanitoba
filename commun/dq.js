@@ -181,7 +181,7 @@ function renderArchives(){
 /* ---------------- I18N ---------------- */
 const translations = {
   fr: {
-    'fil.nouvelleslois':"Nouvelles lois",'nav.nouvelleslois':"Loi +",'sujet.nouvelleslois':"Les nouvelles lois du Manitoba",'nlhero.l1':"Ce qui a changé,",'nlhero.l2':"mois par mois.",'nlhero.sub':"<b>Chaque loi du Manitoba sanctionnée depuis janvier 2026, en quelques phrases.</b> Une loi sanctionnée n’est pas toujours en vigueur : chaque boîte dit ce qui s’applique déjà et ce qui reste à venir.",
+    'fil.nouvelleslois':"Nouvelles lois",'nav.nouvelleslois':"Loi +",'sujet.nouvelleslois':"Les nouvelles lois du Manitoba",'nlhero.l1':"Ce qui a changé,",'nlhero.l2':"mois par mois.",'nlhero.legende':"La Chambre s’est ajournée le 3 décembre 2026 et reprend le 3 mars 2027. Aucune loi nouvelle d’ici là, la dernière sanction royale datant du 29 octobre 2026. Ces dates sont inscrites à la main : l’Assemblée ne publie pas son calendrier dans un format qu’on peut relire automatiquement.",'nlhero.sub':"<b>Chaque loi du Manitoba sanctionnée depuis janvier 2026, en quelques phrases.</b> Une loi sanctionnée n’est pas toujours en vigueur : chaque boîte dit ce qui s’applique déjà et ce qui reste à venir.",
     'nav.close':"Fermer",'nav.villes':"Villes",'nav.rtv':"Représentez votre ville",'nav.apercu':"Aperçu",'nav.ministres':"Ministres",'nav.projets':"Projets de loi",
     'nav.votes':"Votes",'nav.archives':"Archives",'nav.quoideneuf':"Quoi de neuf",'nav.compte':"Compte & à propos",'nav.trouve':"Trouvez votre député",
     'nav.lexique':"Lexique",'nav.personnes':"Qui gravite autour",'nav.petitions':"Pétitions",'nav.apropos':"D'où viennent ces données",
@@ -209,7 +209,7 @@ const translations = {
     'footer.source':"Code source",
   },
   en: {
-    'fil.nouvelleslois':"New laws",'nav.nouvelleslois':"Law +",'sujet.nouvelleslois':"Manitoba's new laws",'nlhero.l1':"What changed,",'nlhero.l2':"month by month.",'nlhero.sub':"<b>Every Manitoba law given Royal Assent since January 2026, in a few sentences.</b> A law that has received Royal Assent is not always in force: each box says what already applies and what is still to come.",
+    'fil.nouvelleslois':"New laws",'nav.nouvelleslois':"Law +",'sujet.nouvelleslois':"Manitoba's new laws",'nlhero.l1':"What changed,",'nlhero.l2':"month by month.",'nlhero.legende':"The House adjourned on December 3, 2026 and returns on March 3, 2027. No new law until then, the last Royal Assent being October 29, 2026. These dates are entered by hand: the Assembly does not publish its calendar in a form that can be read back automatically.",'nlhero.sub':"<b>Every Manitoba law given Royal Assent since January 2026, in a few sentences.</b> A law that has received Royal Assent is not always in force: each box says what already applies and what is still to come.",
     // 225 lignes retirées le 4 déc. 2026 : des clés anglaises que plus aucune page n'appelle.
     // C'était le texte de DossierQuébec — l'Assemblée nationale, les 125 député·e·s, le
     // Carrefour Lobby Québec, les promesses des partis québécois — plus les pages retirées

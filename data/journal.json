@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-15",
+    "volet": "site",
+    "fr": {
+      "titre": "Loi + : la page dit maintenant que la Chambre est ajournée jusqu’au 3 mars",
+      "texte": "La page Loi + porte une légende sous son sous-titre. La Chambre s’est ajournée le 3 décembre 2026 et reprend le 3 mars 2027, donc aucune loi ne sera sanctionnée d’ici là. Sans cette ligne, un lecteur de janvier voyait une dernière loi datée du 29 octobre et pouvait croire que le site avait cessé d’être tenu à jour."
+    },
+    "en": {
+      "titre": "Law +: the page now says the House is adjourned until March 3",
+      "texte": "The Law + page carries a note under its subtitle. The House adjourned on December 3, 2026 and returns on March 3, 2027, so no law will receive Royal Assent before then. Without that line, a reader in January saw a last law dated October 29 and could think the site had stopped being updated."
+    }
+  },
+  {
     "date": "2026-12-14",
     "volet": "site",
     "fr": {
