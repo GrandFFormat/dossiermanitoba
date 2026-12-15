@@ -220,7 +220,7 @@ const PAGES = [
     fichier: 'represente-ta-ville.html', vue: 'represente', onglet: null, url: '/represente-ta-ville',
     donnees: [],
     title: 'Représentez votre ville — DossierManitoba',
-    desc: "Mettez les décisions de votre conseil municipal en langage clair sur DossierManitoba : comment ça marche, ce que ça coûte, et le prix de chaque ville.",
+    desc: "Mettez les décisions de votre conseil municipal en langage clair sur DossierManitoba : comment ça marche, ce que ça coûte et le prix de chaque ville.",
     fil: 'Représentez votre ville', cle: 'fil.rtv', frequence: 'monthly', priorite: '0.6',
   },
   {
@@ -290,7 +290,7 @@ const PAGES = [
     fichier: 'sources.html', vue: 'bd', onglet: null, url: '/sources',
     donnees: ['journal'],
     title: 'Mises à jour du site — DossierManitoba',
-    desc: "Ce qui change sur DossierManitoba, site citoyen indépendant qui rend lisible l’Assemblée législative du Manitoba, et qui est derrière le projet.",
+    desc: "Ce qui change sur DossierManitoba, site citoyen indépendant qui rend lisible l’Assemblée législative du Manitoba et qui est derrière le projet.",
     fil: 'Mises à jour du site', cle: 'fil.bd', frequence: 'weekly', priorite: '0.4',
   },
 ];

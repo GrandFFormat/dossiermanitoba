@@ -58,6 +58,33 @@ function carte(l, b, jour) {
       </article>`;
 }
 
+// LES PROJETS À L'ÉTUDE — le bloc en tête de la page (Martin, 15 déc. 2026 : « met le en
+// haut »). Un projet déposé dont on ignore l'étape n'a pas de mois de sanction et n'a rien
+// changé : il ne peut pas vivre dans la liste par mois. Il vit au-dessus, en boîte grise à
+// contour POINTILLÉ — le gris plein, plus bas, veut déjà dire « pas encore en vigueur »,
+// et deux gris identiques pour deux choses différentes sur la même page serait un piège.
+// Le bloc disparaît tout seul quand aucun projet n'est dans ce cas.
+function aLEtude(bills) {
+  const liste = (bills || [])
+    .filter((b) => b.status === 'encours' && (b.step === null || b.step === undefined))
+    .sort((a, b) => String(a.num).localeCompare(String(b.num), 'en', { numeric: true }));
+  if (!liste.length) return '';
+  const n = liste.length;
+  return `    <section class="nl-etude" aria-labelledby="nl-etude-h">
+      <h2 class="nl-etude-h" id="nl-etude-h">${deux(`${n} projets à l'étude — rien n'a encore changé`, `${n} bills under study — nothing has changed yet`)}</h2>
+      <p class="nl-etude-note">${deux(
+        "Déposés à l'Assemblée, pas encore adoptés. L'étape exacte de chacun est inconnue : l'Assemblée ne publie l'état daté des projets que sur un site fermé à nos outils. Les lois qui suivent, elles, sont sanctionnées.",
+        'Introduced in the Assembly, not yet passed. The exact stage of each one is unknown: the Assembly publishes dated bill status only on a site closed to our tools. The laws below have received Royal Assent.')}</p>
+      <div class="nl-etude-liste">
+${liste.map((b) => `        <a class="nl-etude-carte" href="/projets-de-loi/${b.num}-${b.legislature}-${b.introSession}">
+          <span class="nl-etude-num">${deux(`Projet de loi ${h(b.num)}`, `Bill ${h(b.num)}`)}</span>
+          <span class="nl-etude-nom">${deux(h(b.title), h(b.titleEn || b.title))}</span>
+        </a>`).join('\n')}
+      </div>
+    </section>
+`;
+}
+
 // Rend le HTML posé par le repère <!--PRERENDU:nouvellesLois--> de gabarit.html.
 export function nouvellesLois(bills) {
   const { lois, verifieLe } = JSON.parse(readFileSync('data/nouvelles-lois.json', 'utf8'));
@@ -75,7 +102,7 @@ export function nouvellesLois(bills) {
   const maj = (x) => x[0].toUpperCase() + x.slice(1);
   const compte = { vert: 0, jaune: 0, gouvernement: 0, gris: 0 };
   for (const l of triees) compte[statut(l, jour)]++;
-  return `<p class="nl-compte">${Object.entries(compte).filter(([, n]) => n).map(([s, n]) => `<span class="nl-${s}"><b>${n}</b> ${deux(STATUTS[s][0].toLowerCase(), STATUTS[s][1].toLowerCase())}</span>`).join('')}</p>
+  return `${aLEtude(bills)}<p class="nl-compte">${Object.entries(compte).filter(([, n]) => n).map(([s, n]) => `<span class="nl-${s}"><b>${n}</b> ${deux(STATUTS[s][0].toLowerCase(), STATUTS[s][1].toLowerCase())}</span>`).join('')}</p>
     <nav class="nl-mois" aria-label="Mois / Months">${mois.map((m) => `<a href="#${ancre(m)}">${deux(`${maj(nom(m, 'fr'))} ${m.slice(0, 4)}`, `${nom(m, 'en')} ${m.slice(0, 4)}`)} <small>${triees.filter((l) => l.sanction.startsWith(m)).length}</small></a>`).join('')}</nav>
 ${mois.map((m) => `    <h2 class="nl-titre" id="${ancre(m)}">${deux(`${maj(nom(m, 'fr'))} ${m.slice(0, 4)}`, `${nom(m, 'en')} ${m.slice(0, 4)}`)}</h2>
     <div class="nl-liste">
