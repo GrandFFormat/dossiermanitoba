@@ -3,12 +3,12 @@
     "date": "2026-12-14",
     "volet": "site",
     "fr": {
-      "titre": "Représentez votre ville : les quinze plus grandes villes du Manitoba",
-      "texte": "La page Représentez votre ville liste maintenant les quinze plus grandes villes du Manitoba, de Winnipeg à Altona, avec leur population au recensement de 2021 et leur prix par mois selon la grille. Leurs conditions d’utilisation ne sont pas encore vérifiées."
+      "titre": "Représentez votre ville : les douze villes du Manitoba dont le site nous est ouvert",
+      "texte": "La page Représentez votre ville liste maintenant douze villes du Manitoba, de Winnipeg à Altona, avec leur population au recensement de 2021 et leur prix par mois selon la grille. Le robots.txt de chacune a été vérifié le 14 décembre 2026. Steinbach, Winkler et Morden n’y sont pas parce que leur site refuse la lecture automatique. Les conditions d’utilisation ne sont pas encore vérifiées."
     },
     "en": {
-      "titre": "Represent your city: Manitoba’s fifteen largest cities",
-      "texte": "The Represent your city page now lists Manitoba’s fifteen largest cities, from Winnipeg to Altona, with their 2021 Census population and their monthly price from the grid. Their terms of use have not been checked yet."
+      "titre": "Represent your city: the twelve Manitoba cities whose website is open to us",
+      "texte": "The Represent your city page now lists twelve Manitoba cities, from Winnipeg to Altona, with their 2021 Census population and their monthly price from the grid. The robots.txt of each one was checked on 14 December 2026. Steinbach, Winkler and Morden are not on the list because their website refuses automated reading. The terms of use have not been checked yet."
     }
   },
   {
