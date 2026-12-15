@@ -1,6 +1,18 @@
 [
   {
     "date": "2026-12-14",
+    "volet": "site",
+    "fr": {
+      "titre": "Représentez votre ville : les quinze plus grandes villes du Manitoba",
+      "texte": "La page Représentez votre ville liste maintenant les quinze plus grandes villes du Manitoba, de Winnipeg à Altona, avec leur population au recensement de 2021 et leur prix par mois selon la grille. Leurs conditions d’utilisation ne sont pas encore vérifiées."
+    },
+    "en": {
+      "titre": "Represent your city: Manitoba’s fifteen largest cities",
+      "texte": "The Represent your city page now lists Manitoba’s fifteen largest cities, from Winnipeg to Altona, with their 2021 Census population and their monthly price from the grid. Their terms of use have not been checked yet."
+    }
+  },
+  {
+    "date": "2026-12-14",
     "volet": "assemblee",
     "fr": {
       "titre": "Loi + : les nouvelles lois de 2026, mois par mois",

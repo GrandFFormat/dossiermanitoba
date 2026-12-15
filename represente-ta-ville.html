@@ -271,22 +271,32 @@ function goToFederal(evt){
         </table>
         </details>
 
-        <!-- Manitoba (4 déc. 2026) : le relevé des villes n'est PAS fait. Le tableau qui se trouvait ici
-             classait les quinze plus grandes villes de l'ALBERTA par population, avec les droits relevés
-             pour l'Alberta, sous le titre « Les villes du Manitoba ». Tant que les conditions d'utilisation
-             et le robots.txt de chaque ville manitobaine ne sont pas lus, seule la grille par population
-             ci-dessus est affichée. -->
+        <!-- Manitoba (14 déc. 2026) : les dix villes et les cinq plus grandes « towns », population du
+             recensement de 2021 (Statistique Canada, tableau 98-10-0002). Les municipalités rurales sont
+             exclues, comme en Alberta. Les droits (conditions d'utilisation, robots.txt) ne sont PAS relevés :
+             aucune marque Permission ou Bloquée et pas de légende tant que ce n'est pas fait. -->
         <details class="rtv-menu"><summary class="rtv-menu-titre"><span class="fr-txt">Les villes du Manitoba et leurs prix</span><span class="en-txt">Manitoba cities and their prices</span></summary>
-        <p class="rtv-villes-titre"><b><span class="fr-txt">Les villes du Manitoba ne sont pas encore relevées</span><span class="en-txt">Manitoba cities have not been surveyed yet</span></b>
-          <span class="rtv-archaique-legende"><span class="fr-txt">Avant d'annoncer un prix pour une ville, il faut lire ses conditions d'utilisation et son robots.txt, et vérifier sous quelle forme elle publie ses procès-verbaux. Ce relevé n'est pas fait : la grille ci-dessus dit le prix par tranche de population, et c'est tout ce qu'on peut promettre aujourd'hui.</span><span class="en-txt">Before quoting a price for a city, its terms of use and robots.txt have to be read, and the form in which it publishes its minutes checked. That survey has not been done: the grid above gives the price per population bracket, and that is all we can promise today.</span></span></p>
-        <!-- Retiré le 4 déc. 2026 : le tableau listait les quinze plus grandes villes de
-             l'ALBERTA, avec leurs populations et les droits relevés pour l'Alberta, sous le
-             titre « Les villes du Manitoba ». Voir git, commit 0096667. -->
-        <ul class="rtv-legende">
-          <li class="rtv-permission"><span class="rtv-etat"><span class="fr-txt">Permission</span><span class="en-txt">Permission</span></span> <span class="fr-txt">les conditions d'utilisation de la Ville limitent l'usage à des fins non commerciales ou exigent une permission écrite. On la demande avant de publier.</span><span class="en-txt">the city’s terms of use limit use to non-commercial purposes or require written permission. We ask for it before publishing.</span></li>
-          <li class="rtv-bloquee"><span class="rtv-etat"><span class="fr-txt">Bloquée</span><span class="en-txt">Blocked</span></span> <span class="fr-txt">les procès-verbaux ne sont publiés qu'en PDF et le site répond à un robot par une page de vérification plutôt que par le document. On ne contourne pas.</span><span class="en-txt">the minutes are only published as PDFs and the site answers an automated reader with a challenge page instead of the document. We do not work around that.</span></li>
-        </ul>
-        <p class="rtv-note"><span class="fr-txt">Population du recensement de 2021 (Statistique Canada). Une ville absente de cette liste compte moins de 27&nbsp;000 habitant·e·s, à 50&nbsp;$ par mois.</span><span class="en-txt">Population from the 2021 Census of Canada (Statistics Canada). Any city not on this list has fewer than 27,000 people, at $50 a month.</span></p>
+        <p class="rtv-villes-titre"><b><span class="fr-txt">Les quinze plus grandes</span><span class="en-txt">The fifteen largest</span></b>
+          <span class="rtv-archaique-legende"><span class="fr-txt">Les conditions d’utilisation et le robots.txt de ces villes ne sont pas encore vérifiés. Le prix affiché est celui de la grille, en attendant cette vérification.</span><span class="en-txt">The terms of use and robots.txt of these cities have not been checked yet. The price shown is the grid price, pending that check.</span></span></p>
+        <table class="rtv-villes">
+          <tr><th>#</th><th><span class="fr-txt">Ville</span><span class="en-txt">City</span></th><th><span class="fr-txt">Population (2021)</span><span class="en-txt">Population (2021)</span></th><th><span class="fr-txt">Prix par mois</span><span class="en-txt">Price per month</span></th></tr>
+          <tr><td>1</td><td>Winnipeg</td><td><span class="fr-txt">749 607</span><span class="en-txt">749,607</span></td><td><span class="fr-txt">300 $</span><span class="en-txt">$300</span></td></tr>
+          <tr><td>2</td><td>Brandon</td><td><span class="fr-txt">51 313</span><span class="en-txt">51,313</span></td><td><span class="fr-txt">100 $</span><span class="en-txt">$100</span></td></tr>
+          <tr><td>3</td><td>Steinbach</td><td><span class="fr-txt">17 806</span><span class="en-txt">17,806</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr><td>4</td><td>Winkler</td><td><span class="fr-txt">13 745</span><span class="en-txt">13,745</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr><td>5</td><td>Portage la Prairie</td><td><span class="fr-txt">13 270</span><span class="en-txt">13,270</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr><td>6</td><td>Thompson</td><td><span class="fr-txt">13 035</span><span class="en-txt">13,035</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr><td>7</td><td>Selkirk</td><td><span class="fr-txt">10 504</span><span class="en-txt">10,504</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr><td>8</td><td>Morden</td><td><span class="fr-txt">9 929</span><span class="en-txt">9,929</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr><td>9</td><td>Dauphin</td><td><span class="fr-txt">8 368</span><span class="en-txt">8,368</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr><td>10</td><td>Niverville</td><td><span class="fr-txt">5 947</span><span class="en-txt">5,947</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr><td>11</td><td>Neepawa</td><td><span class="fr-txt">5 685</span><span class="en-txt">5,685</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr><td>12</td><td>The Pas</td><td><span class="fr-txt">5 639</span><span class="en-txt">5,639</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr><td>13</td><td>Stonewall</td><td><span class="fr-txt">5 046</span><span class="en-txt">5,046</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr><td>14</td><td>Flin Flon <span class="fr-txt">(partie manitobaine)</span><span class="en-txt">(Manitoba part)</span></td><td><span class="fr-txt">4 940</span><span class="en-txt">4,940</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+          <tr><td>15</td><td>Altona</td><td><span class="fr-txt">4 267</span><span class="en-txt">4,267</span></td><td><span class="fr-txt">50 $</span><span class="en-txt">$50</span></td></tr>
+        </table>
+        <p class="rtv-note"><span class="fr-txt">Population du recensement de 2021 (Statistique Canada). Les municipalités rurales ne sont pas dans cette liste. Une ville ou une municipalité absente de cette liste compte moins de 50&nbsp;000 habitant·e·s, à 50&nbsp;$ par mois.</span><span class="en-txt">Population from the 2021 Census of Canada (Statistics Canada). Rural municipalities are not on this list. Any city or municipality not on this list has fewer than 50,000 people, at $50 a month.</span></p>
         </details>
 
         <details class="rtv-menu"><summary class="rtv-menu-titre"><span class="fr-txt">Conditions</span><span class="en-txt">Terms</span></summary>

@@ -270,22 +270,32 @@ function goToFederal(evt){
         </tbody></table>
         </details>
 
-        <!-- Manitoba (4 déc. 2026) : le relevé des villes n'est PAS fait. Le tableau qui se trouvait ici
-             classait les quinze plus grandes villes de l'ALBERTA par population, avec les droits relevés
-             pour l'Alberta, sous le titre « Les villes du Manitoba ». Tant que les conditions d'utilisation
-             et le robots.txt de chaque ville manitobaine ne sont pas lus, seule la grille par population
-             ci-dessus est affichée. -->
+        <!-- Manitoba (14 déc. 2026) : les dix villes et les cinq plus grandes « towns », population du
+             recensement de 2021 (Statistique Canada, tableau 98-10-0002). Les municipalités rurales sont
+             exclues, comme en Alberta. Les droits (conditions d'utilisation, robots.txt) ne sont PAS relevés :
+             aucune marque Permission ou Bloquée et pas de légende tant que ce n'est pas fait. -->
         <details class="rtv-menu"><summary class="rtv-menu-titre">Manitoba cities and their prices</summary>
-        <p class="rtv-villes-titre"><b>Manitoba cities have not been surveyed yet</b>
-          <span class="rtv-archaique-legende">Before quoting a price for a city, its terms of use and robots.txt have to be read, and the form in which it publishes its minutes checked. That survey has not been done: the grid above gives the price per population bracket, and that is all we can promise today.</span></p>
-        <!-- Retiré le 4 déc. 2026 : le tableau listait les quinze plus grandes villes de
-             l'ALBERTA, avec leurs populations et les droits relevés pour l'Alberta, sous le
-             titre « Les villes du Manitoba ». Voir git, commit 0096667. -->
-        <ul class="rtv-legende">
-          <li class="rtv-permission"><span class="rtv-etat">Permission</span> the city’s terms of use limit use to non-commercial purposes or require written permission. We ask for it before publishing.</li>
-          <li class="rtv-bloquee"><span class="rtv-etat">Blocked</span> the minutes are only published as PDFs and the site answers an automated reader with a challenge page instead of the document. We do not work around that.</li>
-        </ul>
-        <p class="rtv-note">Population from the 2021 Census of Canada (Statistics Canada). Any city not on this list has fewer than 27,000 people, at $50 a month.</p>
+        <p class="rtv-villes-titre"><b>The fifteen largest</b>
+          <span class="rtv-archaique-legende">The terms of use and robots.txt of these cities have not been checked yet. The price shown is the grid price, pending that check.</span></p>
+        <table class="rtv-villes">
+          <tbody><tr><th>#</th><th>City</th><th>Population (2021)</th><th>Price per month</th></tr>
+          <tr><td>1</td><td>Winnipeg</td><td>749,607</td><td>$300</td></tr>
+          <tr><td>2</td><td>Brandon</td><td>51,313</td><td>$100</td></tr>
+          <tr><td>3</td><td>Steinbach</td><td>17,806</td><td>$50</td></tr>
+          <tr><td>4</td><td>Winkler</td><td>13,745</td><td>$50</td></tr>
+          <tr><td>5</td><td>Portage la Prairie</td><td>13,270</td><td>$50</td></tr>
+          <tr><td>6</td><td>Thompson</td><td>13,035</td><td>$50</td></tr>
+          <tr><td>7</td><td>Selkirk</td><td>10,504</td><td>$50</td></tr>
+          <tr><td>8</td><td>Morden</td><td>9,929</td><td>$50</td></tr>
+          <tr><td>9</td><td>Dauphin</td><td>8,368</td><td>$50</td></tr>
+          <tr><td>10</td><td>Niverville</td><td>5,947</td><td>$50</td></tr>
+          <tr><td>11</td><td>Neepawa</td><td>5,685</td><td>$50</td></tr>
+          <tr><td>12</td><td>The Pas</td><td>5,639</td><td>$50</td></tr>
+          <tr><td>13</td><td>Stonewall</td><td>5,046</td><td>$50</td></tr>
+          <tr><td>14</td><td>Flin Flon (Manitoba part)</td><td>4,940</td><td>$50</td></tr>
+          <tr><td>15</td><td>Altona</td><td>4,267</td><td>$50</td></tr>
+        </tbody></table>
+        <p class="rtv-note">Population from the 2021 Census of Canada (Statistics Canada). Rural municipalities are not on this list. Any city or municipality not on this list has fewer than 50,000 people, at $50 a month.</p>
         </details>
 
         <details class="rtv-menu"><summary class="rtv-menu-titre">Terms</summary>
