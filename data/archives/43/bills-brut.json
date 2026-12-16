@@ -2,7 +2,7 @@
   "source": "https://web2.gov.mb.ca/bills/43-4/index.php",
   "legislature": 43,
   "sessionEnCours": 4,
-  "scrapedAt": "2026-12-04T15:38:27.735Z",
+  "scrapedAt": "2026-12-16T06:38:35.914Z",
   "avis": "Seuls les documents publiés par l'Assemblée législative du Manitoba font foi. Les titres français et anglais sont officiels : le Manitoba légifère dans les deux langues. L'état de chaque projet est déduit de ce que l'index de l'Assemblée affiche — le chapitre des lois quand il est sanctionné — et non d'un relevé d'étapes : celui-ci n'est publié que sur www.gov.mb.ca, dont le robots.txt nous interdit tout le site : il nomme ClaudeBot et anthropic-ai, les agents de ce site, parmi une quinzaine d'autres.",
   "count": 272,
   "bills": [
