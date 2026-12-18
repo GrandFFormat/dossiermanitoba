@@ -13,7 +13,7 @@
 
 ## Assemblée législative du Manitoba
 
-- [Projets de loi](https://dossiermanitoba.ca/projets-de-loi): les 271 projets de loi des 4 sessions de la 43e législature, titre officiel dans les deux langues et lien vers le texte officiel. 151 sont devenus loi.
+- [Projets de loi](https://dossiermanitoba.ca/projets-de-loi): les 271 projets de loi des 4 sessions de la 43e législature, titre officiel dans les deux langues et lien vers le texte officiel. 152 sont devenus loi.
 - Les résumés en langage clair de 261 projets sont la note explicative officielle écrite par les légistes de l'Assemblée et publiée avec le texte du projet, pas un résumé d'IA. Le site le dit sous chaque résumé.
 - [Lexique](https://dossiermanitoba.ca/lexique): le vocabulaire de l'Assemblée législative expliqué simplement.
 - [Les règles du site](https://dossiermanitoba.ca/regles): d'où viennent les données et ce que le site s'interdit.
