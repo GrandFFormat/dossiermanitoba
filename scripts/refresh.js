@@ -49,6 +49,11 @@ const SCRAPERS = [
   // encore sont relus, donc un passage quotidien ne coûte que les nouveaux projets. Douce :
   // un échec ne doit pas bloquer la publication des projets de loi.
   ['Scrape : notes explicatives officielles', ['scrapers/notes.js'], { soft: true }],
+  // « En bref » : une phrase claire par projet, tirée de la note explicative ci-dessus.
+  // Incrémental : un projet qui a déjà sa phrase n’est pas refait, donc un passage quotidien ne
+  // coûte que les nouveaux projets. Douce : sans clé ou si l’API est en panne, le site paraît
+  // quand même, avec les titres officiels à la place des phrases qui manquent.
+  ['« En bref » des projets qui n’en ont pas', ['scrapers/mb-enbref.js'], { soft: true }],
 ];
 
 const failed = [];      // sources critiques → déclenchent l'alerte (run rouge)

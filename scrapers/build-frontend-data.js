@@ -86,7 +86,16 @@ function summaryToHtml(bill) {
 function main() {
   const data = JSON.parse(readFileSync(IN_PATH, 'utf-8'));
 
+  // « En bref » (22 déc. 2026) : la phrase claire écrite par scrapers/mb-enbref.js, à partir de la
+  // note explicative de l’Assemblée. La liste de champs ci-dessous est explicite, donc un champ
+  // ajouté à bills.json n’atteindrait jamais la page sans être nommé ici.
+  const enBref = existsSync('data/bills-enbref.json') ? JSON.parse(readFileSync('data/bills-enbref.json', 'utf-8')) : {};
+
   const bills = data.bills.map((b) => ({
+    enBref: enBref[b.id] ?? null,
+    // Le Manitoba est bilingue officiel : 270 projets sur 271 ont un titre français officiel.
+    // Le dernier n’a que l’anglais, et l’étiquette du titre le dit. Voir commun/dq.js.
+    titreFrOfficiel: Boolean(b.titleFrOfficiel),
     id: b.id,
     num: b.num,
     title: b.title,

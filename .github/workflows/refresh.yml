@@ -18,9 +18,17 @@
 # web2.gov.mb.ca n'a pas de robots.txt et ne demande aucun délai ; on garde quand même 5 s entre
 # deux lectures (DELAI_MS dans scrapers/mb-commun.js).
 #
-# Aucune clé d'API : le site n'a aucun résumé d'IA. Ce qu'il affiche est la note explicative
-# officielle des légistes de l'Assemblée, publiée dans le texte même de chaque projet, et déjà
-# bilingue. Rien à traduire, rien à payer.
+# LES RÉSUMÉS NE VIENNENT PAS DE L'IA. Ce que le site affiche sous chaque projet est la note
+# explicative officielle des légistes de l'Assemblée, publiée dans le texte même du projet, et
+# déjà bilingue. Rien à traduire, rien à payer.
+#
+# UNE SEULE ÉTAPE PAIE : le « En bref » (scrapers/mb-enbref.js, 22 déc. 2026), une phrase claire
+# par projet qui condense cette note officielle et remplace le long titre sur les cartes.
+#   Secret à poser dans le dépôt, Settings > Secrets and variables > Actions :
+#   Nom : ANTHROPIC_API_KEY
+#   Sans lui, l’étape est sautée en douce et le site paraît avec les titres officiels.
+#   Incrémental : une phrase écrite n’est jamais refaite, donc un passage quotidien ne coûte que
+#   les nouveaux projets. Le premier lot complet, 261 projets, a coûté environ 1,30 $ US.
 #
 # Après une publication, IndexNow annonce à Bing (et aux autres moteurs du protocole) les pages
 # dont le <lastmod> est du jour (scripts/indexnow.js --du-jour ; clé publique dans
@@ -71,6 +79,10 @@ jobs:
 
       - name: Rafraîchir toutes les données
         id: refresh
+        # La clé sert à une seule étape, scrapers/mb-enbref.js : la phrase « En bref » de chaque
+        # projet. Absente, l’étape est sautée en douce et le site paraît avec les titres officiels.
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: npm run refresh
 
       # Rafraîchissement tolérant : `npm run refresh` sort 0 même si un scraper a échoué (il

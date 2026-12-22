@@ -8,6 +8,7 @@
     "refresh": "node scripts/refresh.js",
     "scrape:bills": "node scrapers/bills.js",
     "scrape:notes": "node scrapers/notes.js",
+    "scrape:enbref": "node scrapers/mb-enbref.js",
     "build:frontend": "node scrapers/build-frontend-data.js",
     "build:pages": "node scripts/build-section-pages.js"
   },

@@ -4200,7 +4200,19 @@ function billCard(b, ctx){
       <div class="head">
         <span class="num">${billLabel}</span>
         <div class="bill-head-main">
-          <h3>${title}</h3>
+          ${(() => {
+            // « En bref » (22 déc. 2026, repris de DossierSaskatchewan) : la phrase claire prend la
+            // place du titre sur la carte, le titre officiel passe dessous, en petit. Un projet
+            // sans phrase, faute de note explicative, garde sa carte d’avant.
+            const court = b.enBref && (isEn ? b.enBref.en : b.enBref.fr);
+            if (!court) return `<h3>${title}</h3>`;
+            // Le Manitoba publie dans les deux langues officielles : le titre affiché EST le titre
+            // officiel, sauf un projet sur 271 qui n’existe qu’en anglais (b.titreFrOfficiel faux).
+            const frOff = !isEn && b.titreFrOfficiel;
+            const etiq = isEn ? 'Official title:' : (frOff ? 'Titre officiel :' : 'Titre officiel, en anglais :');
+            return `<h3 class="bill-enbref"><span class="enbref-tag">${isEn ? 'In short' : 'En bref'} · </span>${court}</h3>`
+              + `<p class="titre-officiel-court"><b>${etiq}</b> ${title}</p>`;
+          })()}
           <div class="meta">${sponsorLabel} : ${b.sponsor || noSponsorLabel}${mentionDepot}</div>
         </div>
         <div class="bill-head-right">
@@ -5131,7 +5143,15 @@ async function renderChallenged(){
           <span class="ch-num">${numLabel}</span>
           ${badge}
         </div>
-        <div class="ch-title">${title}</div>
+        ${(() => {
+          // « En bref » dans la bande : même phrase, carte plus étroite. Trois lignes au plus.
+          const court = b.enBref && (isEn ? b.enBref.en : b.enBref.fr);
+          if (!court) return `<div class="ch-title">${title}</div>`;
+          const frOff = !isEn && b.titreFrOfficiel;
+          const etiq = isEn ? 'Official title:' : (frOff ? 'Titre officiel :' : 'Titre officiel, en anglais :');
+          return `<div class="ch-title ch-enbref"><span class="enbref-tag">${isEn ? 'In short' : 'En bref'} · </span>${court}</div>`
+            + `<div class="titre-officiel-court"><b>${etiq}</b> ${title}</div>`;
+        })()}
         ${petition}
         <div class="ch-stage">${stageLabel}</div>
         ${demandBtn}
