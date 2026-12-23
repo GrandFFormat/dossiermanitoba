@@ -168,6 +168,8 @@ function extraireDonnees() {
     // paie rien.
     challengeBills: valeurs.bills.map((b) => ({
       id: b.id, num: b.num, title: b.title, titleEn: b.titleEn,
+      // La phrase claire et la langue du titre, pour les cartes de la bande (23 déc. 2026).
+      enBref: b.enBref ?? null, titreFrOfficiel: b.titreFrOfficiel,
       status: b.status, step: b.step, lastActivity: b.lastActivity,
     })),
   };
@@ -367,8 +369,11 @@ const projet = (b, en = false) => {
   const s = slugDe(b);
   const nom = en ? `Bill ${ht(b.num)}` : `Projet de loi n° ${ht(b.num)}`;
   const titre = en ? (b.titleEn || b.title) : b.title;
+  // « En bref » (23 déc. 2026) : le titre officiel en petit, la phrase claire dessous, comme sur la carte.
+  const court = b.enBref && (en ? b.enBref.en : b.enBref.fr);
+  const suite = court ? `${ht(titre)}${!en && b.titreFrOfficiel === false ? ' <span class="sur-titre-langue">(titre officiel, en anglais)</span>' : ''}</span> <span class="enbref-tag">${en ? 'In short' : 'En bref'} · </span>${ht(court)}` : ht(titre);
   const note = en ? (b.noteEn || b.note) : b.note;
-  return `<b>${s ? `<a href="${en ? '/en' : ''}/projets-de-loi/${s}">${nom}</a>` : nom}</b> — ${ht(titre)}${note ? ` <span class="pr-meta">· ${ht(note)}</span>` : ''}`;
+  return `${court ? '<span class="sur-titre-officiel">' : ''}<b>${s ? `<a href="${en ? '/en' : ''}/projets-de-loi/${s}">${nom}</a>` : nom}</b> — ${suite}${note ? ` <span class="pr-meta">· ${ht(note)}</span>` : ''}`;
 };
 // Même normalisation que norm() dans commun/dq.js : c'est elle qui sépare les ministres du reste
 // de l'Assemblée.

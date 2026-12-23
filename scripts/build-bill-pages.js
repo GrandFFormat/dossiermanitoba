@@ -57,6 +57,8 @@ function archiverLegislature(bills) {
 export function construirePagesProjets() {
   const modele = readFileSync(`${DOSSIER}.html`, 'utf8');
   const enDirect = JSON.parse(readFileSync('data/bills.json', 'utf8')).bills;
+  // Les phrases « En bref », rangées par identifiant de projet.
+  const enbref = lire('data/bills-enbref.json', {});
   const archive = archiverLegislature(enDirect);
   // Les projets en direct d'abord, puis ceux des législatures archivées, chacun avec ses résumés.
   const lots = [{ bills: enDirect, resumes: lire('data/bills-resumes-fr.json', {}) }];
@@ -187,8 +189,13 @@ export function construirePagesProjets() {
       const p = lienParrain ? `<a href="${en ? '/en' : ''}${lienParrain}">${echapper(parrain)}</a>` : echapper(parrain);
       const etape = echapper(en ? etapeEn : etapeFr);
       const ligneParrain = parrain ? `${etape ? ' · ' : ''}${en ? 'Sponsor: ' : 'Parrain : '}${p}` : '';
+      const court = enbref[b.id] && (en ? enbref[b.id].en : enbref[b.id].fr);
+      const tete = court
+        ? `<p class="sur-titre-officiel"><b>${en ? 'Bill' : 'Projet de loi n°'} ${echapper(b.num)}</b> — ${echapper(en ? titreEn : b.title)}${!en && !b.titleFrOfficiel ? ' <span class="sur-titre-langue">(titre officiel, en anglais)</span>' : ''}</p>\n`
+          + `<h2><span class="enbref-tag">${en ? 'In short' : 'En bref'} · </span>${echapper(court)}</h2>`
+        : `<h2>${echapper(en ? `${nomEn}: ${titreEn}` : `${nomFr} : ${b.title}`)}</h2>`;
       return `<div id="billsList"><article class="bill-prerendu">
-<h2>${echapper(en ? `${nomEn}: ${titreEn}` : `${nomFr} : ${b.title}`)}</h2>
+${tete}
 <p>${etape}${ligneParrain}</p>
 ${en ? resumePageEn : resumePage}
 <p><a href="${echapper(en ? (b.urlEn || b.url) : b.url)}" rel="noopener">${en ? 'The bill on the Legislative Assembly website (web2.gov.mb.ca)' : 'Le projet de loi sur le site de l’Assemblée législative (web2.gov.mb.ca)'}</a></p>

@@ -4202,7 +4202,7 @@ function billCard(b, ctx){
         <div class="bill-head-main">
           ${(() => {
             // « En bref » (22 déc. 2026, repris de DossierSaskatchewan) : la phrase claire prend la
-            // place du titre sur la carte, le titre officiel passe dessous, en petit. Un projet
+            // place du titre sur la carte, le titre officiel passe AU-DESSUS, en petit (23 déc. 2026). Un projet
             // sans phrase, faute de note explicative, garde sa carte d’avant.
             const court = b.enBref && (isEn ? b.enBref.en : b.enBref.fr);
             if (!court) return `<h3>${title}</h3>`;
@@ -4210,8 +4210,8 @@ function billCard(b, ctx){
             // officiel, sauf un projet sur 271 qui n’existe qu’en anglais (b.titreFrOfficiel faux).
             const frOff = !isEn && b.titreFrOfficiel;
             const etiq = isEn ? 'Official title:' : (frOff ? 'Titre officiel :' : 'Titre officiel, en anglais :');
-            return `<h3 class="bill-enbref"><span class="enbref-tag">${isEn ? 'In short' : 'En bref'} · </span>${court}</h3>`
-              + `<p class="titre-officiel-court"><b>${etiq}</b> ${title}</p>`;
+            return `<p class="sur-titre-officiel"><b>${isEn ? 'Bill' : 'Projet de loi n°'} ${b.num}</b> — ${title}${etiq.includes('en anglais') ? ' <span class="sur-titre-langue">(titre officiel, en anglais)</span>' : ''}</p>`
+              + `<h3 class="bill-enbref"><span class="enbref-tag">${isEn ? 'In short' : 'En bref'} · </span>${court}</h3>`;
           })()}
           <div class="meta">${sponsorLabel} : ${b.sponsor || noSponsorLabel}${mentionDepot}</div>
         </div>
@@ -4777,8 +4777,10 @@ function ligneProjetAccueil(b, ouvert){
   const fiche = b.legislature && b.introSession ? `/projets-de-loi/${b.num}-${b.legislature}-${b.introSession}${paramLangue(true)}` : `/projets-de-loi?pl=${encodeURIComponent(b.num)}${paramLangue(false)}`;
   const resume = (isEn ? b.enClairEn : null) || b.enClair;
   const v = b.dernierVote;
+  // « En bref » (23 déc. 2026) : le titre officiel en petit, la phrase claire tout de suite dessous.
+  const court = b.enBref && (isEn ? b.enBref.en : b.enBref.fr);
   return `<details class="nb-ligne"${ouvert ? ' open' : ''}>
-    <summary><span class="nb-ligne-num">${isEn ? 'No.' : 'N°'} ${esc(String(b.num))}</span><span class="nb-ligne-titre">${esc(isEn ? (b.titleEn || b.title) : b.title)}</span><span class="nb-ligne-etape nb-ligne-${genre}">${etiquette}</span><svg class="nb-ligne-fleche" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary>
+    <summary><span class="nb-ligne-num">${isEn ? 'No.' : 'N°'} ${esc(String(b.num))}</span><span class="nb-ligne-titre">${court ? `<span class="sur-titre-officiel">${esc(isEn ? (b.titleEn || b.title) : b.title)}${!isEn && b.titreFrOfficiel === false ? ' <span class="sur-titre-langue">(titre officiel, en anglais)</span>' : ''}</span><span class="enbref-tag">${isEn ? 'In short' : 'En bref'} · </span>${esc(court)}` : esc(isEn ? (b.titleEn || b.title) : b.title)}</span><span class="nb-ligne-etape nb-ligne-${genre}">${etiquette}</span><svg class="nb-ligne-fleche" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary>
     <div class="nb-ligne-corps">
       <div><div class="nb-ligne-sur">${isEn ? 'Plain language' : 'En clair'}</div><p>${resume ? esc(resume) : (isEn ? 'No plain-language summary yet: the official text, on web2.gov.mb.ca, is the reference.' : 'Pas encore de résumé en langage clair : le texte officiel, sur web2.gov.mb.ca, fait foi.')}</p></div>
       <div class="nb-ligne-meta">${b.presentedOn ? `<div>${isEn ? 'Introduced' : 'Dépôt'} · ${jour(b.presentedOn)}</div>` : ''}${v ? `<div>${isEn ? 'Last vote' : 'Dernier vote'} · <b>${v.pour} ${isEn ? 'yea' : 'pour'} · ${v.contre} ${isEn ? 'nay' : 'contre'}</b></div>` : ''}<a href="${fiche}">${isEn ? 'Open the bill →' : 'Ouvrir la fiche →'}</a></div>
@@ -5149,8 +5151,8 @@ async function renderChallenged(){
           if (!court) return `<div class="ch-title">${title}</div>`;
           const frOff = !isEn && b.titreFrOfficiel;
           const etiq = isEn ? 'Official title:' : (frOff ? 'Titre officiel :' : 'Titre officiel, en anglais :');
-          return `<div class="ch-title ch-enbref"><span class="enbref-tag">${isEn ? 'In short' : 'En bref'} · </span>${court}</div>`
-            + `<div class="titre-officiel-court"><b>${etiq}</b> ${title}</div>`;
+          return `<div class="sur-titre-officiel">${title}${etiq.includes('en anglais') ? ' <span class="sur-titre-langue">(titre officiel, en anglais)</span>' : ''}</div>`
+            + `<div class="ch-title ch-enbref"><span class="enbref-tag">${isEn ? 'In short' : 'En bref'} · </span>${court}</div>`;
         })()}
         ${petition}
         <div class="ch-stage">${stageLabel}</div>
