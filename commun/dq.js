@@ -187,7 +187,7 @@ const translations = {
     'nav.lexique':"Lexique",'nav.personnes':"Qui gravite autour",'nav.petitions':"Pétitions",'nav.apropos':"D'où viennent ces données",
     'stat.projets':"Projets de loi",'stat.lois':"Devenus loi",'stat.sessions':"Sessions couvertes",
     'h.composition':"Composition de l'Assemblée",
-    'h.billsrecent':"Projets de loi récemment actifs",
+    'kicker.projets':"Projets de loi",'h.billsrecent':"Récemment actifs à l’Assemblée",
     'h.compte':"Compte",
     'h.quoideneuf':"Quoi de neuf",
     'h.quoideneuf.sub':"Les dernières motions à l'Assemblée",
@@ -221,7 +221,7 @@ const translations = {
     'nav.lexique':"Glossary",'nav.personnes':"Who's involved",'nav.petitions':"Petitions",'nav.apropos':"Where this data comes from",
     'stat.projets':"Bills",'stat.lois':"Became law",'stat.sessions':"Sessions covered",
     'h.composition':"Composition of the Assembly",
-    'h.billsrecent':"Recently active bills",
+    'kicker.projets':"Bills",'h.billsrecent':"Recently active in the Assembly",
     'h.compte':"Account",
     'h.quoideneuf':"What's new",
     'h.quoideneuf.sub':"The latest motions in the Assembly",
@@ -4758,38 +4758,67 @@ function renderBills(keyword){
 
 function renderApercuBills(){
   if(!document.getElementById('apercuBills')) return;   // vue absente de cette page
-  // N.-B. (maquette, 7 nov. 2026) : des rangées compactes — numéro, titre, étape — qui se
-  // déplient ; la première est ouverte. Le détail complet reste sur la fiche du projet.
-  // Une seule ouverte à la fois (Martin) : en ouvrir une referme les autres.
-  { const _e = document.getElementById('apercuBills'); if(_e){
-    _e.innerHTML = bills.slice(0,4).map((b, i) => ligneProjetAccueil(b, i === 0)).join('');
-    for(const d of _e.querySelectorAll('details.nb-ligne')) d.addEventListener('toggle', () => {
-      // isConnected : la liste est redessinée au changement de langue, et l'événement d'une
-      // ancienne rangée arrive après coup ; il ne doit pas refermer la nouvelle.
-      if(d.open && d.isConnected) for(const autre of _e.querySelectorAll('details.nb-ligne[open]')) if(autre !== d) autre.open = false;
-    });
-  } }
+  // Trois cartes (Martin, 28 déc. 2026), avec la date de la dernière activité.
+  document.getElementById('apercuBills')?.classList.add('ch-grid');
+  if(document.getElementById('apercuBills')) rendreCartesRecentes();
 }
-function ligneProjetAccueil(b, ouvert){
+// Trois cartes à la fois ; les flèches à droite du titre montrent les suivantes et bouclent.
+let recentsPage = 0;
+function rendreCartesRecentes(){
+  const el = document.getElementById('apercuBills');
+  const liste = bills.slice(0, 9), pages = Math.max(1, Math.ceil(liste.length / 3));
+  recentsPage = (recentsPage + pages) % pages;
+  const debut = recentsPage * 3, vus = liste.slice(debut, debut + 3);
+  reserverHauteurRecents(el, liste);
+  el.innerHTML = vus.map(carteProjetRecent).join('');
+  const pager = document.getElementById('recentsPager');
+  if(pager) pager.hidden = liste.length <= 3;
+  const rang = document.getElementById('recentsRang');
+  const isEn = currentLang === 'en';
+  if(rang) rang.textContent = isEn ? `${debut + 1} to ${debut + vus.length} of ${liste.length}` : `${debut + 1} à ${debut + vus.length} sur ${liste.length}`;
+  if(pager) pager.querySelectorAll('button').forEach((bt, i) => bt.setAttribute('aria-label',
+    (isEn ? ['Previous bills', 'Next bills'] : ['Projets précédents', 'Projets suivants'])[i]));
+}
+// La hauteur du plus long texte des neuf projets est réservée dans chaque carte : rien n'est coupé et
+// la boîte ne saute pas d'une page à l'autre. Remesuré si la largeur change (téléphone tourné, A+).
+let recentsLargeur = 0;
+function reserverHauteurRecents(el, liste){
+  if(!el.clientWidth) return;   // vue cachée : l'observateur rappelle quand elle s'ouvre
+  recentsLargeur = el.clientWidth;
+  el.innerHTML = liste.map(carteProjetRecent).join('');
+  for(const [jeton, sel] of [['--recents-officiel', '.sur-titre-officiel'], ['--recents-titre', '.ch-title']]){
+    el.style.setProperty(jeton, '0px');
+    const max = Math.max(0, ...[...el.querySelectorAll(sel)].map((x) => x.getBoundingClientRect().height));
+    if(max) el.style.setProperty(jeton, Math.ceil(max) + 'px'); else el.style.removeProperty(jeton);
+  }
+}
+{
+  const el = document.getElementById('apercuBills');
+  if(el && window.ResizeObserver) new ResizeObserver(() => {
+    if(el.clientWidth && el.clientWidth !== recentsLargeur && bills.length) rendreCartesRecentes();
+  }).observe(el);
+  // La police arrive parfois après le premier rendu : les lignes ne se coupent plus au même endroit.
+  document.fonts?.ready.then(() => { if(el && recentsLargeur && bills.length) rendreCartesRecentes(); });
+}
+function pagerRecents(pas){ recentsPage += pas; rendreCartesRecentes(); }
+function carteProjetRecent(b){
   const isEn = currentLang === 'en';
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
-  const etapes = isEn ? ['1st reading', '2nd reading · committee', '3rd reading'] : ['1<sup>re</sup> lecture', '2<sup>e</sup> lecture · comité', '3<sup>e</sup> lecture'];
-  const [etiquette, genre] = b.status === 'sanctionne' ? [statusLabel(b.status, b.step), 'sanctionne']
-    : b.status === 'laisse_de_cote' ? [statusLabel(b.status, b.step), 'arret']
-    : [etapes[Math.min(Math.max(displayStep(b.step) || 1, 1), 3) - 1], 'etape'];
-  const jour = (iso) => { const [a, m, j] = String(iso).split('-').map(Number); return new Date(a, m - 1, j).toLocaleDateString(isEn ? 'en-CA' : 'fr-CA', { day:'numeric', month:'short', year:'numeric' }); };
   const fiche = b.legislature && b.introSession ? `/projets-de-loi/${b.num}-${b.legislature}-${b.introSession}${paramLangue(true)}` : `/projets-de-loi?pl=${encodeURIComponent(b.num)}${paramLangue(false)}`;
-  const resume = (isEn ? b.enClairEn : null) || b.enClair;
-  const v = b.dernierVote;
-  // « En bref » (23 déc. 2026) : le titre officiel en petit, la phrase claire tout de suite dessous.
+  const etape = b.status === 'encours' && loiVivante(b) ? (isEn ? stepsEn : steps)[Math.max(0, Math.min(steps.length - 1, displayStep(b.step) - 1))] : statusLabel(b.status, b.step);
+  const [a, m, d] = String(b.lastActivity || '').split('-').map(Number);
+  const quand = a && m && d ? new Date(a, m - 1, d).toLocaleDateString(isEn ? 'en-CA' : 'fr-CA', { day:'numeric', month:'short' }) : '';
   const court = b.enBref && (isEn ? b.enBref.en : b.enBref.fr);
-  return `<details class="nb-ligne"${ouvert ? ' open' : ''}>
-    <summary><span class="nb-ligne-num">${isEn ? 'No.' : 'N°'} ${esc(String(b.num))}</span><span class="nb-ligne-titre">${court ? `<span class="sur-titre-officiel">${esc(isEn ? (b.titleEn || b.title) : b.title)}${!isEn && b.titreFrOfficiel === false ? ' <span class="sur-titre-langue">(titre officiel, en anglais)</span>' : ''}</span><span class="enbref-tag">${isEn ? 'In short' : 'En bref'} · </span>${esc(court)}` : esc(isEn ? (b.titleEn || b.title) : b.title)}</span><span class="nb-ligne-etape nb-ligne-${genre}">${etiquette}</span><svg class="nb-ligne-fleche" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary>
-    <div class="nb-ligne-corps">
-      <div><div class="nb-ligne-sur">${isEn ? 'Plain language' : 'En clair'}</div><p>${resume ? esc(resume) : (isEn ? 'No plain-language summary yet: the official text, on web2.gov.mb.ca, is the reference.' : 'Pas encore de résumé en langage clair : le texte officiel, sur web2.gov.mb.ca, fait foi.')}</p></div>
-      <div class="nb-ligne-meta">${b.presentedOn ? `<div>${isEn ? 'Introduced' : 'Dépôt'} · ${jour(b.presentedOn)}</div>` : ''}${v ? `<div>${isEn ? 'Last vote' : 'Dernier vote'} · <b>${v.pour} ${isEn ? 'yea' : 'pour'} · ${v.contre} ${isEn ? 'nay' : 'contre'}</b></div>` : ''}<a href="${fiche}">${isEn ? 'Open the bill →' : 'Ouvrir la fiche →'}</a></div>
-    </div>
-  </details>`;
+  return `<div class="ch-card" onclick="if(!event.target.closest('a,button')) location.href='${fiche}'">
+    <div class="ch-top"><span class="ch-num">${isEn ? 'Bill' : 'PL Nº'} ${esc(b.num)}</span>${quand ? `<span class="ch-badge ch-rang" title="${isEn ? 'Last activity' : 'Dernière activité'}">${quand}</span>` : ''}</div>
+    ${court ? `<div class="sur-titre-officiel">${esc(isEn ? (b.titleEn || b.title) : b.title)}${!isEn && b.titreFrOfficiel === false ? ' <span class="sur-titre-langue">(titre officiel, en anglais)</span>' : ''}</div>` : ''}
+    <a class="ch-title${court ? ' ch-enbref' : ''}" href="${fiche}">${court ? `<span class="enbref-tag">${isEn ? 'In short' : 'En bref'} · </span>${esc(court)}` : esc((isEn && b.titleEn) || b.title)}</a>
+    <div class="ch-stage">${etape}</div>
+    <div class="ch-share"><span>${isEn ? 'Share:' : 'Partager :'}</span>
+      <button onclick="shareBill(${b.id}, 'x', event)" aria-label="${isEn ? 'Share on X' : 'Partager sur X'}">𝕏</button>
+      <button onclick="shareBill(${b.id}, 'fb', event)" aria-label="${isEn ? 'Share on Facebook' : 'Partager sur Facebook'}">FB</button>
+      <button onclick="shareBill(${b.id}, 'copy', event)" aria-label="${isEn ? 'Copy link' : 'Copier le lien'}">⧉</button></div>
+  </div>`;
 }
 
 // Projets « challengés » : affiche PUBLIQUEMENT les projets de loi ayant atteint
@@ -4993,7 +5022,7 @@ function shareBill(billId, platform, evt){
   if(!b) return;
   const title = isEn ? (b.titleEn || b.title) : b.title;
   // L'adresse de la page du projet (scripts/build-bill-pages.js) : c'est elle que Google indexe.
-  const url = (b.legislature && b.introSession ? `https://dossiermanitoba.ca/projets-de-loi/${b.num}-${b.legislature}-${b.introSession}` : `https://dossiermanitoba.ca/projets-de-loi?pl=${encodeURIComponent(b.num)}`) + paramLangue(false);
+  const url = (b.legislature && b.introSession ? `https://dossiermanitoba.ca/projets-de-loi/${b.num}-${b.legislature}-${b.introSession}${paramLangue(true)}` : `https://dossiermanitoba.ca/projets-de-loi?pl=${encodeURIComponent(b.num)}${paramLangue(false)}`);
   const text = isEn
     ? `Bill no. ${b.num} — ${title}`
     : `Projet de loi n° ${b.num} — ${title}`;

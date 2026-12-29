@@ -311,9 +311,17 @@ function goToFederal(evt){
     <div class="nb-recents-projets">
     <div class="section-head" id="sec-projets-recents">
       <div>
-        <h2 data-i18n="h.billsrecent">Recently active bills</h2>
+        <div class="nb-kicker" data-i18n="kicker.projets">Bills</div>
+        <h2 data-i18n="h.billsrecent">Recently active in the Assembly</h2>
       </div>
-      <a class="nb-voir-tout" href="/en/projets-de-loi" data-i18n="apercu.voirtout">See all →</a>
+      <div class="nb-recents-outils">
+        <div class="nb-pager" id="recentsPager" hidden="">
+          <span id="recentsRang" aria-live="polite"></span>
+          <button type="button" onclick="pagerRecents(-1)" aria-label="Projets précédents">‹</button>
+          <button type="button" onclick="pagerRecents(1)" aria-label="Projets suivants">›</button>
+        </div>
+        <a class="nb-voir-tout" href="/en/projets-de-loi" data-i18n="apercu.voirtout">See all →</a>
+      </div>
     </div>
     <div class="nb-recents-sub" data-i18n="apercu.recent.sub">Click a bill to read its official title in both languages and the Assembly's explanatory note.</div>
     <div id="body-projets-recents">
@@ -328,6 +336,7 @@ function goToFederal(evt){
       <p class="pr-note">Official source: <a href="https://web2.gov.mb.ca/bills/" rel="noopener">web2.gov.mb.ca</a>.</p>
     </div>
     </div>
+    <p class="nb-agir nb-agir-recents"><span data-i18n="signales.agir">To act officially:</span> <a href="https://www.gov.mb.ca/legislature/" target="_blank" rel="noopener" data-i18n="signales.depute">find your MLA on the Assembly's site ↗</a></p>
     <p class="nb-recents-source" data-i18n="apercu.source">Official source: <a href="https://www.gov.mb.ca/legislature/" target="_blank" rel="noopener">web2.gov.mb.ca</a></p>
     <!-- Légende demandée par Martin le 14 déc. 2026 : dire sur l'aperçu ce que le site n'a pas, et pourquoi. -->
     <p class="nb-recents-source nb-manque"><b>What this site does not have:</b> recorded votes, Hansard (the record of debates), MLA profiles, the Cabinet, motions, petitions, the sitting calendar and the dated stages of bills in the current session. Manitoba publishes them only on www.gov.mb.ca, whose robots.txt file forbids this site’s robots from reading it. So we stick to web2.gov.mb.ca, which publishes bills and Acts. <a href="/en/regles">Why we respect this ban</a></p>

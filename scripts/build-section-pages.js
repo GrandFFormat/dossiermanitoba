@@ -140,7 +140,8 @@ function extraireDonnees() {
         } catch { return () => null; }
       };
       const fr = puces('data/bills-resumes-fr.json'), en = puces('data/bills-resumes-en.json');
-      return valeurs.bills.slice(0, 4).map((b) => {
+      // 9 projets : trois pages de trois cartes.
+      return valeurs.bills.slice(0, 9).map((b) => {
         const v = valeurs.votes.filter((x) => x.billId === b.id && x.totals).sort((a, c) => (a.date < c.date ? 1 : -1))[0];
         return { ...b, enClair: fr(b.id), enClairEn: en(b.id),
           dernierVote: v ? { date: v.date, pour: v.totals.pour, contre: v.totals.contre } : null };
