@@ -105,12 +105,41 @@ export class PageAbsente extends Error {
   }
 }
 
+/** Une page dont le texte arrive abîmé. lire() la redemande une fois, puis abandonne. */
+export class PageIllisible extends Error {}
+
+/**
+ * Les octets d'une page, en texte. Lève PageIllisible plutôt que de rendre des accents brisés.
+ *
+ * Le 28 déc. 2026, l'index français de la session 43-2 est revenu avec « dÃ©putÃ©s ». Le tableau
+ * des député·e·s a été perdu, et les titres de l'autre tableau comptaient comme bons : le
+ * garde-fou de refresh.js compte les titres, il ne les lit pas. On s'arrête donc ici.
+ */
+export function decoder(octets, contentType = '') {
+  const debut = octets.subarray(0, 4000).toString('latin1');
+  const trouve = (s) => (s.match(/charset=\s*["']?([\w-]+)/i) || [])[1];
+  const entete = trouve(contentType);
+  const declare = (entete || trouve(debut) || 'utf-8').toLowerCase();
+  let html;
+  try {
+    html = new TextDecoder('utf-8', { fatal: true }).decode(octets);
+  } catch {
+    // L'en-tête HTTP promet de l'UTF-8 et les octets n'en sont pas : la réponse est abîmée.
+    if (entete && /^utf-?8$/.test(declare)) throw new PageIllisible('annoncée en UTF-8, mais les octets n’en sont pas');
+    html = new TextDecoder('windows-1252').decode(octets);
+  }
+  // « Ã© », « â€™ » : de l'UTF-8 lu en windows-1252, par nous ou déjà par le serveur.
+  if (/Ã[\u0080-\u00BF]|â€/.test(html)) throw new PageIllisible('accents brisés (« Ã© » pour « é »)');
+  return html;
+}
+
 /**
  * Lit une adresse de web2.gov.mb.ca, en file, au rythme demandé.
  *
  * @param {string} chemin   chemin absolu sur web2.gov.mb.ca, ou adresse complète
  * @param {{ binaire?: boolean }} options
  * @throws {PageAbsente}    la page n'existe pas (3xx ou 404) — au scraper de décider quoi faire
+ * @throws {PageIllisible}  texte abîmé, même après une relecture
  * @throws {Error}          hôte refusé, robots.txt, défi anti-robot, panne
  */
 export function lire(chemin, options = {}) {
@@ -126,7 +155,7 @@ export function lire(chemin, options = {}) {
     );
   }
 
-  const tache = file.then(async () => {
+  const telecharger = async (relecture) => {
     const regles = await reglesDe(url.origin);
     if (interdit(regles, url.pathname + url.search)) {
       throw new Error(`${url} : interdit par le robots.txt de ${url.host} — on ne le lit pas`);
@@ -179,18 +208,18 @@ export function lire(chemin, options = {}) {
     // des caractères de contrôle. Une page qui se dit ISO-8859-1 est presque toujours du
     // windows-1252, où ces mêmes octets portent ’ “ ” — œ. En latin1 ils disparaissent du texte.
     // D'où l'ordre : UTF-8 STRICT (qui échoue franchement si ce n'en est pas), puis windows-1252.
-    const entete = res.headers.get('content-type') || '';
-    const charsetEntete = (entete.match(/charset=\s*["']?([\w-]+)/i) || [])[1];
-    const charsetBalise = (debut.match(/charset=\s*["']?([\w-]+)/i) || [])[1];
-    const declare = (charsetEntete || charsetBalise || 'utf-8').toLowerCase();
-    const en1252 = () => new TextDecoder('windows-1252').decode(octets);
-    if (/iso-8859-1|windows-1252|latin1/.test(declare)) {
-      // Même déclarée latin1, la page peut être de l'UTF-8 : c'est le cas de index.fr.php. On
-      // tente l'UTF-8 strict, et on ne retombe sur le 1252 que s'il échoue vraiment.
-      try { return new TextDecoder('utf-8', { fatal: true }).decode(octets); } catch { return en1252(); }
+    //
+    // Le repli ne vaut que si l'en-tête HTTP n'annonce pas l'UTF-8. Voir decoder().
+    try {
+      return decoder(octets, res.headers.get('content-type') || '');
+    } catch (e) {
+      if (!(e instanceof PageIllisible)) throw e;
+      if (relecture) throw new PageIllisible(`${url} : ${e.message}, deux fois de suite`);
+      console.log(`  ⚠ ${url} : ${e.message} — on la redemande une fois`);
+      return telecharger(true);
     }
-    try { return new TextDecoder('utf-8', { fatal: true }).decode(octets); } catch { return en1252(); }
-  });
+  };
+  const tache = file.then(() => telecharger(false));
   file = tache.catch(() => {});
   return tache;
 }
